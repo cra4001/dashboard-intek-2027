@@ -1,2261 +1,305 @@
-```
-<!doctype html>
-<html lang="ms" class="portal-layout-pending portal-content-pending">
-<head>
-  <!-- INTEK Official Favicon -->
-<link rel="icon" href="./favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="./favicon.png">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#082d63">
-<meta name="description" content="INTEK Smart Portal 2027 — pusat maklumat dan pautan Sekolah Berasrama Penuh Integrasi Kuantan.">
-<title>INTEK Smart Portal 2027</title>
-<meta name="portal-build" content="V21.3.9 · Visitor Statistics Public Access Fix">
-<style>
-:root{--navy:#082d63;--navy2:#041b3e;--blue:#0878e8;--gold:#f7c644;--gold2:#ffe9a2;--bg:#f1f6fd;--surface:#fff;--ink:#102e5e;--muted:#637795;--line:#d8e5f5;--shadow:0 8px 24px #123e7110;--radius:18px;--scale:1}
-*{box-sizing:border-box}html{font-size:calc(16px * var(--scale));scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:650;transition:background .2s,color .2s}body.dark{--bg:#07162a;--surface:#102541;--ink:#edf5ff;--muted:#b4c6df;--line:#2a4365;--shadow:0 8px 24px #0003;--navy:#0b2b54}button,input,a{font:inherit}button{cursor:pointer;font-weight:800}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f7c644;outline-offset:2px}.shell{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}
-/* Sidebar */.sidebar{background:linear-gradient(165deg,#0b407e 0%,#062a5a 46%,#041a3a 100%);color:white;padding:16px 12px;display:flex;flex-direction:column;gap:12px;min-width:0}.brand{display:flex;align-items:center;gap:12px;padding:4px 5px 16px;border-bottom:1px solid #ffffff25}.brand img{width:58px;height:72px;object-fit:contain;background:#fff;border-radius:11px;padding:3px}.brand h2{font-size:1.1rem;letter-spacing:2px;margin:0 0 3px}.brand p{font-size:.63rem;line-height:1.4;margin:0;color:#dbeaff}.brand .gold{color:var(--gold);font-weight:900;letter-spacing:.7px}.nav-label{font-size:.65rem;letter-spacing:1.8px;color:#a9c9f4;padding:4px 10px 0}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff08;color:#eef6ff;text-align:left;transition:transform .18s,background .18s,color .18s}.nav button .ico{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#ffffff16;font-size:1rem;flex-shrink:0}.nav button span:last-child{font-size:.79rem}.nav button:hover{background:var(--gold);color:#082d63;transform:translateX(3px)}.nav button.active{background:linear-gradient(100deg,#ffe58d,#f7bb23);color:#082d63;border-color:#ffe7a1;box-shadow:0 5px 15px #f7c64430}.nav button.active .ico{background:#fff8}.side-bottom{margin-top:auto;display:grid;gap:9px}.mini-weather{padding:12px;border-radius:13px;background:#ffffff10;border:1px solid #ffffff25;font-size:.76rem;line-height:1.6}.mini-weather strong{color:var(--gold);display:block}.enrol{background:#fff;color:#102e5e;border:1px solid #b9d7ff;border-radius:14px;overflow:hidden}.enrol-head{padding:10px 11px;background:#092f66;color:white;display:flex;justify-content:space-between;align-items:center;font-size:.76rem}.enrol table{width:100%;border-collapse:collapse;font-size:.7rem}.enrol th,.enrol td{padding:6px 3px;border:1px solid #d6e5f8;text-align:center}.enrol th{background:#eaf3ff}.enrol tfoot{background:#ffdc72;font-weight:950}.enrol button{border:0;background:#f7fbff;color:#09285c;width:100%;text-align:left;padding:8px 10px;font-size:.68rem}
-/* Main header */main{min-width:0;padding:16px 18px 14px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.school-title{min-width:0}.eyebrow{font-size:.65rem;letter-spacing:2.8px;color:#b47b00;font-weight:950;margin-bottom:4px}.school-title h1{font-size:clamp(1.05rem,1.7vw,1.65rem);line-height:1.15;margin:0;color:var(--ink);font-weight:950}.tools{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}.toolgroup{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}.toolgroup button,.iconbtn{border:0;border-radius:18px;padding:7px 10px;background:transparent;color:var(--ink);font-size:.75rem}.toolgroup button[aria-pressed=true]{background:var(--blue);color:white}.iconbtn{border:1px solid var(--line);background:var(--surface)}.search{width:145px;border:1px solid var(--line);border-radius:22px;padding:9px 12px;background:var(--surface);color:var(--ink);min-width:0;font-size:.8rem}
-/* Hero reimagined */.hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr);min-height:320px;border-radius:22px;overflow:hidden;position:relative;background:#fff;box-shadow:0 16px 38px #082d6318;margin-bottom:12px;border:1px solid #d8e5f5;isolation:isolate}.hero-copy{padding:32px clamp(24px,2.4vw,42px);position:relative;z-index:1;background:linear-gradient(112deg,#fff 0%,#fff 66%,#fffaf0 100%);color:#092d63;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0}.hero-copy:before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:5px;border-radius:0 5px 5px 0;background:linear-gradient(180deg,#f7c644,#d99b00);z-index:-1}.hero-copy:after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:34px;background:linear-gradient(90deg,#fff0 0%,#fffaf0 75%);z-index:-1;pointer-events:none}.greeting{font-family:Georgia,serif;font-style:italic;color:#a96e00;margin:0 0 10px;font-size:clamp(1rem,1.35vw,1.28rem);font-weight:700}.hero-copy h2{font-size:clamp(2.05rem,3.25vw,3.35rem);line-height:1.01;letter-spacing:-1.35px;margin:0;font-weight:1000;max-width:620px;text-wrap:balance}.hero-copy h2 span{color:#d99b00;white-space:nowrap}.hero-copy .sub{font-size:.69rem;letter-spacing:1.7px;line-height:1.65;margin-top:13px;font-weight:900;color:#173d72}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.cta{border:0;border-radius:11px;padding:11px 15px;background:linear-gradient(135deg,#0b3c7c,#082653);color:white;font-size:.76rem;box-shadow:0 6px 16px #082d6328;transition:transform .18s,box-shadow .18s,background .18s}.cta.secondary{background:#fff;color:#082d63;border:1px solid #d5e4f8}.cta:hover{background:var(--gold);color:#082d63;transform:translateY(-2px);box-shadow:0 9px 20px #082d6330}.hero-visual{position:relative;min-height:320px;background:#8eb6dc;isolation:isolate;overflow:hidden;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%);margin-left:-22px}.hero-visual .hero-image-accent{position:absolute;z-index:0;inset:0 auto 0 0;width:12%;background:linear-gradient(110deg,#f7c644aa,#fff4 42%,transparent);clip-path:polygon(83% 0,100% 0,17% 100%,0 100%);pointer-events:none}.hero-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 48%;z-index:-2;transform:scale(1.015);filter:saturate(1.04) contrast(1.02)}.hero-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fffaf0 0%,#fffaf0d9 7%,#fff8 18%,#082d6308 42%,#082d6328 100%);z-index:-1;pointer-events:none}.hero-visual:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#f7c644 0%,#f7c64488 28%,#fff0 72%);pointer-events:none}.clockcard{position:absolute;z-index:2;right:16px;top:16px;width:222px;padding:12px;background:rgba(255,255,255,.30);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid #ffffffb8;border-radius:17px;box-shadow:0 10px 30px #06275330;color:#092d63}.clockrow{display:flex;gap:11px;align-items:center}.clock{width:82px;height:82px;border:3px solid #082d63;border-radius:50%;position:relative;background:#fff;flex-shrink:0;box-shadow:inset 0 0 0 2px #e2efff}.clock .num{position:absolute;font-size:8px;font-weight:950;transform:translate(-50%,-50%);line-height:1;color:#082d63;z-index:1;white-space:nowrap;pointer-events:none}.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;transform:translateX(-50%) rotate(0);border-radius:5px;z-index:2}.hand.h{height:24%;width:3px;background:#082d63}.hand.m{height:34%;width:2px;background:#0878e8}.hand.s{height:39%;width:1px;background:#e34b55}.hub{position:absolute;left:calc(50% - 4px);top:calc(50% - 4px);width:8px;height:8px;border:1px solid white;background:#f7c644;border-radius:50%;z-index:3}.datebox{min-width:0}.datebox .weekday{font-size:.72rem;font-weight:900}.datebox .daynum{font-size:2rem;font-weight:1000;line-height:1.05}.datebox .month{font-size:.72rem}.digital{background:#082d63;color:#fff;padding:6px 7px;border-radius:7px;margin-top:5px;text-align:center;font-size:.78rem;white-space:nowrap}.hijri{font-size:.6rem;color:#587096;margin-top:4px}.weather{display:flex;justify-content:space-between;gap:5px;border-top:1px solid #d4e0f0;margin-top:9px;padding-top:8px;font-size:.62rem}
-/* ticker */.ticker{margin:0 0 14px;background:linear-gradient(90deg,#06285b,#0878e8);border:1px solid #58b4ff;color:#fff;border-radius:11px;display:flex;align-items:center;overflow:hidden;min-height:37px}.ticker-icon{padding:0 12px;color:#ffdc64;font-size:1.1rem;flex:0 0 auto}.ticker-window{overflow:hidden;white-space:nowrap;flex:1;min-width:0}.ticker-text{display:flex;width:max-content;flex:0 0 auto;white-space:nowrap;will-change:transform;animation:marquee 28s linear infinite!important;font-size:.78rem;line-height:1.2;transform:translateX(0)}.ticker-text span{display:block;flex:0 0 auto;white-space:nowrap;padding-right:4rem}.ticker:hover .ticker-text{animation-play-state:paused!important}@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}to{transform:translateX(-50%)}}
-/* quick access */.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:18px 0 9px}.section-head h3{margin:0;font-size:1.04rem;font-weight:950}.section-head p{margin:3px 0 0;color:var(--muted);font-size:.74rem}.section-head .tag{color:#b17b00;font-size:.68rem;letter-spacing:1.3px;font-weight:950}.quick-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-bottom:15px}.quick{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 9px;min-height:92px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;box-shadow:var(--shadow);transition:transform .18s,border .18s,background .18s;text-align:left;color:var(--ink)}.quick:hover{transform:translateY(-3px);border-color:#75baff;background:linear-gradient(145deg,var(--surface),#eaf4ff)}body.dark .quick:hover{background:#16365c}.quick .qicon{width:34px;height:34px;border-radius:11px;background:#fff0bd;color:#092d63;display:grid;place-items:center;font-size:1.2rem}.quick strong{font-size:.76rem;line-height:1.2}.quick small{font-size:.64rem;color:var(--muted);font-weight:750}
-/* operational cards */.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.05fr) minmax(260px,.8fr);gap:12px;align-items:stretch}.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px;min-width:0}.panel-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}.panel-icon{background:linear-gradient(145deg,#ffe78e,#ffc52d);color:#092d68;border-radius:10px;padding:8px;font-size:1.05rem;flex-shrink:0}.panel-head h3{font-size:.94rem;margin:0;flex:1;font-weight:950}.pill{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:6px 9px;color:var(--blue);font-size:.67rem}.item{display:grid;grid-template-columns:43px minmax(0,1fr) 12px;gap:9px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.datebadge{background:linear-gradient(145deg,#0d73d8,#073577);color:#fff;border-radius:9px;text-align:center;padding:5px 2px;line-height:1.05}.datebadge strong{font-size:1.12rem;display:block}.datebadge span{font-size:.63rem}.item h4{font-size:.76rem;line-height:1.25;margin:0 0 3px;font-weight:950}.item p{font-size:.68rem;color:var(--muted);margin:0;line-height:1.3}.item .arrow{color:var(--blue)}.important{background:#f3222d;color:#fff;border:0;border-radius:5px;padding:4px 6px;font-size:.6rem;display:inline-block;margin-right:4px;animation:intekPentingBlink 1.6s ease-in-out infinite!important;-webkit-animation:intekPentingBlink 1.6s ease-in-out infinite!important;will-change:opacity,filter,box-shadow}@keyframes pulse{50%{box-shadow:0 0 0 5px #f3222d1c;filter:brightness(1.1)}}
-.count-panel{background:linear-gradient(160deg,#092f66,#061f48);color:white;border:0}.count-panel .panel-head h3{color:white}.count-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.count-card{position:relative;overflow:hidden;min-height:95px;background:#ffffff0c;border:1px solid #ffffff25;border-radius:13px;padding:11px;display:grid;grid-template-columns:35px minmax(0,1fr);align-items:center;gap:7px;transition:transform .2s,border .2s}.count-card:hover{transform:translateY(-2px);border-color:#f7c644}.count-card .cicon{font-size:1.55rem;color:#f7c644}.count-card small{display:block;color:#c7dcf8;font-size:.59rem;line-height:1.35}.count-card strong{display:block;font-size:.76rem;margin:3px 0}.count-number{font-size:1.55rem!important;color:#ffd65b;font-weight:1000;line-height:1}.count-status{font-size:.58rem;color:#d8e7fa;margin-top:3px}/* V21.3.2 — status acara mengikut tempoh */
-.count-card.ongoing{
-  background:#12634f;
-  border-color:#45e0a8;
-  animation:intekEventOngoingBlink 1.15s ease-in-out infinite;
-  -webkit-animation:intekEventOngoingBlink 1.15s ease-in-out infinite;
-}
-.count-card.elapsed{
-  background:#164b46;
-  border-color:#4dd3a4;
-  animation:none!important;
-  -webkit-animation:none!important;
-}
-.count-card.ongoing .count-number,
-.count-card.elapsed .count-number{color:#74edbf}
-.count-card.ongoing .count-status,
-.count-card.elapsed .count-status{color:#d8fff0}
-.count-card.finished{
-  background:#343b46;
-  border-color:#59616d;
-  animation:none!important;
-  -webkit-animation:none!important;
-}
-.count-card.finished .count-number{color:#c5ccd5}
-.count-card.finished .count-status{color:#e0e4e9}
-@keyframes intekEventOngoingBlink{
-  0%,100%{filter:brightness(1);}
-  50%{filter:brightness(1.32);}
-}
-@-webkit-keyframes intekEventOngoingBlink{
-  0%,100%{filter:brightness(1);}
-  50%{filter:brightness(1.32);}
-}
-@media(prefers-reduced-motion:reduce){.count-card.ongoing{animation:none!important;-webkit-animation:none!important}}
-.count-card.urgent .count-number,
-.count-card.urgent .count-status{
-  color:#ff3b4f!important;
-  animation:intekCountdownBlink 1.15s steps(2, end) infinite!important;
-  -webkit-animation:intekCountdownBlink 1.15s steps(2, end) infinite!important;
-  opacity:1;
-  will-change:opacity;
-}
-@keyframes intekCountdownBlink{
-  0%, 49% { opacity:1; visibility:visible; }
-  50%, 99% { opacity:.18; visibility:visible; }
-  100% { opacity:1; visibility:visible; }
-}
-@-webkit-keyframes intekCountdownBlink{
-  0%, 49% { opacity:1; }
-  50%, 99% { opacity:.18; }
-  100% { opacity:1; }
-}
-.count-card.done.urgent .count-number,
-.count-card.done.urgent .count-status{
-  color:#74edbf!important;
-  animation:none!important;
-  -webkit-animation:none!important;
-}
-
-.count-note{font-size:.64rem;color:#c7dcf8;margin:10px 2px 0;line-height:1.4}
-/* lower area */.lower-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px;margin-top:12px}.left-lower{display:grid;gap:10px;min-width:0}.prayer{display:grid;grid-template-columns:125px repeat(5,minmax(0,1fr));gap:5px;align-items:stretch;background:linear-gradient(100deg,#082653,#0b4d91);color:white;border-radius:15px;padding:10px}.prayer-intro strong{color:#ffcf38;display:block;margin-bottom:4px;font-size:.83rem}.prayer-intro span{font-size:.66rem;line-height:1.45;display:block}.prayertime{background:#fff;color:#12305e;border-radius:9px;text-align:center;padding:8px 2px;font-size:.65rem;display:flex;flex-direction:column;justify-content:center}.prayertime b{font-size:.83rem;margin-top:3px}.prayertime span{font-size:.95rem}.quote{background:linear-gradient(115deg,#082653,#0b4d91);color:white;border-radius:15px;padding:15px;display:flex;flex-direction:column;justify-content:center;min-height:90px}.quote strong{color:#ffcf38;font-family:Georgia,serif;font-style:italic;font-size:1rem}.quote p{font-size:.78rem;line-height:1.45;margin:7px 0 0}.quote small{font-size:.66rem;color:#d8e8ff}.statsrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;align-items:center;gap:11px;box-shadow:var(--shadow);min-width:0;min-height:92px;transition:transform .18s,box-shadow .18s}.stat:hover{transform:translateY(-3px);box-shadow:0 12px 26px #123e7118}.stat .sym{width:46px;height:46px;flex:0 0 46px;border-radius:13px;display:grid;place-items:center;font-size:1.65rem;line-height:1;background:#e5f1ff;color:#147deb}.stat:nth-child(2) .sym{background:#fff2d5;color:#d99500}.stat:nth-child(3) .sym{background:#e1f7ee;color:#15966b}.stat:nth-child(4) .sym{background:#f0e9ff;color:#7952c7}.stat:nth-child(5) .sym{background:#fce7ef;color:#d9467a}.stat:nth-child(6) .sym{background:#e0f2fe;color:#0284c7}.stat strong{font-size:1.45rem;line-height:1.1;display:block;color:var(--ink)}.stat small{font-size:.68rem;color:var(--muted);font-weight:850;letter-spacing:.4px}.social{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:13px}.social h3{font-size:.83rem;margin:0}.social p{font-size:.65rem;color:var(--muted);margin:4px 0 0}.social-icons{display:flex;gap:9px;align-items:center}.social-icons a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#eaf3ff;box-shadow:0 3px 10px #0b4a8b18;transition:transform .18s}.social-icons a:hover{transform:translateY(-3px) scale(1.07)}.social-icons svg{width:29px;height:29px}.slider{min-height:300px;position:relative;overflow:hidden;border-radius:18px;background:#082d63;box-shadow:var(--shadow);border:1px solid var(--line)}.slide{position:absolute;inset:0;opacity:0;transition:opacity .65s}.slide.active{opacity:1}.slide img{width:100%;height:100%;object-fit:cover;display:block}.slide:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#041b3ed9)}.slide figcaption{position:absolute;z-index:1;left:18px;right:18px;bottom:38px;color:white;font-size:1rem;font-weight:950;text-shadow:0 2px 10px #0008}.slider-dots{position:absolute;right:15px;bottom:15px;z-index:2;display:flex;gap:6px}.slider-dots button{width:9px;height:9px;border-radius:50%;border:1px solid white;padding:0;background:#ffffff70}.slider-dots button.active{background:#f7c644;transform:scale(1.2)}.slider-label{position:absolute;z-index:2;top:14px;left:14px;background:#06295dcc;color:#fff;padding:6px 9px;border-radius:8px;font-size:.62rem;letter-spacing:1px}
-.portal-order-host{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;margin:0 0 14px}
-.portal-order-host>#quick,.portal-order-host>#slider{grid-column:1/-1;min-width:0}
-.portal-order-host>#announcementsPanel,.portal-order-host>#countdownPanel{min-width:0}
-.portal-order-host>#slider{margin-top:0}
-@media(max-width:760px){.portal-order-host{grid-template-columns:1fr;gap:12px}.portal-order-host>#quick,.portal-order-host>#slider{grid-column:1}}
-/* V1.2 — Info Mingguan dan Countdown sebaris di bawah ticker */
-/* V1.3 — nisbah 70:30 dan tinggi seragam untuk dua panel utama */
-.weekly-countdown-row{
-  display:grid;
-  grid-template-columns:minmax(0,7fr) minmax(0,3fr);
-  gap:12px;
-  align-items:stretch;
-  margin:10px 0 14px;
-}
-.weekly-countdown-row > #weeklyInfoSection,
-.weekly-countdown-row > #countdownPanel{
-  box-sizing:border-box;
-  width:100%;
-  max-width:none;
-  min-width:0;
-  min-height:100%;
-  height:100%;
-  margin:0;
-  align-self:stretch;
-}
-.weekly-countdown-row > #weeklyInfoSection{
-  display:flex;
-  flex-direction:column;
-  padding-left:8px;
-  padding-right:8px;
-}
-.weekly-countdown-row #weeklySlider{flex:1;min-height:0}
-.weekly-countdown-row #weeklySlideCard{height:100%;box-sizing:border-box}
-.weekly-countdown-row > #countdownPanel{
-  display:flex;
-  flex-direction:column;
-}
-.weekly-countdown-row > #countdownPanel .count-grid{
-  flex:1;
-  align-content:stretch;
-  grid-auto-rows:minmax(0,1fr);
-}
-.weekly-countdown-row > #countdownPanel .count-card{min-width:0}
-@media(max-width:900px){
-  .weekly-countdown-row{grid-template-columns:minmax(0,1fr)}
-  .weekly-countdown-row > #weeklyInfoSection,
-  .weekly-countdown-row > #countdownPanel{height:auto;min-height:0}
-  .weekly-countdown-row .weekly-info-section{padding-left:10px;padding-right:10px}
-  .weekly-countdown-row #weeklySlideCard{height:auto}
-  .weekly-countdown-row > #countdownPanel .count-grid{grid-auto-rows:auto}
-}
-@media(max-width:480px){
-  .weekly-countdown-row .count-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-  .weekly-countdown-row .count-card{min-height:92px;padding:8px;grid-template-columns:28px minmax(0,1fr);gap:5px}
-  .weekly-countdown-row .count-card .cicon{font-size:1.25rem}
-  .weekly-countdown-row .count-number{font-size:1.3rem!important}
-}
-
-/* V1.1 — susun atur enam baris utama selepas Info Mingguan */
-.portal-order-host{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch;margin:0 0 14px}
-.portal-row{display:grid;min-width:0;gap:12px;align-items:stretch}
-.portal-row-full{grid-template-columns:minmax(0,1fr)}
-.portal-row-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.portal-row-enrolment{grid-template-columns:minmax(300px,.82fr) minmax(0,1.18fr)}
-.portal-row #quick,.portal-row #countdownPanel,.portal-row #announcementsPanel,.portal-row #upcomingProgramsPanel,.portal-row #intekCalendar,.portal-row .social,.portal-row #slider{min-width:0;width:100%;margin:0}
-.portal-row #countdownPanel{grid-column:auto}
-.portal-row .enrolment-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start;min-width:0}
-.portal-row .stat{min-width:0}
-.portal-row #slider{min-height:300px;height:100%}
-.portal-row #intekCalendar{grid-column:1/-1}
-.portal-row .social{grid-column:1/-1}
-@media(max-width:900px){.portal-row-enrolment{grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr)}.portal-row .enrolment-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.portal-row-split,.portal-row-enrolment{grid-template-columns:minmax(0,1fr)}.portal-row .enrolment-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.portal-row #slider{min-height:260px}}
-@media(max-width:480px){.portal-row .enrolment-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-row #slider{min-height:220px}}
-footer{padding:15px 3px 3px;display:flex;justify-content:space-between;gap:12px;font-size:.66rem;color:var(--muted)}.toast{display:none;position:fixed;right:18px;bottom:18px;background:var(--navy);color:white;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:30;max-width:min(360px,calc(100vw - 36px));font-size:.82rem}.toast.show{display:block;animation:toastIn .2s ease-out}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.modal-backdrop{display:none;position:fixed;inset:0;background:#06162dcc;z-index:25;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{background:var(--surface);color:var(--ink);width:min(500px,100%);border-radius:18px;padding:21px;box-shadow:0 20px 60px #0005}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.modal h3{margin:0}.close{border:0;background:transparent;color:var(--ink);font-size:1.4rem}.class-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.class-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}.class-stat strong{font-size:1.5rem;display:block}.class-picker{display:flex;gap:7px;flex-wrap:wrap}.class-picker button{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--surface);color:var(--ink)}.class-picker button:hover{background:var(--gold);color:#102b60}
-@media(max-width:1400px){.shell{grid-template-columns:220px minmax(0,1fr)}.dashboard-grid{grid-template-columns:1fr 1fr}.count-panel{grid-column:span 2}.count-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.count-card{min-height:96px}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr 1fr}.slider{min-height:280px}}
-@media(max-width:1050px){.shell{grid-template-columns:190px minmax(0,1fr)}main{padding:12px}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:24px 25px;background:linear-gradient(112deg,#fff 0%,#fff 78%,#fffaf0 100%)}.hero-copy h2{font-size:clamp(2.1rem,5vw,3.1rem)}.hero-visual{min-height:280px;clip-path:none;margin-left:0}.dashboard-grid{grid-template-columns:1fr 1fr}.count-panel{grid-column:span 2}.count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}.slider{min-height:300px}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{padding:9px 10px;gap:8px}.brand{padding:0 3px 9px;gap:10px}.brand img{width:43px;height:48px}.brand h2{font-size:.95rem}.brand p{font-size:.58rem}.nav-label{display:none}.nav{display:flex;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin}.nav button{min-width:max-content;width:auto;padding:8px 10px}.nav button span:last-child{font-size:.7rem}.nav button .ico{width:24px;height:24px}.side-bottom{display:none}.topbar{align-items:flex-start;flex-direction:column}.tools{justify-content:flex-start;width:100%}.search{flex:1;min-width:100px}.hero-copy{padding:24px 20px}.hero-copy h2{font-size:clamp(2rem,8vw,3.3rem)}.hero-visual{min-height:260px;clip-path:none;margin-left:0}.clockcard{width:205px;right:10px;top:10px}.clock{width:72px;height:72px}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.quick{min-height:84px;padding:10px}.quick strong{font-size:.7rem}.dashboard-grid{grid-template-columns:1fr}.count-panel{grid-column:auto}.count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}.prayer{grid-template-columns:repeat(3,minmax(0,1fr))}.prayer-intro{grid-column:span 3}.statsrow{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{min-height:105px}.slider{min-height:260px}footer{flex-direction:column}}
-@media(max-width:420px){main{padding:9px}.tools{gap:4px}.toolgroup button,.iconbtn{padding:7px 8px}.hero-copy{padding:20px 17px}.hero-copy h2{font-size:clamp(1.85rem,9vw,2.5rem);letter-spacing:-.8px}.hero-copy .sub{font-size:.62rem;letter-spacing:1.2px}.hero-visual{min-height:235px;clip-path:none;margin-left:0}.clockcard{width:190px;padding:9px}.clock{width:65px;height:65px}.datebox .daynum{font-size:1.7rem}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.count-grid{gap:6px}.count-card{padding:9px;grid-template-columns:28px minmax(0,1fr)}.count-card .cicon{font-size:1.25rem}.count-number{font-size:1.35rem!important}.panel{padding:11px}.item{grid-template-columns:39px minmax(0,1fr) 9px;gap:7px}.item h4{font-size:.72rem}.item p{font-size:.64rem}.prayer{grid-template-columns:repeat(2,minmax(0,1fr))}.prayer-intro{grid-column:span 2}.statsrow{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-height:88px;padding:10px;gap:8px}.stat .sym{width:40px;height:40px;flex-basis:40px;font-size:1.45rem}.stat strong{font-size:1.3rem}.social{align-items:flex-start;flex-direction:column}.social-icons{width:100%;justify-content:space-between}.social-icons a{width:40px;height:40px}.slider{min-height:220px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.ticker-text{animation:marquee 28s linear infinite!important;animation-iteration-count:infinite!important;transform:translateX(0)}}
-
-/* Badge PENTING: animasi denyut sederhana */
-.badge-penting, .important-badge, .badge.important, .penting-badge {
-  animation: pentingPulse 1.6s ease-in-out infinite;
-  transform-origin: center;
-}
-@keyframes pentingPulse {
-  0%, 100% { opacity: 1; filter: brightness(1); }
-  50% { opacity: .58; filter: brightness(1.08); }
-}
-
-
-
-/* V15.6 FIX: sasarkan badge sebenar dalam kad pengumuman (.item .important) */
-.item .important,
-.item h4 .important {
-  animation: intekPentingBlink 1.6s ease-in-out infinite !important;
-  -webkit-animation: intekPentingBlink 1.6s ease-in-out infinite !important;
-  opacity: 1;
-  will-change: opacity, filter, box-shadow;
-}
-@keyframes intekPentingBlink {
-  0%, 100% { opacity: 1; filter: brightness(1); box-shadow: 0 0 0 0 #f3222d00; }
-  50% { opacity: .28; filter: brightness(1.25); box-shadow: 0 0 0 4px #f3222d24; }
-}
-@-webkit-keyframes intekPentingBlink {
-  0%, 100% { opacity: 1; -webkit-filter: brightness(1); box-shadow: 0 0 0 0 #f3222d00; }
-  50% { opacity: .28; -webkit-filter: brightness(1.25); box-shadow: 0 0 0 4px #f3222d24; }
-}
-/* Pastikan badge masih beranimasi walaupun tetapan reduced-motion aktif. */
-@media (prefers-reduced-motion: reduce) {
-  .item .important { animation: intekPentingBlink 1.6s ease-in-out infinite !important; }
-}
-
-
-/* V16 — Waktu Solat dan Mutiara Islam di sebelah butang hero */
-.hero{
-  min-height:410px;
-  grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr);
-  padding-bottom:0;
-}
-.hero-copy{
-  padding-bottom:110px;
-  background:linear-gradient(112deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.94) 70%,rgba(255,250,240,.80) 100%);
-}
-.hero-copy:after{background:linear-gradient(90deg,#fff0 0%,rgba(255,250,240,.48) 75%)}
-.hero-prayer-strip{
-  position:absolute;
-  z-index:4;
-  left:31%;
-  right:18px;
-  bottom:20px;
-  display:grid;
-  grid-template-columns:minmax(0,1.35fr) minmax(190px,.9fr);
-  gap:10px;
-  align-items:stretch;
-}
-.hero-prayer-strip .prayer{
-  transform:translateY(-48px);
-  grid-template-columns:105px repeat(5,minmax(0,1fr));
-  gap:4px;
-  padding:8px;
-  color:#fff;
-  background:rgba(8,38,83,.30);
-  border:1px solid rgba(255,255,255,.50);
-  border-radius:15px;
-  box-shadow:0 7px 20px rgba(0,20,55,.13);
-  -webkit-backdrop-filter:blur(9px) saturate(1.15);
-  backdrop-filter:blur(9px) saturate(1.15);
-}
-.hero-prayer-strip .prayer-intro strong{font-size:.76rem}
-.hero-prayer-strip .prayer-intro span{font-size:.59rem;line-height:1.3}
-.hero-prayer-strip .prayertime{
-  background:rgba(255,255,255,.30);
-  color:#082653;
-  border:1px solid rgba(255,255,255,.55);
-  padding:5px 2px;
-  font-size:.58rem;
-  -webkit-backdrop-filter:blur(5px);
-  backdrop-filter:blur(5px);
-}
-.hero-prayer-strip .prayertime b{font-size:.76rem;margin-top:2px}
-.hero-prayer-strip .prayertime span{font-size:.82rem}
-.hero-prayer-strip .quote{
-  transform:translateY(-48px);
-  min-height:0;
-  padding:10px 13px;
-  background:rgba(8,38,83,.30);
-  color:#fff;
-  border:1px solid rgba(255,255,255,.50);
-  border-radius:15px;
-  box-shadow:0 7px 20px rgba(0,20,55,.13);
-  -webkit-backdrop-filter:blur(9px) saturate(1.15);
-  backdrop-filter:blur(9px) saturate(1.15);
-}
-.hero-prayer-strip .quote strong{font-size:.9rem}
-.hero-prayer-strip .quote p{font-size:.68rem;line-height:1.35;margin-top:5px}
-.hero-prayer-strip .quote small{font-size:.59rem}
-.statsrow{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
-.stat{position:relative;overflow:hidden;min-height:112px;padding:13px 12px;gap:10px;border-radius:15px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;background:linear-gradient(145deg,var(--card-bg,#eaf3ff),var(--surface) 82%);border:1px solid var(--card-line,#cfe0f5);box-shadow:0 7px 18px #123e7112;transition:transform .2s,box-shadow .2s}
-.stat:after{content:"";position:absolute;right:-17px;bottom:-22px;width:78px;height:78px;border-radius:50%;background:var(--card-color,#147deB);opacity:.09;pointer-events:none}
-.stat:hover{transform:translateY(-3px);box-shadow:0 12px 22px #123e711c}
-.stat .sym{width:45px;height:45px;display:grid;place-items:center;border-radius:13px;background:var(--card-color,#147deb);color:white;font-size:1.8rem;line-height:1;box-shadow:0 5px 12px color-mix(in srgb,var(--card-color,#147deb) 24%,transparent)}
-.stat strong{font-size:1.55rem;line-height:1.05;display:block;color:var(--card-ink,#10366f);font-weight:1000}
-.stat small{font-size:.65rem;letter-spacing:.7px;color:var(--card-ink,#244a7e);font-weight:900}
-.stat:nth-child(1){--card-bg:#e5f1ff;--card-line:#b7d5ff;--card-color:#147deb;--card-ink:#10366f}
-.stat:nth-child(2){--card-bg:#fff2d5;--card-line:#f3d38d;--card-color:#d99500;--card-ink:#754900}
-.stat:nth-child(3){--card-bg:#e1f7ee;--card-line:#a9e4ce;--card-color:#15966b;--card-ink:#075b43}
-.stat:nth-child(4){--card-bg:#f0e9ff;--card-line:#d0beff;--card-color:#7952c7;--card-ink:#482a88}
-.stat:nth-child(5){--card-bg:#fce7ef;--card-line:#f5b9d0;--card-color:#d9467a;--card-ink:#9d174d}
-.stat:nth-child(6){--card-bg:#e0f2fe;--card-line:#a5ddfb;--card-color:#0284c7;--card-ink:#075985}
-.prayertime.soon{animation:prayerSoonBlink 1s ease-in-out infinite!important;border:2px solid #e5a000!important;background:rgba(255,239,181,.96)!important;box-shadow:0 0 0 3px rgba(255,193,7,.20),0 0 18px rgba(255,193,7,.45)!important}
-@keyframes prayerSoonBlink{0%,100%{opacity:1;filter:saturate(1)}50%{opacity:.48;filter:saturate(1.4)}}
-@media(max-width:1200px){
-  .hero{min-height:430px}
-  .hero-prayer-strip{left:24%;right:14px;grid-template-columns:minmax(0,1.2fr) minmax(170px,.8fr)}
-  .hero-prayer-strip .prayer{grid-template-columns:82px repeat(5,minmax(0,1fr))}
-}
-@media(max-width:1050px){
-  .hero{grid-template-columns:1fr;min-height:0;padding-bottom:0}
-  .hero-copy{padding-bottom:22px}
-  .hero-prayer-strip{
-    position:relative;left:auto;right:auto;bottom:auto;
-    margin:0 14px 14px;
-    grid-template-columns:minmax(0,1.2fr) minmax(180px,.8fr);
-  }
-  .hero-prayer-strip .prayer,.hero-prayer-strip .quote{transform:none}
-  .hero-prayer-strip .prayer{grid-template-columns:82px repeat(5,minmax(0,1fr))}
-  .hero-visual{min-height:280px}
-}
-@media(max-width:760px){
-  .hero-prayer-strip{grid-template-columns:1fr;gap:8px;margin:0 12px 12px}
-  .hero-prayer-strip .prayer{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .hero-prayer-strip .prayer-intro{grid-column:1/-1}
-  .hero-prayer-strip .quote{min-height:80px}
-}
-@media(max-width:480px){
-  .hero-prayer-strip .prayer{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-  .hero-prayer-strip .prayer-intro{grid-column:1/-1}
-  .hero-prayer-strip .prayertime{min-height:64px}
-}
-
-
-/* V16.1 — Ikon media sosial lebih besar dan foto memenuhi keseluruhan frame */
-.social-icons{gap:14px;align-items:center}
-.social-icons a{
-  width:54px;
-  height:54px;
-  flex:0 0 54px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:#eaf3ff;
-  box-shadow:0 5px 14px rgba(11,74,139,.20);
-  transition:transform .2s ease,box-shadow .2s ease;
-}
-.social-icons a:hover{
-  transform:translateY(-4px) scale(1.10);
-  box-shadow:0 8px 20px rgba(11,74,139,.28);
-}
-.social-icons svg{width:38px;height:38px;display:block}
-.slider{padding:0!important;isolation:isolate}
-.slider .slide{
-  margin:0!important;
-  padding:0!important;
-  width:100%;
-  height:100%;
-  inset:0;
-  border:0;
-}
-.slider .slide img{
-  display:block;
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  max-width:none;
-  object-fit:cover;
-  object-position:center;
-}
-@media(max-width:760px){
-  .social{flex-wrap:wrap;gap:12px}
-  .social-icons{gap:10px;flex-wrap:wrap}
-  .social-icons a{width:48px;height:48px;flex-basis:48px}
-  .social-icons svg{width:34px;height:34px}
-}
-
-/* V17 — susun atur responsif untuk enam kad statistik */
-@media(max-width:1050px){.statsrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:480px){.statsrow{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-height:88px;padding:10px;gap:8px}.stat .sym{width:40px;height:40px;flex-basis:40px;font-size:1.45rem}.stat strong{font-size:1.3rem}}
-
-/* V18 — Akses Pantas: kad berwarna, ikon berwarna dan latar abstrak */
-.quick-grid{gap:10px}
-.quick{
-  --card-a:#eaf4ff;--card-b:#d9eaff;--card-edge:#a9d0ff;--icon-a:#0878e8;--icon-b:#0b4d91;--card-ink:#10366f;
-  position:relative;isolation:isolate;overflow:hidden;min-height:120px;padding:13px 12px;gap:9px;border-radius:17px;
-  background:linear-gradient(145deg,#fff 0%,var(--card-a) 100%);
-  border:1px solid var(--card-edge);box-shadow:0 7px 18px rgba(12,55,105,.09);
-  color:var(--card-ink);transition:transform .2s,box-shadow .2s,border-color .2s;
-}
-.quick:before,.quick:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;background:var(--card-b);opacity:.58;transition:transform .25s,opacity .25s}
-.quick:before{width:100px;height:100px;right:-38px;bottom:-46px}
-.quick:after{width:48px;height:48px;right:22px;bottom:-29px;opacity:.42}
-.quick:nth-child(2){--card-a:#fff7e3;--card-b:#ffe7a5;--card-edge:#ffd36b;--icon-a:#ffd65e;--icon-b:#ffad20;--card-ink:#694000}
-.quick:nth-child(3){--card-a:#e9faf4;--card-b:#a8ecd8;--card-edge:#8bdfc5;--icon-a:#17b98a;--icon-b:#078463;--card-ink:#075b43}
-.quick:nth-child(4){--card-a:#f4edff;--card-b:#d6c2ff;--card-edge:#c3a5ff;--icon-a:#a477f5;--icon-b:#7043c7;--card-ink:#482a88}
-.quick:nth-child(5){--card-a:#fff0f5;--card-b:#ffbfd3;--card-edge:#ffa2bf;--icon-a:#fa6d9b;--icon-b:#d92f6b;--card-ink:#941746}
-.quick:nth-child(6){--card-a:#eaf8ff;--card-b:#a8e1ff;--card-edge:#8ad5ff;--icon-a:#27b8f4;--icon-b:#0878c8;--card-ink:#075985}
-.quick .qicon{
-  position:relative;z-index:1;width:44px;height:44px;flex:0 0 44px;border-radius:14px;
-  background:linear-gradient(145deg,var(--icon-a),var(--icon-b));color:#fff;
-  display:grid;place-items:center;box-shadow:0 6px 13px color-mix(in srgb,var(--icon-b) 24%,transparent);
-}
-.quick:nth-child(2) .qicon{color:#183c68;box-shadow:0 6px 13px #ffbd3630}
-.quick .qicon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.quick strong,.quick small{position:relative;z-index:1}
-.quick strong{font-size:.79rem;letter-spacing:-.1px}
-.quick small{font-size:.66rem;line-height:1.35;color:color-mix(in srgb,var(--card-ink) 72%,#8292a8)}
-.quick:hover{transform:translateY(-4px);border-color:var(--icon-a);box-shadow:0 12px 24px rgba(12,55,105,.15)}
-.quick:hover:before{transform:scale(1.18);opacity:.75}
-.quick .qicon{transition:background .18s,color .18s,transform .18s,box-shadow .18s}
-.quick:hover .qicon{transform:translateY(-2px) scale(1.04);box-shadow:0 8px 17px color-mix(in srgb,var(--icon-b) 32%,transparent)}
-@media(prefers-reduced-motion:reduce){.quick,.quick:before,.quick:after,.quick .qicon{transition:none}}
-/* Kurangkan ketinggian banner supaya ruang kosong di bawah panel waktu solat berkurang. */
-.hero{min-height:350px}
-.hero-visual{min-height:350px}
-.hero-copy{padding-bottom:88px}
-.hero-prayer-strip{bottom:8px}
-.hero-prayer-strip .prayer,.hero-prayer-strip .quote{transform:translateY(-16px)}
-@media(max-width:1200px){
-  .hero{min-height:365px}
-  .hero-visual{min-height:365px}
-  .hero-prayer-strip{bottom:8px}
-  .hero-prayer-strip .prayer,.hero-prayer-strip .quote{transform:translateY(-14px)}
-}
-@media(max-width:1050px){
-  .hero{min-height:0}
-  .hero-visual{min-height:280px}
-  .hero-copy{padding-bottom:22px}
-  .hero-prayer-strip{bottom:auto}
-  .hero-prayer-strip .prayer,.hero-prayer-strip .quote{transform:none}
-}
-@media(max-width:760px){.quick{min-height:100px;padding:11px}.quick .qicon{width:40px;height:40px;flex-basis:40px}}
-
-
-
-/* INTEK visitor analytics — isolated component; does not alter existing portal API styles */
-.visitor-stats-panel{margin-top:2px;padding:12px 11px;border-radius:14px;background:linear-gradient(150deg,#0b3267,#041a3a);color:#f4f8ff;border:1px solid #ffffff30;box-shadow:0 8px 20px #00142d24;font-size:.72rem;min-width:0}
-.visitor-stats-heading{display:flex;gap:7px;align-items:center;font-weight:950;color:#ffcf38;letter-spacing:.55px;margin-bottom:7px;font-size:.7rem}
-.visitor-stat-row{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid #ffffff20;line-height:1.25}
-.visitor-stat-row strong{font-size:.82rem;color:#ffe17c;font-variant-numeric:tabular-nums;white-space:nowrap}
-.visitor-dot{font-size:.55rem}.visitor-dot.green{color:#49e2a1}.visitor-dot.gold{color:#ffd44d}.visitor-dot.purple{color:#c5a5ff}.visitor-dot.orange{color:#ffad6a}.visitor-dot.blue{color:#70c8ff}
-.visitor-visits-details{margin-top:6px;border-top:1px solid #ffffff28;padding-top:6px}.visitor-visits-details summary{cursor:pointer;font-weight:850;color:#cce3ff;padding:5px 0;line-height:1.35}.visitor-visits-details summary:focus-visible{outline:2px solid #ffcf38;outline-offset:2px}
-#visitorStatsStatus{display:block;margin-top:8px;color:#cce3ff;font-size:.63rem;line-height:1.4}.visitor-stats-note{display:block;margin-top:5px;color:#9db9dc;font-size:.58rem;line-height:1.35}
-@media(max-width:760px){.visitor-stats-panel{margin:0 0 2px;padding:10px 12px}.visitor-stats-heading{font-size:.68rem}.visitor-stats-panel:not(:focus-within) .visitor-stat-row{padding:5px 0}.visitor-stats-panel .visitor-visits-details{max-width:100%}}
-@media(max-width:420px){.visitor-stats-panel{border-radius:11px}.visitor-stat-row{font-size:.69rem}}
-
-
-/* FIX: Susun label dan nombor jumlah lawatan pada desktop */
-.visitor-visits-details .visitor-stat-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.visitor-visits-details .visitor-stat-row>span{min-width:0;overflow-wrap:normal;white-space:normal}
-.visitor-visits-details .visitor-stat-row>strong{white-space:nowrap;text-align:right}
-@media(max-width:760px){.visitor-visits-details .visitor-stat-row{grid-template-columns:minmax(0,1fr) auto}}
-
-/* INTEK Calendar integration */
-.calendar-panel{margin:14px 0;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px;scroll-margin-top:14px}
-.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.calendar-toolbar h3{margin:0;font-size:1rem;font-weight:950}
-.calendar-toolbar p{margin:4px 0 0;color:var(--muted);font-size:.72rem}
-.calendar-actions{display:flex;gap:8px;flex-wrap:wrap}
-.calendar-actions a{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:9px 12px;font-size:.72rem;font-weight:850;border:1px solid var(--line)}
-.calendar-actions a.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
-.calendar-frame-wrap{position:relative;width:100%;height:680px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-.calendar-frame-wrap[hidden]{display:none}
-.calendar-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:10px 14px;background:var(--navy);color:#fff;font-size:.76rem;font-weight:900;cursor:pointer}
-.calendar-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.calendar-compact-note{font-size:.75rem;line-height:1.55;color:var(--muted);margin:10px 2px 2px}
-.calendar-panel.is-open .calendar-compact-note{display:none}
-.calendar-frame-wrap iframe{display:block;width:100%;height:100%;border:0}
-.calendar-access-note{font-size:.7rem;line-height:1.5;color:var(--muted);margin:9px 2px 0}
-@media(max-width:760px){.calendar-panel{padding:10px}.calendar-frame-wrap{height:600px}.calendar-toolbar{align-items:flex-start}.calendar-actions{width:100%}.calendar-actions a{flex:1}}
-@media(max-width:420px){.calendar-frame-wrap{height:540px}}
-
-
-.calendar-events-note{font-size:.68rem;line-height:1.45;color:var(--muted);margin:8px 0 0}.calendar-events-empty{padding:12px 0;font-size:.74rem;color:var(--muted)}
-
-/* ===== INFO MINGGUAN INTEK ===== */
-.weekly-info-section {
-  width: 100%;
-  margin: 18px auto;
-  padding: 0 16px;
-  max-width: 1400px;
-  color: var(--text-color, #17324d);
-}
-
-.weekly-info-heading {
-  text-align: center;
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  margin: 0 0 14px;
-  color: var(--primary-color, #174b83);
-}
-
-.weekly-info-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.weekly-info-card {
-  padding: 18px 20px;
-  border: 1px solid rgba(40, 100, 160, 0.16);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 4px 14px rgba(20, 50, 80, 0.07);
-}
-
-.weekly-info-label {
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: #55728f;
-  margin-bottom: 8px;
-}
-
-.weekly-info-value {
-  font-size: 1.2rem;
-  font-weight: 800;
-  line-height: 1.4;
-  color: #174b83;
-}
-
-.weekly-info-description {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin-top: 7px;
-  color: #526579;
-}
-
-.weekly-teachers-heading {
-  margin: 20px 0 10px;
-  text-align: center;
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: var(--primary-color, #174b83);
-}
-
-.weekly-teachers-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.weekly-teacher-card {
-  padding: 13px 16px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(40, 100, 160, 0.14);
-  text-align: center;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #294b6b;
-  box-shadow: 0 3px 10px rgba(20, 50, 80, 0.05);
-}
-
-.weekly-info-empty {
-  display: none;
-}
-
-/* Responsive */
-@media (max-width: 760px) {
-  .weekly-info-section {
-    padding: 0 10px;
-    margin: 14px auto;
-  }
-
-  .weekly-info-cards {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .weekly-info-card {
-    padding: 15px;
-  }
-
-  .weekly-info-value {
-    font-size: 1.05rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .weekly-info-heading {
-    font-size: 1rem;
-  }
-
-  .weekly-teacher-card {
-    padding: 11px 8px;
-    font-size: 0.82rem;
-  }
-}
-
-/* ===== FINAL STAGE: Hero photo overlay + weekly slider + prayer/quote states ===== */
-.hero-copy{
-  background-image:
-    linear-gradient(90deg,rgba(255,255,255,.90) 0%,rgba(255,255,255,.82) 34%,rgba(255,255,255,.68) 65%,rgba(255,250,240,.88) 100%),
-    url('assets/intek-teachers-bg.jpg') !important;
-  background-size:cover,cover;
-  background-position:center,58% 43%;
-  background-repeat:no-repeat;
-}
-body.dark .hero-copy{
-  background-image:
-    linear-gradient(90deg,rgba(7,22,42,.94) 0%,rgba(7,22,42,.88) 38%,rgba(7,22,42,.76) 70%,rgba(12,30,53,.90) 100%),
-    url('assets/intek-teachers-bg.jpg') !important;
-}
-.hero-copy:after{
-  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,250,240,.25) 75%) !important;
-}
-body.dark .hero-copy:after{background:linear-gradient(90deg,transparent,rgba(7,22,42,.3)) !important}
-
-/* Three-week information carousel */
-.weekly-info-section{margin:18px auto 20px;padding:0 16px;max-width:1400px}
-.weekly-info-heading{font-size:1.15rem;letter-spacing:1.5px;margin:0 0 13px;color:#174b83}
-.weekly-slider{position:relative;display:flex;align-items:stretch;gap:10px;max-width:100%;touch-action:pan-y}
-.weekly-slide-card{
-  flex:1;min-width:0;padding:16px 18px 14px;border:1px solid #cbdcf0;border-radius:18px;
-  background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(239,246,255,.96));
-  box-shadow:0 8px 22px rgba(20,50,80,.08);overflow:hidden;
-  transition:opacity .22s ease,transform .22s ease;
-}
-.weekly-slide-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.weekly-period-label{font-size:.68rem;font-weight:950;letter-spacing:1.1px;color:#a87912}
-.weekly-position{font-size:.65rem;font-weight:850;color:#6c829e}
-.weekly-info-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.weekly-info-card{padding:16px 18px;border:1px solid rgba(40,100,160,.16);border-radius:15px;background:rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(20,50,80,.06);min-width:0}
-.weekly-info-label{font-size:.72rem;font-weight:850;letter-spacing:.9px;color:#55728f;margin-bottom:7px}
-.weekly-info-value{font-size:1.12rem;font-weight:900;line-height:1.35;color:#174b83;overflow-wrap:anywhere}
-#weeklyTheme{color:#8b1e2d !important}
-.weekly-week-number{font-size:1.55rem;letter-spacing:.2px;color:#8b1e2d !important}
-.weekly-week-number.current-week-blink{color:#8b1e2d !important;animation:weeklyNumberPulse .9s ease-in-out infinite !important;will-change:opacity,filter}
-@keyframes weeklyNumberPulse{0%,100%{opacity:1;filter:brightness(1);text-shadow:0 0 0 transparent}50%{opacity:.22;filter:brightness(1.18);text-shadow:0 0 12px rgba(139,30,45,.35)}}
-.weekly-info-description{font-size:.82rem;line-height:1.5;margin-top:6px;color:#526579}
-.weekly-teachers-heading{margin:15px 0 9px;text-align:center;font-size:.83rem;font-weight:900;letter-spacing:.9px;color:#174b83}
-.weekly-teachers-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.weekly-teacher-card{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;border-radius:12px;background:#fff4cc;border:1px solid #f0d98e;text-align:center;font-size:.82rem;font-weight:800;color:#294b6b;box-shadow:0 3px 10px rgba(20,50,80,.04)}
-.weekly-teacher-icon{display:inline-flex;flex:0 0 18px;width:18px;height:18px;align-items:center;justify-content:center;color:#9a7415}
-.weekly-teacher-icon svg{display:block;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.weekly-teacher-name{min-width:0}
-body.dark .weekly-teacher-card{background:#4b411f;border-color:#8b7535;color:#fff0bd}
-body.dark .weekly-teacher-icon{color:#f4d36e}
-.weekly-info-empty{display:none;margin-top:10px;padding:9px 12px;border-radius:10px;background:#fff7e3;border:1px solid #f2d58a;color:#795b17;text-align:center;font-size:.76rem;font-weight:800}
-.weekly-info-empty.show{display:block}
-.weekly-nav{align-self:center;flex:0 0 38px;width:38px;height:42px;border:1px solid #cbdcf0;border-radius:13px;background:#fff;color:#174b83;font-size:1.7rem;line-height:1;box-shadow:0 4px 12px rgba(20,50,80,.08);transition:background .18s,transform .18s}
-.weekly-nav:hover:not(:disabled){background:#e8f2ff;transform:scale(1.04)}
-.weekly-nav:disabled{opacity:.32;cursor:not-allowed}
-.weekly-dots{display:flex;justify-content:center;gap:9px;margin-top:11px}
-.weekly-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#b8c9dc;cursor:pointer;transition:all .2s}
-.weekly-dots button.active{width:25px;border-radius:8px;background:#174b83}
-body.dark .weekly-slide-card{background:linear-gradient(135deg,#102541,#142f50);border-color:#2a4365}
-body.dark .weekly-info-card{background:#0d2038;border-color:#2a4365}
-body.dark .weekly-info-heading,body.dark .weekly-info-value,body.dark .weekly-teachers-heading{color:#c9e0ff}
-body.dark .weekly-info-label,body.dark .weekly-info-description,body.dark .weekly-position{color:#b4c6df}
-body.dark .weekly-teacher-card{background:#173455;border-color:#2a4365;color:#e5f0ff}
-body.dark .weekly-info-empty{background:#493b1b;border-color:#806b34;color:#ffe8a3}
-body.dark .weekly-nav{background:#102541;border-color:#2a4365;color:#d7eaff}
-.prayertime.in-time{
-  background:rgba(30,160,95,.94)!important;color:#fff!important;border:2px solid #78e2aa!important;
-  box-shadow:0 0 0 2px rgba(32,190,112,.18),0 5px 16px rgba(0,80,45,.18)!important;
-}
-.prayertime.in-time b,.prayertime.in-time span{color:#fff!important}
-.prayertime.in-time.soon{animation:none!important}
-.quote{position:relative;overflow:hidden}
-.quote.quote-changing{animation:quoteFade .55s ease}
-@keyframes quoteFade{0%{opacity:.45;transform:translateY(3px)}100%{opacity:1;transform:translateY(0)}}
-.quote p{min-height:2.4em}
-@media(max-width:760px){
-  .weekly-info-section{padding:0 10px;margin:14px auto}
-  .weekly-slider{gap:5px}
-  .weekly-nav{flex-basis:30px;width:30px;height:38px;border-radius:10px}
-  .weekly-slide-card{padding:13px 11px}
-  .weekly-info-cards{grid-template-columns:1fr;gap:8px}
-  .weekly-info-card{padding:13px}
-  .weekly-week-number{font-size:1.35rem}
-  .weekly-teachers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:420px){
-  .weekly-info-heading{font-size:1rem}
-  .weekly-teacher-card{padding:10px 7px;font-size:.75rem}
-}
-@media(prefers-reduced-motion:reduce){
-  .quote.quote-changing{animation:none!important}
-}
-
-
-/* FINAL FIX: current week number blink must remain active on all devices */
-#weeklyWeekNo.weekly-week-number.current-week-blink{
-  color:#8b1e2d !important;
-  animation:weeklyNumberPulse .9s ease-in-out infinite !important;
-  will-change:opacity,filter;
-}
-@keyframes weeklyNumberPulse{
-  0%,100%{opacity:1;filter:brightness(1);text-shadow:0 0 0 transparent}
-  50%{opacity:.22;filter:brightness(1.18);text-shadow:0 0 12px rgba(139,30,45,.35)}
-}
-
-/* Dynamic category/submenu dialog */
-.menu-dialog-backdrop{position:fixed;inset:0;background:#03152dcc;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px}
-.menu-dialog-backdrop.show{display:flex}
-.menu-dialog{width:min(620px,100%);max-height:min(82vh,760px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 24px 80px #0005}
-.menu-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.menu-dialog-head h2{margin:0;font-size:1.15rem}.menu-dialog-close{border:0;border-radius:10px;padding:8px 12px;background:var(--navy);color:#fff}
-.menu-submenu-list{display:grid;gap:8px}.menu-submenu-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:800}.menu-submenu-link:hover{border-color:var(--blue);background:#e8f2ff;color:#082d63}
-
-/* FIX V1.2 — elak paparan susun atur asal sebelum DOM selesai disusun */
-html.portal-layout-pending #quick,
-html.portal-layout-pending #intekCalendar,
-html.portal-layout-pending #events,
-html.portal-layout-pending .lower-grid,
-html.portal-layout-pending .ticker,
-html.portal-layout-pending #countdownPanel{
-  visibility:hidden !important;
-}
-/* Kandungan ticker/countdown menunggu data sebenar daripada Admin API. */
-html.portal-content-pending .ticker,
-html.portal-content-pending #countdownPanel{
-  visibility:hidden !important;
-}
-
-/* V20.3.6 — Slider caption override and safe enrolment follow area */
-.shell{grid-template-columns:var(--intek-sidebar-width,236px) minmax(0,1fr)}
-.sidebar{position:relative;isolation:isolate}
-.sidebar-resize-handle{position:absolute;z-index:20;top:0;right:-4px;bottom:0;width:9px;cursor:col-resize;touch-action:none;background:transparent}
-.sidebar-resize-handle::after{content:"";position:absolute;top:0;bottom:0;left:4px;width:2px;background:transparent;transition:background .15s}
-.sidebar-resize-handle:hover::after,.sidebar-resize-handle.is-dragging::after{background:#f7c644}
-.sidebar-resize-handle:focus-visible{outline:2px solid #f7c644;outline-offset:-2px}
-.sidebar.is-resizing{user-select:none;cursor:col-resize}
-.sidebar .side-bottom{padding-bottom:0}
-.sidebar .mini-weather{position:absolute;z-index:7;left:8px;right:8px;bottom:12px}
-.sidebar #enrolment{position:absolute;z-index:8;left:8px;right:8px;bottom:calc(var(--intek-banner-reserve,80px) + 20px);width:auto;transition:top .16s ease-out,bottom .16s ease-out,box-shadow .16s;box-shadow:0 5px 16px #00152b38}
-.sidebar #enrolment.is-following{box-shadow:0 8px 22px #00152b55}
-#slider .slide figcaption,#slider figcaption{color:#d6a000!important;text-shadow:0 2px 10px #000b,0 0 2px #000}
-@media(max-width:1400px){.shell{grid-template-columns:var(--intek-sidebar-width,220px) minmax(0,1fr)}}
-@media(max-width:1050px){.shell{grid-template-columns:var(--intek-sidebar-width,190px) minmax(0,1fr)}}
-@media(max-width:760px){
-  .shell{grid-template-columns:1fr}
-  .sidebar-resize-handle{display:none!important}
-  /* Paparan telefon: tunjukkan jadual enrolmen selepas statistik pelawat. */
-  .sidebar .side-bottom{
-    display:grid!important;
-    margin-top:8px!important;
-    padding-bottom:0;
-    width:100%;
-  }
-  .sidebar #enrolment{
-    display:block!important;
-    position:static;
-    left:auto;
-    right:auto;
-    top:auto!important;
-    bottom:auto!important;
-    width:100%;
-    max-width:100%;
-    transition:none;
-    box-shadow:none;
-  }
-  /* Banner desktop tidak diperlukan dalam susun atur telefon. */
-  .sidebar .mini-weather{display:none!important}
-}
-@media(prefers-reduced-motion:reduce){.sidebar #enrolment{transition:none}}
-
-
-/* V20.3.8 — final override for every gallery caption */
-html body #slider figcaption,
-html body .slider figcaption,
-html body main #slider .slide figcaption {
-  color: #D6A000 !important;
-}
-
-/* V21.0 — tiga tab utama dan direktori aplikasi */
-.main-tabs{display:flex;gap:9px;margin:0 0 14px;padding:5px;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:var(--shadow)}
-.main-tabs button{flex:1;min-width:0;border:1px solid transparent;border-radius:11px;padding:12px 14px;background:transparent;color:var(--ink);font-weight:950;font-size:.86rem;letter-spacing:.3px;transition:background .18s,color .18s,transform .18s}
-.main-tabs button:hover{background:#eaf3ff;color:#082d63}
-.main-tabs button.active{background:linear-gradient(110deg,#ffe58d,#f7c644);color:#082d63;box-shadow:0 4px 12px #d99b0028}
-.app-directory{display:none;min-height:55vh;padding:20px 0 30px}
-.app-directory.active{display:block}
-.app-directory-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:4px 0 18px;flex-wrap:wrap}
-.app-directory-head h2{margin:0;color:var(--ink);font-size:clamp(1.25rem,2vw,1.8rem);font-weight:1000}
-.app-directory-head p{margin:5px 0 0;color:var(--muted);font-size:.8rem}
-.app-directory-tools{display:flex;gap:8px;flex-wrap:wrap}
-.app-directory-search{min-width:210px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--surface);color:var(--ink);font:inherit;font-size:.8rem}
-.app-category-filter{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:var(--surface);color:var(--ink);font:inherit;font-size:.8rem}
-.app-directory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.app-card{display:flex;align-items:flex-start;gap:12px;min-width:0;min-height:112px;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);text-align:left;transition:transform .18s,border-color .18s,box-shadow .18s}
-.app-card:hover{transform:translateY(-3px);border-color:#83bfff;box-shadow:0 12px 24px #082d6318}
-.app-card-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:13px;background:var(--app-color,#2563eb);color:white;font-size:1.35rem;font-weight:900}
-.app-card-copy{min-width:0;display:flex;flex-direction:column;gap:5px}
-.app-card-copy strong{font-size:.84rem;line-height:1.25;overflow-wrap:anywhere}
-.app-card-copy small{font-size:.66rem;color:var(--muted);line-height:1.35}
-.app-card-copy em{font-size:.65rem;color:var(--blue);font-style:normal;font-weight:850;margin-top:auto}
-.app-directory-empty{grid-column:1/-1;padding:30px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);background:var(--surface)}
-body.dark .main-tabs button:hover{background:#17385e;color:#fff}
-@media(max-width:1100px){.app-directory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.main-tabs{gap:5px;padding:4px}.main-tabs button{padding:10px 5px;font-size:.72rem}.app-directory{padding-top:14px}.app-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.app-card{padding:11px;min-height:100px;gap:9px}.app-card-icon{width:36px;height:36px;flex-basis:36px;font-size:1.1rem}.app-card-copy strong{font-size:.74rem}.app-directory-search{min-width:0;flex:1}}
-@media(max-width:420px){.app-directory-grid{grid-template-columns:1fr}.app-card{min-height:78px}}
-
-
-/* V21.3.4 — tab utama: tulisan EXTRA BOLD dan sempadan setiap butang lebih jelas */
-.main-tabs{
-  gap:10px;
-  padding:6px;
-  border:1px solid #b8c8dc;
-  background:var(--surface);
-}
-.main-tabs button{
-  border:2px solid #9aacc3;
-  background:rgba(37,99,235,.055);
-  color:var(--ink);
-  font-weight:1000 !important;
-  -webkit-text-stroke:.25px currentColor;
-  text-shadow:0 0 .35px currentColor;
-  letter-spacing:.45px;
-}
-.main-tabs button[data-main-tab="home"]{border-color:#2563eb}
-.main-tabs button[data-main-tab="intek"]{border-color:#0d9488}
-.main-tabs button[data-main-tab="kpm"]{border-color:#d97706}
-.main-tabs button:hover{
-  border-color:#082d63;
-  background:#eaf3ff;
-  color:#082d63;
-  transform:translateY(-1px);
-}
-.main-tabs button.active{
-  border:2px solid #b88700;
-  background:linear-gradient(110deg,#ffe58d,#f7c644);
-  color:#082d63;
-  font-weight:1000 !important;
-  box-shadow:0 4px 12px #d99b0033,inset 0 0 0 1px #fff5c2;
-}
-body.dark .main-tabs button{
-  background:#102a4b;
-  border-color:#527092;
-  color:#f2f6ff;
-}
-body.dark .main-tabs button.active{
-  background:linear-gradient(110deg,#ffe58d,#f7c644);
-  border-color:#d6a000;
-  color:#082d63;
-}
-@media(max-width:760px){
-  .main-tabs{gap:5px;padding:4px}
-  .main-tabs button{
-    border-width:2px;
-    padding:10px 5px;
-    font-size:.72rem;
-    font-weight:1000 !important;
-    letter-spacing:.1px;
-  }
-}
-
-</style>
-</head>
-<body>
-<div class="menu-dialog-backdrop" id="menuDialog" role="dialog" aria-modal="true" aria-labelledby="menuDialogTitle"><div class="menu-dialog"><div class="menu-dialog-head"><h2 id="menuDialogTitle">Pautan bahagian</h2><button class="menu-dialog-close" id="menuDialogClose" type="button">Tutup ✕</button></div><div class="menu-submenu-list" id="menuSubmenuList"></div></div></div>
-<div class="shell">
-<aside class="sidebar">
-  <div class="brand"><img src="assets/intek-logo.png" alt="Logo rasmi INTEK"><div><h2>INTEK</h2><p class="gold">SMART PORTAL 2027</p><p>SEKOLAH BERASRAMA PENUH INTEGRASI KUANTAN</p></div></div>
-  <div class="nav-label">MENU UTAMA</div>
-  <nav class="nav" aria-label="Menu utama">
-    <button class="active" data-section="home"><span class="ico">⌂</span><span>Utama</span></button>
-    <button data-section="quick"><span class="ico">▦</span><span>Pengurusan & Pentadbiran</span></button>
-    <button data-section="quick"><span class="ico">▤</span><span>Kurikulum</span></button>
-    <button data-section="enrolment"><span class="ico">♟</span><span>Hal Ehwal Murid</span></button>
-    <button data-section="events"><span class="ico">⚑</span><span>Kokurikulum</span></button>
-    <button data-section="quick"><span class="ico">♧</span><span>PIBG</span></button>
-    <button data-section="quick"><span class="ico">♙</span><span>Alumni</span></button>
-    <button data-section="quick"><span class="ico">▥</span><span>KGSIN</span></button>
-    <button data-section="quick"><span class="ico">↗</span><span>Pautan Penting</span></button>
-    <button data-section="slider"><span class="ico">▧</span><span>Galeri INTEK</span></button>
-    <button id="settingsBtn"><span class="ico">⚙</span><span>Tetapan</span></button>
-  </nav>
-
-  <section class="visitor-stats-panel" id="visitorStatsPanel" aria-label="Statistik pelawat INTEK">
-    <div class="visitor-stats-heading"><span aria-hidden="true">🌐</span><span>STATISTIK PELAWAT</span></div>
-    <div class="visitor-stat-row"><span class="visitor-dot green" aria-hidden="true">●</span><span>Hari ini</span><strong id="visitorsTodayUnique">—</strong></div>
-    <div class="visitor-stat-row"><span class="visitor-dot gold" aria-hidden="true">●</span><span>Semalam</span><strong id="visitorsYesterdayUnique">—</strong></div>
-    <div class="visitor-stat-row"><span class="visitor-dot purple" aria-hidden="true">●</span><span>Bulan ini</span><strong id="visitorsMonthUnique">—</strong></div>
-    <div class="visitor-stat-row"><span class="visitor-dot orange" aria-hidden="true">●</span><span>Bulan lepas</span><strong id="visitorsLastMonthUnique">—</strong></div>
-    <div class="visitor-stat-row"><span class="visitor-dot blue" aria-hidden="true">●</span><span>Keseluruhan</span><strong id="visitorsAllTimeUnique">—</strong></div>
-    <details class="visitor-visits-details"><summary>↗ Jumlah lawatan (paparan halaman)</summary>
-      <div class="visitor-stat-row"><span>Hari ini</span><strong id="visitsTodayTotal">—</strong></div>
-      <div class="visitor-stat-row"><span>Semalam</span><strong id="visitsYesterdayTotal">—</strong></div>
-      <div class="visitor-stat-row"><span>Bulan ini</span><strong id="visitsMonthTotal">—</strong></div>
-      <div class="visitor-stat-row"><span>Bulan lepas</span><strong id="visitsLastMonthTotal">—</strong></div>
-      <div class="visitor-stat-row"><span>Keseluruhan</span><strong id="visitsAllTimeTotal">—</strong></div>
-    </details>
-    <small id="visitorStatsStatus" role="status" aria-live="polite">API statistik belum disambungkan.</small>
-    <small class="visitor-stats-note">Pelawat unik dianggarkan berdasarkan pelayar/peranti.</small>
-  </section>
-  <div class="side-bottom">
-    <section class="enrol" id="enrolment"><div class="enrol-head"><span>ENROLEN MURID TERKINI</span><span>↗</span></div><table><thead><tr><th>Tingkatan</th><th>Lelaki</th><th>Perempuan</th><th>Jumlah</th></tr></thead><tbody id="enrolBody"></tbody><tfoot><tr><td>JUMLAH</td><td id="totalB">290</td><td id="totalG">294</td><td id="totalAll">584</td></tr></tfoot></table><button id="openClasses">KLIK KELAS UNTUK LIHAT BILANGAN ↗</button><div style="padding:0 9px 8px;font-size:.61rem;color:#637795" id="enrolUpdated">Tarikh kemas kini: 19 Oktober 2026</div></section>
-    <div class="mini-weather"><strong>✦ INTEK - We Are The Best</strong>Membentuk . Generasi. Pemimpin.</div>
-  </div>
-</aside>
-<main id="home">
-  <header class="topbar"><div class="school-title"><div class="eyebrow">MEMBENTUK GENERASI PEMIMPIN</div><h1>SEKOLAH BERASRAMA PENUH INTEGRASI KUANTAN</h1></div><div class="tools"><div class="toolgroup" aria-label="Tema"><button id="lightBtn" aria-pressed="true">☀ LIGHT</button><button id="darkBtn" aria-pressed="false">☾ DARK</button></div><div class="toolgroup" aria-label="Saiz tulisan"><button id="fontDown">A−</button><button id="fontReset">A</button><button id="fontUp">A+</button></div><input id="search" class="search" placeholder="⌕ Cari portal..." aria-label="Cari dalam portal"><button class="iconbtn" id="noticeBtn" title="Pengumuman penting">♟ 1</button></div></header>
-  <nav class="main-tabs" aria-label="Tab utama portal" role="tablist">
-    <button type="button" class="active" data-main-tab="home" aria-selected="true">⌂ UTAMA</button>
-    <button type="button" data-main-tab="intek" aria-selected="false">▦ APLIKASI INTEK</button>
-    <button type="button" data-main-tab="kpm" aria-selected="false">▤ APLIKASI KPM</button>
-  </nav>
-  <div id="homeDashboardContent">
-  <section class="hero" aria-label="Pengenalan INTEK"><div class="hero-copy"><p class="greeting" id="greeting">Selamat datang, warga INTEK!</p><h2>INTEK SMART<br>PORTAL <span>2027</span></h2><div class="sub">SEKOLAH BERASRAMA PENUH INTEGRASI KUANTAN<br>“WE ARE THE BEST”<br>Membentuk · Generasi · Pemimpin</div><div class="hero-actions"><button class="cta" data-scroll="quick">✦ Akses Pantas</button><button class="cta secondary" data-scroll="events">▦ Kalendar & Program</button></div></div><div class="hero-visual"><img src="assets/intek-campus.jpg" alt="Bangunan utama INTEK Kuantan"><div class="hero-image-accent" aria-hidden="true"></div><div class="clockcard"><div class="clockrow"><div class="clock" id="analogClock" aria-label="Jam analog"><div class="hand h" id="hourHand"></div><div class="hand m" id="minuteHand"></div><div class="hand s" id="secondHand"></div><div class="hub"></div></div><div class="datebox"><div class="weekday" id="weekday">—</div><div class="daynum" id="dayNum">—</div><div class="month" id="monthYear">—</div><div class="digital" id="digitalTime">—</div><div class="hijri" id="hijriDate">Tarikh Hijrah</div></div></div><div class="weather"><span>📍 KUANTAN, PAHANG</span><span>☀ 28°C · CERAH</span></div></div></div><div class="hero-prayer-strip">
-  <div class="prayer">
-    <div class="prayer-intro"><strong>☾ WAKTU SOLAT</strong><span>KUANTAN, PAHANG<br><span id="prayerStatus" role="status" aria-live="polite">Mengambil data JAKIM…</span></span></div>
-    <div class="prayertime" data-prayer="subuh" data-time=""><span>🌅</span>SUBUH<b>—</b></div>
-    <div class="prayertime" data-prayer="zohor" data-time=""><span>☀️</span>ZOHOR<b>—</b></div>
-    <div class="prayertime" data-prayer="asar" data-time=""><span>🌤️</span>ASAR<b>—</b></div>
-    <div class="prayertime" data-prayer="maghrib" data-time=""><span>🌇</span>MAGHRIB<b>—</b></div>
-    <div class="prayertime" data-prayer="isyak" data-time=""><span>🌙</span>ISYAK<b>—</b></div>
-  </div>
-  <div class="quote" id="islamicQuote" aria-live="polite">
-    <strong>✦ MUTIARA ISLAM</strong>
-    <p id="islamicQuoteText">“Wahai Tuhanku, tambahkanlah ilmuku.”</p>
-    <small id="islamicQuoteSource">(Surah Taha, 20:114)</small>
-  </div>
-</div></section>
-  
-<div class="ticker" aria-label="Maklumat bergerak"><div class="ticker-icon">📢</div><div class="ticker-window"><div class="ticker-text" id="portalTickerText"><span>SELAMAT DATANG KE INTEK SMART PORTAL 2027　 •　 #WE ARE THE BEST　 •　 HARI TERBUKA INTEK (HATI) 2027　 •　 SEMAKAN TARIKH PEPERIKSAAN AKAN DIKEMAS KINI DARI SEMASA KE SEMASA　 •　</span><span aria-hidden="true">SELAMAT DATANG KE INTEK SMART PORTAL 2027　 •　 #WE ARE THE BEST　 •　 HARI TERBUKA INTEK (HATI) 2027　 •　 SEMAKAN TARIKH PEPERIKSAAN AKAN DIKEMAS KINI DARI SEMASA KE SEMASA　 •　</span></div></div></div>
-
-<!-- ===== INFO MINGGUAN INTEK: SLIDER 3 MINGGU ===== -->
-<div id="weeklyCountdownRow" class="weekly-countdown-row" aria-label="Info Mingguan dan Countdown Acara">
-<section id="weeklyInfoSection" class="weekly-info-section"
-         aria-label="Info Mingguan INTEK" style="display:none;">
-  <h2 class="weekly-info-heading">INFO MINGGUAN INTEK</h2>
-  <div class="weekly-slider" id="weeklySlider" aria-roledescription="carousel" aria-label="Info minggu sebelum, semasa dan selepas">
-    <button class="weekly-nav weekly-prev" id="weeklyPrev" type="button" aria-label="Papar minggu sebelumnya">‹</button>
-    <article class="weekly-slide-card" id="weeklySlideCard" aria-live="polite">
-      <div class="weekly-slide-topline">
-        <span class="weekly-period-label" id="weeklyPeriodLabel">MINGGU SEMASA</span>
-        <span class="weekly-position" id="weeklyPosition">2 / 3</span>
-      </div>
-      <div class="weekly-info-cards">
-        <div class="weekly-info-card">
-          <div class="weekly-info-label">MINGGU PERSEKOLAHAN</div>
-          <div id="weeklyWeekNo" class="weekly-info-value weekly-week-number">-</div>
-          <div id="weeklyDateRange" class="weekly-info-description">-</div>
-        </div>
-        <div class="weekly-info-card">
-          <div class="weekly-info-label">TEMA MINGGUAN</div>
-          <div id="weeklyTheme" class="weekly-info-value">-</div>
-          <div id="weeklyThemeDescription" class="weekly-info-description">-</div>
-        </div>
-      </div>
-      <h3 class="weekly-teachers-heading">GURU BERTUGAS MINGGUAN</h3>
-      <div id="weeklyTeachersGrid" class="weekly-teachers-grid">
-        <div class="weekly-teacher-card">Maklumat belum dikemas kini</div>
-      </div>
-      <div id="weeklyInfoEmpty" class="weekly-info-empty" role="status">Maklumat belum dikemas kini</div>
-    </article>
-    <button class="weekly-nav weekly-next" id="weeklyNext" type="button" aria-label="Papar minggu seterusnya">›</button>
-  </div>
-  <div class="weekly-dots" id="weeklyDots" aria-label="Pilih minggu">
-    <button type="button" data-week-index="0" aria-label="Minggu sebelumnya"></button>
-    <button type="button" data-week-index="1" aria-label="Minggu semasa" class="active"></button>
-    <button type="button" data-week-index="2" aria-label="Minggu selepas"></button>
-  </div>
-</section>
-<!-- ===== TAMAT INFO MINGGUAN ===== -->
-</div><!-- /weeklyCountdownRow -->
-
-  <div id="portalOrderHost" class="portal-order-host" aria-label="Bahagian utama portal"></div>
-  <section id="quick"><div class="section-head"><div><div class="tag">SATU PINTU · PELBAGAI URUSAN</div><h3>Akses Pantas</h3><p>Pilih kategori untuk mendapatkan pautan dan sistem rasmi INTEK.</p></div><button class="pill" id="allLinks">Lihat semua ↗</button></div>
-    <div class="quick-grid" id="quickGrid" aria-live="polite"></div></section>
-
-  <section class="calendar-panel" id="intekCalendar" aria-label="Kalendar INTEK">
-    <div class="calendar-toolbar">
-      <div><h3>🗓️ KALENDAR & PROGRAM INTEK</h3><p>Rujuk agenda sekolah apabila diperlukan.</p></div>
-      <div class="calendar-actions">
-        <button class="calendar-toggle" id="calendarToggle" type="button" aria-expanded="false" aria-controls="calendarFrameWrap">▦ Paparkan Kalendar</button>
-        <a href="https://calendar.google.com/calendar/u/0?cid=Zy0zMzE1NTUyOUBtb2UtZGwuZWR1Lm15" target="_blank" rel="noopener noreferrer">Buka Kalendar Penuh ↗</a>
-      </div>
-    </div>
-    <p class="calendar-compact-note">Paparan kalendar disembunyikan untuk menjimatkan ruang. Tekan <strong>“Paparkan Kalendar”</strong> untuk melihat agenda terus di portal, atau buka kalendar penuh dalam tab baharu.</p>
-    <div class="calendar-frame-wrap" id="calendarFrameWrap" hidden>
-      <iframe title="Kalendar Google INTEK" data-src="https://calendar.google.com/calendar/embed?height=600&amp;wkst=1&amp;ctz=Asia%2FSingapore&amp;showPrint=0&amp;src=Zy0zMzE1NTUyOUBtb2UtZGwuZWR1Lm15&amp;src=ZW4ubWFsYXlzaWEjaG9saWRheUBncm91cC52LmNhbGVuZGFyLmdvb2dsZS5jb20&amp;src=ZW4uaXNsYW1pYyNob2xpZGF5QGdyb3VwLnYuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&amp;src=MGo0b2JtZ2YxN2xyY2I0YXFzcG40a3FjcWNAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&amp;src=dXBwc2JwaWtAZ21haWwuY29t&amp;color=%23039be5&amp;color=%237cb342&amp;color=%234285f4&amp;color=%233f51b5&amp;color=%23ef6c00" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    </div>
-    <p class="calendar-access-note">Akses tertakluk pada tetapan perkongsian Google Calendar. Pengguna mungkin perlu log masuk menggunakan akaun DELIMa yang mempunyai kebenaran melihat kalendar.</p>
-  </section>
-
-  <section class="dashboard-grid" id="events">
-    <article class="panel searchable-panel" id="announcementsPanel"><div class="panel-head"><span class="panel-icon">📣</span><h3>PENGUMUMAN TERKINI</h3><button class="pill" data-link="Semua Pengumuman">LIHAT SEMUA →</button></div>
-      <div class="item searchable" data-static-announcement="1"><div class="datebadge"><strong>20</strong><span>OKT</span></div><div><h4><span class="important badge-penting">PENTING</span> TAKLIMAT AGIHAN WAKTU MENGAJAR 2027</h4><p>Bilik Mesyuarat Utama · 10.00 pagi</p></div><span class="arrow">›</span></div>
-      <div class="item searchable" data-static-announcement="1"><div class="datebadge"><strong>23</strong><span>OKT</span></div><div><h4>PENDAFTARAN HARI TERBUKA INTEK 2027</h4><p>Permohonan penyertaan pempamer dibuka</p></div><span class="arrow">›</span></div>
-      <div class="item searchable" data-static-announcement="1"><div class="datebadge"><strong>18</strong><span>OKT</span></div><div><h4>PENYELENGGARAAN SISTEM DELIMa</h4><p>Akses mungkin terganggu pada waktu penyelenggaraan</p></div><span class="arrow">›</span></div>
-      <div class="item searchable" data-static-announcement="1"><div class="datebadge"><strong>20</strong><span>OKT</span></div><div><h4>MAKLUMAN CUTI PERISTIWA</h4><p>Semak pengumuman rasmi pihak sekolah</p></div><span class="arrow">›</span></div>
-    </article>
-    <article class="panel searchable-panel" id="upcomingProgramsPanel">
-      <div class="panel-head"><span class="panel-icon">🗓️</span><h3>PROGRAM AKAN DATANG</h3><button class="pill" data-link="Google Calendar">KALENDAR →</button></div>
-      <div id="calendarEventsList" aria-live="polite">
-        <div class="item"><div class="datebadge"><strong>…</strong><span>---</span></div><div><h4>Memuatkan program…</h4><p>Acara bertanda [PORTAL] akan dipaparkan di sini.</p></div><span class="arrow">›</span></div>
-      </div>
-      <p class="calendar-events-note" id="calendarEventsStatus">Senarai program disegerakkan daripada Google Calendar.</p>
-    </article>
-    <article class="panel count-panel" id="countdownPanel"><div class="panel-head"><span class="panel-icon">⏳</span><h3>COUNTDOWN ACARA PENTING</h3></div><div class="count-grid">
-      <div class="count-card" data-date="2026-11-06T00:00:00+08:00"><div class="cicon">🎓</div><div><small>06 NOV 2026</small><strong>SPM 2026</strong><span class="count-number">—</span><div class="count-status">HARI LAGI</div></div></div>
-      <div class="count-card" data-date="2026-10-26T00:00:00+08:00"><div class="cicon">📋</div><div><small>26 OKT 2026</small><strong>UASA/PDA T4</strong><span class="count-number">—</span><div class="count-status">HARI LAGI</div></div></div>
-      <div class="count-card" data-date="2027-01-04T00:00:00+08:00"><div class="cicon">🏫</div><div><small>04 JAN 2027</small><strong>BUKA SESI 2027</strong><span class="count-number">—</span><div class="count-status">HARI LAGI</div></div></div>
-      <div class="count-card" data-date="2027-10-10T00:00:00+08:00"><div class="cicon">📝</div><div><small>10 OKT 2027</small><strong>MTG3 2027</strong><span class="count-number">—</span><div class="count-status">HARI LAGI</div></div></div>
-    </div><p class="count-note">Countdown dikira secara automatik berdasarkan tarikh yang ditetapkan. Sila sahkan tarikh peperiksaan sebelum penerbitan rasmi.</p></article>
-  </section>
-  <section class="lower-grid"><div class="left-lower">
-    
-    
-    <div class="statsrow" aria-label="Statistik INTEK">
-      <div class="stat"><span class="sym" aria-hidden="true">🏫</span><div><strong>20</strong><small>KELAS</small></div></div>
-      <div class="stat"><span class="sym" aria-hidden="true">🎓</span><div><strong>584</strong><small>MURID</small></div></div>
-      <div class="stat"><span class="sym" aria-hidden="true">👩‍🏫</span><div><strong>56</strong><small>GURU</small></div></div>
-      <div class="stat"><span class="sym" aria-hidden="true">📚</span><div><strong>21</strong><small>PANITIA</small></div></div>
-      <div class="stat"><span class="sym" aria-hidden="true">🧑‍💼</span><div><strong>19</strong><small>AKP</small></div></div>
-      <div class="stat"><span class="sym" aria-hidden="true">🛏️</span><div><strong>21</strong><small>DORM</small></div></div>
-    </div>
-    <div class="social"><div><h3>MEDIA SOSIAL INTEK</h3><p>Ikuti saluran rasmi sekolah.</p></div><div class="social-icons">
-      <a href="#" data-link="Facebook INTEK" aria-label="Facebook"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#1877F2"/><path fill="#fff" d="M27.2 41V26.1h5l.75-5.8H27.2v-3.7c0-1.68.47-2.82 2.88-2.82h3.08V8.6c-.53-.07-2.36-.23-4.49-.23-4.45 0-7.5 2.72-7.5 7.72v4.21h-5.03v5.8h5.03V41z"/></svg></a>
-      <a href="#" data-link="Instagram INTEK" aria-label="Instagram"><svg viewBox="0 0 48 48"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffb800"/><stop offset=".48" stop-color="#f22972"/><stop offset="1" stop-color="#7845d8"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#ig)"/><rect x="10" y="10" width="28" height="28" rx="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="24" r="7" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="33" cy="15" r="2.3" fill="#fff"/></svg></a>
-      <a href="#" data-link="TikTok INTEK" aria-label="TikTok"><svg viewBox="0 0 48 48"><path fill="#25F4EE" d="M28 5h7c.4 4.5 2.8 7.3 7 8.1v7.1c-3.1-.1-6.1-1.2-8.7-3.1v13.2c0 7.2-5.1 12-12.1 12-6.2 0-10.7-4.5-10.7-10.3 0-6.8 5.5-11.6 12.8-11.1v7.4c-3.5-.9-5.7.8-5.7 3.5 0 2.1 1.6 3.6 3.8 3.6 2.7 0 4.2-1.8 4.2-5.1V5z"/><path fill="#fe2c55" d="M25 3h7c.4 4.5 2.8 7.3 7 8.1v7.1c-2.4-.1-4.7-.8-6.8-2.1v14.1c0 7.2-5.1 12-12.1 12-2.7 0-5.1-.8-7-2.2 1.6 1 3.5 1.5 5.5 1.5 7 0 12.1-4.8 12.1-12V15.3c-2.4-1.9-4-4.8-4.3-8.3H25z"/><path fill="#111" d="M25 4h5.5c.4 4.5 2.8 7.3 7 8.1v5.7c-3.2-.8-5.8-2.6-7.6-5.1v16.4c0 6-3.7 9.9-9.2 9.9-2.4 0-4.5-.9-5.9-2.5 1.1.6 2.3.9 3.7.9 5.5 0 9.2-3.9 9.2-9.9V4z"/></svg></a>
-      <a href="#" data-link="YouTube INTEK" aria-label="YouTube"><svg viewBox="0 0 48 48"><rect x="2" y="8" width="44" height="32" rx="10" fill="#ff0033"/><path d="M20 16.5 33 24 20 31.5z" fill="#fff"/></svg></a>
-      <a href="#" data-link="X INTEK" aria-label="X"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#111"/><path fill="#fff" d="M11 10h8.2l7.3 9.8 8.5-9.8h2.7L27.7 22l11 16h-8.2l-8-10.7L13.2 38h-2.7l10.9-12.5zm6.9 2.8h-2.8l17.2 22.4h2.8z"/></svg></a>
-    </div></div>
-  </div><section class="slider" id="slider" aria-label="Galeri foto INTEK"><div class="slider-label">GALERI INTEK · KAMPUS & AKTIVITI</div><figure class="slide active"><img src="assets/intek-slide-1.jpg" alt="Bangunan utama INTEK Kuantan"><figcaption>INTEK KUANTAN · MEMBENTUK GENERASI PEMIMPIN</figcaption></figure><figure class="slide"><img src="assets/intek-slide-2.jpg" alt="Suasana dan seni bina sekolah INTEK"><figcaption>ILMU · AKHLAK · KEPIMPINAN · KECEMERLANGAN</figcaption></figure><figure class="slide"><img src="assets/intek-slide-3.jpg" alt="Kampus Sekolah Berasrama Penuh Integrasi Kuantan"><figcaption>INTEK — WE ARE THE BEST</figcaption></figure><div class="slider-dots"><button class="active" aria-label="Foto 1"></button><button aria-label="Foto 2"></button><button aria-label="Foto 3"></button></div></section></section>
-  <footer><span>📍 SEKOLAH BERASRAMA PENUH INTEGRASI KUANTAN · BANDAR INDERA MAHKOTA, 25200 KUANTAN, PAHANG</span><span>WE ARE THE BEST · MEMBENTUK GENERASI PEMIMPIN</span></footer>
-  </div>
-  <section id="intekAppsPanel" class="app-directory" aria-labelledby="intekAppsTitle">
-    <div class="app-directory-head"><div><h2 id="intekAppsTitle">APLIKASI INTEK</h2><p>Pusat akses aplikasi dan sistem digital dalaman INTEK.</p></div><div class="app-directory-tools"><input class="app-directory-search" id="intekAppSearch" type="search" placeholder="Cari aplikasi INTEK…" aria-label="Cari aplikasi INTEK"><select class="app-category-filter" id="intekAppCategory" aria-label="Tapis kategori"><option value="">Semua kategori</option></select></div></div>
-    <div class="app-directory-grid" id="intekAppsGrid"><div class="app-directory-empty">Memuatkan senarai aplikasi…</div></div>
-  </section>
-  <section id="kpmAppsPanel" class="app-directory" aria-labelledby="kpmAppsTitle">
-    <div class="app-directory-head"><div><h2 id="kpmAppsTitle">APLIKASI KPM</h2><p>Pusat akses aplikasi rasmi KPM dan agensi berkaitan.</p></div><div class="app-directory-tools"><input class="app-directory-search" id="kpmAppSearch" type="search" placeholder="Cari aplikasi KPM…" aria-label="Cari aplikasi KPM"><select class="app-category-filter" id="kpmAppCategory" aria-label="Tapis kategori"><option value="">Semua kategori</option></select></div></div>
-    <div class="app-directory-grid" id="kpmAppsGrid"><div class="app-directory-empty">Memuatkan senarai aplikasi…</div></div>
-  </section>
-</main></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="modal-backdrop" id="classModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-top"><h3 id="modalTitle">Enrolmen mengikut kelas</h3><button class="close" id="closeModal" aria-label="Tutup">×</button></div><p style="color:var(--muted);font-size:.82rem">Pilih kelas untuk melihat bilangan murid lelaki, perempuan dan jumlah.</p><div class="class-picker" id="classPicker"></div><div id="classDetail"><p style="color:var(--muted)">Pilih satu kelas di atas.</p></div></div></div>
-<script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const toast=(msg)=>{const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.remove('show'),3000)};
-// Malaysia time: all visible time-dependent elements use Asia/Kuala_Lumpur.
-function nowMY(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kuala_Lumpur'}))}
-function greeting(){const h=nowMY().getHours();$('#greeting').textContent=h>=5&&h<12?'Selamat pagi, warga INTEK!':h>=12&&h<14?'Selamat tengah hari, warga INTEK!':h>=14&&h<19?'Selamat petang, warga INTEK!':'Selamat malam, warga INTEK!'}
-function drawClock(){const d=nowMY(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();$('#hourHand').style.transform=`translateX(-50%) rotate(${(h%12)*30+m*.5}deg)`;$('#minuteHand').style.transform=`translateX(-50%) rotate(${m*6+s*.1}deg)`;$('#secondHand').style.transform=`translateX(-50%) rotate(${s*6}deg)`;$('#weekday').textContent=new Intl.DateTimeFormat('ms-MY',{weekday:'long',timeZone:'Asia/Kuala_Lumpur'}).format(new Date());$('#dayNum').textContent=new Intl.DateTimeFormat('en-GB',{day:'2-digit',timeZone:'Asia/Kuala_Lumpur'}).format(new Date());$('#monthYear').textContent=new Intl.DateTimeFormat('ms-MY',{month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'}).format(new Date());$('#digitalTime').textContent=new Intl.DateTimeFormat('en-MY',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true,timeZone:'Asia/Kuala_Lumpur'}).format(new Date());try{$('#hijriDate').textContent=new Intl.DateTimeFormat('ms-MY-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'}).format(new Date())+' H';}catch(e){$('#hijriDate').textContent='Tarikh Hijrah'}greeting()}
-// Clock numerals: 12, 3, 6, 9; dots for the other positions.
-(function(){const c=$('#analogClock');for(let i=0;i<12;i++){const a=i*30*Math.PI/180;const el=document.createElement('span');el.className='num';const major= i%3===0;el.textContent=major?({0:'12',3:'3',6:'6',9:'9'})[i]:'•';el.style.fontSize=major?'8px':'7px';const r=major?36:39;el.style.left=(50+Math.sin(a)*r)+'%';el.style.top=(50-Math.cos(a)*r)+'%';el.setAttribute('aria-hidden','true');c.appendChild(el)}})();
-function updateCountdowns(){
-  const now=nowMY();
-  const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
-  const dayNumber=value=>Date.UTC(Number(value.slice(0,4)),Number(value.slice(5,7))-1,Number(value.slice(8,10)))/86400000;
-  $$('.count-card').forEach(card=>{
-    const start=card.dataset.startDate||String(card.dataset.date||'').slice(0,10);
-    const end=card.dataset.endDate||start;
-    const num=card.querySelector('.count-number');
-    const status=card.querySelector('.count-status');
-    if(!num||!status||!/^\d{4}-\d{2}-\d{2}$/.test(start)||!/^\d{4}-\d{2}-\d{2}$/.test(end)) return;
-    card.classList.remove('urgent','done','ongoing','elapsed','finished');
-    if(today<start){
-      const days=dayNumber(start)-dayNumber(today);
-      num.textContent=String(days).padStart(3,'0');
-      status.textContent='HARI LAGI';
-      if(days<10)card.classList.add('urgent');
-    }else if(today===start){
-      num.textContent='✓';
-      status.textContent='SEDANG BERLANGSUNG';
-      card.classList.add('ongoing');
-    }else if(today<=end){
-      const elapsed=dayNumber(today)-dayNumber(start);
-      num.textContent=String(elapsed).padStart(3,'0');
-      status.textContent=String(elapsed)+' telah berlalu';
-      card.classList.add('elapsed');
-    }else{
-      // Acara telah tamat: kekalkan jumlah hari yang berlalu sejak tarikh mula,
-      // tetapi status kekal ringkas sebagai Selesai dan kad bertukar kelabu.
-      const elapsed=dayNumber(today)-dayNumber(start);
-      num.textContent=String(elapsed).padStart(3,'0');
-      status.textContent='HARI telah selesai';
-      card.classList.add('finished');
-    }
-  });
-}
-const enrolment=[{form:'T1',boys:60,girls:60,classes:[['1 AKTUARI (AKT)',15,15],['1 ANATOMI (ANT)',15,15],['1 ARKEOLOGI (ARK)',16,14],['1 ASTRONOMI (ASN)',14,16]]},{form:'T2',boys:57,girls:59,classes:[['2 AKTUARI (AKT)',12,17],['2 ANATOMI (ANT)',16,14],['2 ARKEOLOGI (ARK)',14,14],['2 ASTRONOMI (ASN)',15,14]]},{form:'T3',boys:55,girls:58,classes:[['3 AKTUARI',14,13],['3 ANATOMI',14,14],['3 ARKEOLOGI',14,16],['3 ASTRONOMI',13,15]]},{form:'T4',boys:57,girls:56,classes:[['4 AL BIRUNI',13,14],['4 AL FARABI',15,15],['4 IBNU KHALDUN',14,13],['4 IBNU SINA',15,14]]},{form:'T5',boys:61,girls:61,classes:[['5 AL BIRUNI',16,15],['5 AL FARABI',16,17],['5 IBNU KHALDUN',16,13],['5 IBNU SINA',13,16]]}];
-$('#enrolBody').innerHTML=enrolment.map(e=>`<tr><td>${e.form}</td><td>${e.boys}</td><td>${e.girls}</td><td>${e.boys+e.girls}</td></tr>`).join('');$('#totalB').textContent=enrolment.reduce((a,e)=>a+e.boys,0);$('#totalG').textContent=enrolment.reduce((a,e)=>a+e.girls,0);$('#totalAll').textContent=enrolment.reduce((a,e)=>a+e.boys+e.girls,0);
-const modal=$('#classModal');function showClass(c){$('#classDetail').innerHTML=`<div class="class-stats"><div class="class-stat"><span>Lelaki</span><strong>${c[1]}</strong></div><div class="class-stat"><span>Perempuan</span><strong>${c[2]}</strong></div><div class="class-stat"><span>Jumlah</span><strong>${c[1]+c[2]}</strong></div></div>`;$('#modalTitle').textContent=c[0]}
-const picker=$('#classPicker');enrolment.forEach(e=>e.classes.forEach(c=>{const b=document.createElement('button');b.textContent=c[0];b.addEventListener('click',()=>showClass(c));picker.appendChild(b)}));$('#openClasses').addEventListener('click',()=>modal.classList.add('open'));$('#closeModal').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
-// INTEK Smart Portal — kandungan ticker dan pengumuman daripada Public API.
-// Public API V2 — JSONP disahkan untuk laluan api=1 dan events=1.
-  // GitHub Pages rebuild trigger - 29 November 2026
-const PORTAL_CONTENT_API_URL = 'https://script.google.com/macros/s/AKfycbytfVreFU1HGMnCd26K6reXmcagKUne-tCyeAbPrSOkEJPJHL80cbE3E4K5n_ReGG5WUQ/exec';
-
-// V21.0 — navigasi tiga tab dan direktori aplikasi daripada Admin Portal.
-let portalApplications=[];
-function setMainTab(name){
-  const valid=['home','intek','kpm'];if(!valid.includes(name))name='home';
-  document.querySelectorAll('[data-main-tab]').forEach(b=>{const on=b.dataset.mainTab===name;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false')});
-  $('#homeDashboardContent').style.display=name==='home'?'':'none';
-  $('#intekAppsPanel').classList.toggle('active',name==='intek');
-  $('#kpmAppsPanel').classList.toggle('active',name==='kpm');
-  // Mobile UX fix V21.0.1: jangan paksa halaman kembali ke bahagian atas apabila tab aplikasi dipilih.
-  // Kekalkan kedudukan scroll semasa supaya pengguna tidak terlompat ke Statistik Pelawat.
-}
-document.querySelectorAll('[data-main-tab]').forEach(b=>b.addEventListener('click',()=>setMainTab(b.dataset.mainTab)));
-function appIconMarkup(icon){
-  const value=String(icon||'');
-  if(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(value))return value;
-  const glyphs={'grid-3x3':'▦','calendar-days':'▣','book-open':'▤','users':'♟','clipboard-list':'▤','graduation-cap':'🎓','file-text':'▧','chart-no-axes-column':'▥','database':'▦','monitor':'▣','settings':'⚙','mail':'✉','cloud':'☁','folder':'📁','school':'🏫','clock':'◷','calculator':'∑','flask-conical':'⚗','atom':'⚛','link':'↗'};
-  return glyphs[value]||'↗';
-}
-function renderAppDirectory(tab){
-  const isKpm=tab==='kpm';
-  const grid=$(isKpm?'#kpmAppsGrid':'#intekAppsGrid');
-  const search=$(isKpm?'#kpmAppSearch':'#intekAppSearch');
-  const filter=$(isKpm?'#kpmAppCategory':'#intekAppCategory');
-  if(!grid)return;
-  try{
-    const rows=portalApplications
-      .filter(x=>x&&x.tab===tab&&x.active!==false&&String(x.url||'').trim())
-      .sort((a,b)=>(Number(a.order)||999)-(Number(b.order)||999));
-    const categories=[...new Set(rows.map(x=>String(x.category||'Umum')).filter(Boolean))]
-      .sort((a,b)=>a.localeCompare(b));
-    const selected=filter?filter.value:'';
-    if(filter){
-      filter.innerHTML='<option value="">Semua kategori</option>'+categories.map(c=>'<option value="'+escapeAppHtml(c)+'">'+escapeAppHtml(c)+'</option>').join('');
-      if(categories.includes(selected))filter.value=selected;
-    }
-    const q=(search&&search.value?search.value:'').trim().toLowerCase();
-    const cat=filter?filter.value:'';
-    const visible=rows.filter(x=>(!cat||String(x.category||'Umum')===cat)&&
-      (!q||(String(x.label||'')+' '+String(x.category||'')+' '+String(x.description||'')).toLowerCase().includes(q)));
-    if(!visible.length){
-      grid.innerHTML='<div class="app-directory-empty">'+
-        (rows.length?'Tiada aplikasi sepadan dengan carian atau kategori ini.':'Senarai aplikasi belum dikemas kini. Sila hubungi pentadbir portal.')+
-        '</div>';
-      return;
-    }
-    grid.innerHTML=visible.map(x=>`<a class="app-card" href="${escapeAppHtml(x.url)}" target="_blank" rel="noopener noreferrer" style="--app-color:${/^#[0-9a-f]{6}$/i.test(x.color||'')?x.color:'#2563EB'}"><span class="app-card-icon" aria-hidden="true">${escapeAppHtml(appIconMarkup(x.icon))}</span><span class="app-card-copy"><strong>${escapeAppHtml(x.label||'Aplikasi')}</strong><small>${escapeAppHtml(x.description||x.category||'Aplikasi digital')}</small><em>Buka aplikasi ↗</em></span></a>`).join('');
-  }catch(err){
-    console.error('Ralat paparan direktori '+tab+':',err);
-    grid.innerHTML='<div class="app-directory-empty">Senarai aplikasi tidak dapat dipaparkan. Sila muat semula portal.</div>';
-  }
-}
-function escapeAppHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderPortalApplications(items){
-  portalApplications=Array.isArray(items)?items:[];
-  renderAppDirectory('intek');
-  renderAppDirectory('kpm');
-}
-['intek','kpm'].forEach(tab=>{const search=$(tab==='kpm'?'#kpmAppSearch':'#intekAppSearch'),filter=$(tab==='kpm'?'#kpmAppCategory':'#intekAppCategory');search.addEventListener('input',()=>renderAppDirectory(tab));filter.addEventListener('change',()=>renderAppDirectory(tab))});
-let portalAnnouncements = [];
-function portalDateParts(value){
-  const m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if(!m) return {day:'—', month:''};
-  const date = new Date(Number(m[1]), Number(m[2])-1, Number(m[3]));
-  return {day:m[3], month:new Intl.DateTimeFormat('ms-MY',{month:'short'}).format(date).replace('.','').toUpperCase()};
-}
-function renderPortalAnnouncements(items){
-  const panel = $('#announcementsPanel');
-  if(!panel || !Array.isArray(items)) return;
-  const active = items.filter(x=>x && x.active !== false && String(x.title || '').trim());
-  portalAnnouncements = active;
-  panel.querySelectorAll('.item[data-portal-announcement="1"]').forEach(el=>el.remove());
-  // Remove only the four built-in fallback rows after a valid API response.
-  panel.querySelectorAll('.item[data-static-announcement="1"]').forEach(el=>el.remove());
-  const header = panel.querySelector('.panel-head');
-  active.slice(0,30).forEach(item=>{
-    const date = portalDateParts(item.date);
-    const row = document.createElement('div');
-    row.className = 'item searchable';
-    row.dataset.portalAnnouncement = '1';
-    const badge = document.createElement('div'); badge.className='datebadge';
-    const day = document.createElement('strong'); day.textContent=date.day;
-    const month = document.createElement('span'); month.textContent=date.month;
-    badge.append(day,month);
-    const content = document.createElement('div');
-    const title = document.createElement('h4');
-    if(item.important === true){const important=document.createElement('span');important.className='important badge-penting';important.textContent='PENTING';title.append(important,document.createTextNode(' '));}
-    title.append(document.createTextNode(String(item.title || '')));
-    const desc=document.createElement('p'); desc.textContent=String(item.description || '');
-    content.append(title,desc);
-    const arrow=document.createElement('span'); arrow.className='arrow'; arrow.textContent='›';
-    row.append(badge,content,arrow);
-    panel.append(row);
-  });
-  const count = active.filter(x=>x.important === true).length;
-  const notice = $('#noticeBtn');
-  if(notice){notice.textContent='♟ '+count;notice.setAttribute('aria-label',count+' pengumuman penting');}
-  // Reapply current search filter to newly rendered announcement rows.
-  const q = ($('#search')?.value || '').trim().toLocaleLowerCase('ms');
-  panel.querySelectorAll('.item.searchable').forEach(el=>{el.style.display=el.textContent.toLocaleLowerCase('ms').includes(q)?'':'none';});
-}
-function renderPortalCountdowns(items){
-  const grid=$('.count-grid');
-  if(!grid||!Array.isArray(items)) return;
-  const active=items.filter(x=>{
-    if(!x||x.active===false||!String(x.title||'').trim())return false;
-    const start=String(x.startDate||x.date||''),end=String(x.endDate||x.startDate||x.date||'');
-    return /^\d{4}-\d{2}-\d{2}$/.test(start)&&/^\d{4}-\d{2}-\d{2}$/.test(end)&&end>=start;
-  });
-
-  // Data API ialah sumber utama. Jangan kekalkan kad statik lama jika
-  // Admin Panel menghantar senarai kosong atau tiada rekod yang sah.
-  grid.replaceChildren();
-  if(active.length===0){
-    const empty=document.createElement('p');
-    empty.className='count-note';
-    empty.textContent='Tiada countdown aktif buat masa ini.';
-    grid.appendChild(empty);
-    return;
-  }
-  active.slice(0,12).forEach(item=>{
-    const date=String(item.startDate||item.date);
-    const endDate=String(item.endDate||item.startDate||item.date);
-    const formatDate=value=>new Intl.DateTimeFormat('en-GB',{
-      day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Kuala_Lumpur'
-    }).format(new Date(value+'T00:00:00+08:00')).toUpperCase();
-    const dateLabel=date===endDate?formatDate(date):formatDate(date)+' – '+formatDate(endDate);
-    const card=document.createElement('div');
-    card.className='count-card';
-    card.dataset.date=date+'T00:00:00+08:00';
-    card.dataset.startDate=date;
-    card.dataset.endDate=endDate;
-    const icon=document.createElement('div');
-    icon.className='cicon';
-    icon.textContent=String(item.icon||'📅');
-    const details=document.createElement('div');
-    const dateText=document.createElement('small');
-    dateText.textContent=dateLabel;
-    const title=document.createElement('strong');
-    title.textContent=String(item.title||'');
-    const number=document.createElement('span');
-    number.className='count-number';
-    number.textContent='—';
-    const status=document.createElement('div');
-    status.className='count-status';
-    status.textContent='HARI LAGI';
-    details.append(dateText,title,number,status);
-    card.append(icon,details);
-    grid.append(card);
-  });
-  updateCountdowns();
-}
-
-function renderPortalStatsAndEnrolment(data){
-  if(!data || typeof data !== 'object') return;
-
-  const staff=data.staff && typeof data.staff==='object' ? data.staff : null;
-  const enrolment=Array.isArray(data.enrolment) ? data.enrolment : null;
-
-  // Kad statistik: susunan kad sepadan dengan KELAS, MURID, GURU,
-  // PANITIA, AKP dan DORM dalam HTML asal.
-  if(staff){
-    const totalStudents=enrolment
-      ? enrolment.reduce((sum,row)=>sum+(Number(row.boys)||0)+(Number(row.girls)||0),0)
-      : null;
-    const values=[
-      staff.classes,
-      totalStudents,
-      staff.teachers,
-      staff.panitia,
-      staff.akp,
-      staff.dorm
-    ];
-    const cards=$$('.statsrow .stat');
-    values.forEach((value,index)=>{
-      if(value===null || value===undefined || !Number.isFinite(Number(value))) return;
-      const number=cards[index]?.querySelector('strong');
-      if(number) number.textContent=Number(value).toLocaleString('en-US');
-    });
-  }
-
-  // Jadual enrolmen sidebar dan jumlah keseluruhan.
-  if(enrolment){
-    const validRows=enrolment.filter(row=>
-      row && /^T[1-5]$/i.test(String(row.form||'')) &&
-      Number.isFinite(Number(row.boys)) &&
-      Number.isFinite(Number(row.girls))
-    );
-    if(validRows.length){
-      const body=$('#enrolBody');
-      if(body){
-        body.replaceChildren();
-        validRows.forEach(row=>{
-          const tr=document.createElement('tr');
-          [String(row.form).toUpperCase(),Number(row.boys),Number(row.girls),Number(row.boys)+Number(row.girls)]
-            .forEach(value=>{
-              const td=document.createElement('td');
-              td.textContent=String(value);
-              tr.appendChild(td);
-            });
-          body.appendChild(tr);
-        });
-      }
-      const boys=validRows.reduce((sum,row)=>sum+Number(row.boys),0);
-      const girls=validRows.reduce((sum,row)=>sum+Number(row.girls),0);
-      if($('#totalB')) $('#totalB').textContent=boys.toLocaleString('en-US');
-      if($('#totalG')) $('#totalG').textContent=girls.toLocaleString('en-US');
-      if($('#totalAll')) $('#totalAll').textContent=(boys+girls).toLocaleString('en-US');
-    }
-  }
-
-  if(typeof data.updatedAt==='string' && data.updatedAt.trim()){
-    const updated=$('#enrolUpdated');
-    if(updated) updated.textContent='Tarikh kemas kini: '+data.updatedAt;
-  }
-}
-
-function openPortalSettings(){
-  const panel = $('#visitorStatsPanel');
-
-  if(panel){
-    panel.scrollIntoView({
-      behavior:'smooth',
-      block:'nearest'
-    });
-    panel.setAttribute('tabindex','-1');
-    panel.focus({preventScroll:true});
-  }
-
-  toast('Statistik pelawat dipaparkan di bawah menu Tetapan. Kawalan tema LIGHT / DARK dan saiz tulisan A− / A / A+ berada di bahagian atas.');
-}
-
-let portalMenuItems=[];
-function renderPortalMenu(items){
-  const nav=document.querySelector('.nav');
-  if(!nav||!Array.isArray(items))return;
-  portalMenuItems=items.filter(item=>item&&item.active!==false)
-    .sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
-  if(!portalMenuItems.some(item=>item.type==='settings')){
-    portalMenuItems.push({type:'settings',label:'Tetapan',icon:'⚙',active:true});
-  }
-  nav.replaceChildren();
-  portalMenuItems.forEach((item,index)=>{
-    const button=document.createElement('button');
-    button.type='button';
-    button.dataset.menuIndex=String(index);
-    button.dataset.menuType=String(item.type||'section');
-    button.dataset.menuTarget=String(item.target||'');
-    button.dataset.menuUrl=String(item.url||'');
-    button.dataset.menuLabel=String(item.label||'Menu');
-    const icon=document.createElement('span');icon.className='ico';icon.textContent=String(item.icon||'↗');
-    const label=document.createElement('span');label.textContent=String(item.label||'Menu');
-    button.append(icon,label);if(index===0)button.classList.add('active');nav.appendChild(button);
-  });
-}
-function openMenuCategory(item){
-  const dialog=$('#menuDialog'),list=$('#menuSubmenuList'),title=$('#menuDialogTitle');
-  if(!dialog||!list)return;
-  title.textContent=item.label||'Pautan bahagian';
-  const children=(Array.isArray(item.children)?item.children:[]).filter(x=>x&&x.active!==false);
-  list.replaceChildren();
-  if(!children.length){
-    const p=document.createElement('p');p.className='empty';p.textContent='Tiada submenu aktif untuk bahagian ini.';list.appendChild(p);
-  }else children.forEach(child=>{
-    const a=document.createElement('a');a.className='menu-submenu-link';a.href=child.url||'#';a.target='_blank';a.rel='noopener noreferrer';
-    const name=document.createElement('span');name.textContent=child.label||'Pautan';
-    const arrow=document.createElement('span');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');
-    a.append(name,arrow);list.appendChild(a);
-  });
-  dialog.classList.add('show');
-}
-function closeMenuCategory(){$('#menuDialog')?.classList.remove('show')}
-$('#menuDialogClose')?.addEventListener('click',closeMenuCategory);
-$('#menuDialog')?.addEventListener('click',e=>{if(e.target.id==='menuDialog')closeMenuCategory()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenuCategory()});
-
-  
-const weeklySlots = [
-  {key:'previous',label:'MINGGU SEBELUM',index:0},
-  {key:'current',label:'MINGGU SEMASA',index:1},
-  {key:'next',label:'MINGGU SELEPAS',index:2}
-];
-let weeklyInfoItems = [null,null,null];
-let weeklyInfoIndex = 1;
-
-function formatWeeklyDate(value){
-  const raw=String(value||'').trim();
-  if(!raw) return '';
-
-  // Terima YYYY-MM-DD, DD/MM/YYYY atau DD-MM-YYYY.
-  let year, month, day;
-  let match=raw.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})$/);
-  if(match){
-    year=Number(match[1]); month=Number(match[2]); day=Number(match[3]);
-  }else{
-    match=raw.match(/^(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](\\d{4})$/);
-    if(!match) return raw;
-    day=Number(match[1]); month=Number(match[2]); year=Number(match[3]);
-  }
-
-  const date=new Date(Date.UTC(year,month-1,day));
-  if(date.getUTCFullYear()!==year || date.getUTCMonth()!==month-1 || date.getUTCDate()!==day) return raw;
-
-  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  return String(day).padStart(2,'0')+'-'+months[month-1]+'-'+String(year);
-}
-function safeWeeklyDateRange(info){
-  if(!info) return '';
-  const start=String(info.startDate||'').trim();
-  const end=String(info.endDate||'').trim();
-  if(start && end) return formatWeeklyDate(start)+' hingga '+formatWeeklyDate(end);
-  const range=String(info.dateRange||info.weeklyDateRange||'').trim();
-  if(!range) return '';
-  // Formatkan kedua-dua tarikh jika dateRange dibekalkan sebagai rentetan.
-  return range.replace(/(\\d{4}-\\d{1,2}-\\d{1,2}|\\d{1,2}[\\/.-]\\d{1,2}[\\/.-]\\d{4})/g,formatWeeklyDate);
-}
-function createWeeklyTeacherCard(name){
-  const card=document.createElement('div');
-  card.className='weekly-teacher-card';
-  const icon=document.createElement('span');
-  icon.className='weekly-teacher-icon';
-  icon.setAttribute('aria-hidden','true');
-  icon.innerHTML='<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
-  const label=document.createElement('span');
-  label.className='weekly-teacher-name';
-  label.textContent=String(name||'');
-  card.append(icon,label);
-  return card;
-}
-
-function renderWeeklySlide(index){
-  const item=weeklyInfoItems[index] || null;
-  const weekNo=$('#weeklyWeekNo');
-  const dateRange=$('#weeklyDateRange');
-  const theme=$('#weeklyTheme');
-  const description=$('#weeklyThemeDescription');
-  const teachers=$('#weeklyTeachersGrid');
-  const empty=$('#weeklyInfoEmpty');
-  const label=$('#weeklyPeriodLabel');
-  const position=$('#weeklyPosition');
-  if(!weekNo||!teachers||!empty)return;
-
-  weeklyInfoIndex=Math.max(0,Math.min(2,index));
-  const current=weeklyInfoIndex===1;
-  label.textContent=weeklySlots[weeklyInfoIndex].label;
-  position.textContent=(weeklyInfoIndex+1)+' / 3';
-
-  if(!item){
-    weekNo.textContent='MAKLUMAT TIADA';
-    weekNo.classList.remove('current-week-blink');
-    dateRange.textContent='Rekod minggu ini belum disediakan.';
-    theme.textContent='Maklumat belum dikemas kini';
-    description.textContent='';
-    teachers.replaceChildren();
-    teachers.appendChild(createWeeklyTeacherCard('Maklumat belum dikemas kini'));
-    empty.textContent='Maklumat belum dikemas kini';
-    empty.classList.add('show');
-  }else{
-    const rawWeek=item.weekNo ?? item.week ?? '';
-    weekNo.textContent=rawWeek!==''?'MINGGU '+String(rawWeek).replace(/^MINGGU\s*/i,'').padStart(2,'0'):'MINGGU —';
-    weekNo.classList.toggle('current-week-blink',current);
-    dateRange.textContent=safeWeeklyDateRange(item)||'Tarikh belum dikemas kini';
-    theme.textContent=String(item.weeklyTheme||item.theme||'Tema belum dikemas kini');
-    description.textContent=String(item.themeDescription||item.description||'');
-    teachers.replaceChildren();
-    const names=Array.isArray(item.teachers)?item.teachers.filter(Boolean):[];
-    if(names.length){
-      names.slice(0,8).forEach(name=>{
-        teachers.appendChild(createWeeklyTeacherCard(name));
-      });
-    }else{
-      teachers.appendChild(createWeeklyTeacherCard('Guru bertugas belum dikemas kini'));
-    }
-    empty.classList.remove('show');
-  }
-  $('#weeklyPrev').disabled=weeklyInfoIndex===0;
-  $('#weeklyNext').disabled=weeklyInfoIndex===2;
-  $$('#weeklyDots button').forEach((dot,i)=>{
-    dot.classList.toggle('active',i===weeklyInfoIndex);
-    dot.setAttribute('aria-current',i===weeklyInfoIndex?'true':'false');
-  });
-}
-function renderWeeklyInfo(info, data={}){
-  const section=$('#weeklyInfoSection');
-  if(!section)return;
-  const current=info && typeof info==='object'?info:null;
-  const supplied=Array.isArray(data.weeklyInfoWeeks)?data.weeklyInfoWeeks:null;
-  const previous=data.weeklyInfoPrevious||data.previousWeeklyInfo||current?.previous||null;
-  const next=data.weeklyInfoNext||data.nextWeeklyInfo||current?.next||null;
-  if(supplied){
-    weeklyInfoItems=[
-      supplied[0]||null,
-      supplied[1]||current||null,
-      supplied[2]||null
-    ];
-  }else{
-    weeklyInfoItems=[previous,current,next];
-  }
-  // Paparkan komponen apabila sekurang-kurangnya ada rekod minggu semasa.
-  if(!current && !weeklyInfoItems.some(Boolean)){
-    section.style.display='none';
-    return;
-  }
-  section.style.display='block';
-  renderWeeklySlide(1);
-}
-function changeWeeklySlide(nextIndex){
-  const index=Math.max(0,Math.min(2,nextIndex));
-  if(index===weeklyInfoIndex)return;
-  const card=$('#weeklySlideCard');
-  if(card){
-    card.style.opacity='.35';
-    card.style.transform='translateY(4px)';
-    setTimeout(()=>{
-      renderWeeklySlide(index);
-      card.style.opacity='1';
-      card.style.transform='translateY(0)';
-    },120);
-  }else renderWeeklySlide(index);
-}
-$('#weeklyPrev')?.addEventListener('click',()=>changeWeeklySlide(weeklyInfoIndex-1));
-$('#weeklyNext')?.addEventListener('click',()=>changeWeeklySlide(weeklyInfoIndex+1));
-$$('#weeklyDots button').forEach(dot=>dot.addEventListener('click',()=>changeWeeklySlide(Number(dot.dataset.weekIndex))));
-(function bindWeeklySwipe(){
-  const slider=$('#weeklySlider');
-  if(!slider)return;
-  let startX=0,startY=0;
-  slider.addEventListener('touchstart',e=>{
-    const t=e.touches[0];startX=t.clientX;startY=t.clientY;
-  },{passive:true});
-  slider.addEventListener('touchend',e=>{
-    const t=e.changedTouches[0],dx=t.clientX-startX,dy=t.clientY-startY;
-    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.25){
-      changeWeeklySlide(weeklyInfoIndex+(dx<0?1:-1));
-    }
-  },{passive:true});
-})();
-
-function escapeQuickText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function quickIconSvg(key){
- const icons={
-  delima:'<path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M9 20v-6h6v6M7 10h.01M12 10h.01M17 10h.01"/>',
-  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
-  document:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4M9 12h7M9 16h7"/>',
-  building:'<path d="M4 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M2 21h20M16 10h3a2 2 0 0 1 2 2v9M8 7h4M8 11h4M8 15h4M12 21v-3h2v3"/>',
-  tools:'<path d="m14 7 3-3 4 4-3 3M4 20l9-9M5 5l4-2 4 4-2 4-4-2z"/><path d="m14 12 6 6-2 2-6-6"/>',
-  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h2M12 14h2M7 17h2M12 17h2"/>',
-  link:'<path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/>'
- };
- return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[key]||icons.link)+'</svg>';
-}
-function renderPortalQuickLinks(items){
- const grid=$('#quickGrid');if(!grid||!Array.isArray(items))return;
- const visible=items.filter(x=>x&&x.active!==false).slice(0,8);
- grid.innerHTML=visible.map((x,i)=>'<button class="quick" type="button" data-quick-index="'+i+'" data-quick-url="'+escapeQuickText(x.url||'')+'" data-quick-action="'+(x.action==='calendar'?'calendar':'')+'" '+(!x.url&&x.action!=='calendar'?'disabled aria-disabled="true"':'')+'><span class="qicon">'+quickIconSvg(x.iconKey)+'</span><strong>'+escapeQuickText(x.label||'Akses Pantas')+'</strong><small>'+escapeQuickText(x.description||'Pautan rasmi ↗')+'</small></button>').join('');
-}
-
-  // Susun atur utama portal mengikut enam baris yang telah ditetapkan.
-  // Semua elemen asal dipindahkan tanpa membina semula kandungan atau memutuskan ID/API.
-  function buildPortalLayout(){
-    const host=document.getElementById('portalOrderHost');
-    if(!host || host.dataset.layoutBuilt==='1') return;
-    const get=id=>document.getElementById(id);
-    const topRow=get('weeklyCountdownRow');
-    const weekly=get('weeklyInfoSection');
-    const quick=get('quick'), countdown=get('countdownPanel');
-    const announcements=get('announcementsPanel'), upcoming=get('upcomingProgramsPanel');
-    const stats=document.querySelector('.statsrow'), slider=get('slider');
-    const calendar=get('intekCalendar'), social=document.querySelector('.social');
-    const makeRow=(className,id)=>{const el=document.createElement('div');el.className=className;if(id)el.id=id;return el;};
-    const row1=makeRow('portal-row portal-row-full','portalRowQuick');
-    const row3=makeRow('portal-row portal-row-split','portalRowAnnouncements');
-    const row4=makeRow('portal-row portal-row-split portal-row-enrolment','portalRowEnrolment');
-    const row5=makeRow('portal-row portal-row-full','portalRowCalendar');
-    const row6=makeRow('portal-row portal-row-full','portalRowSocial');
-    if(topRow && weekly && weekly.parentElement!==topRow) topRow.appendChild(weekly);
-    if(topRow && countdown) topRow.appendChild(countdown);
-    if(quick)row1.appendChild(quick);
-    if(announcements)row3.appendChild(announcements);
-    if(upcoming)row3.appendChild(upcoming);
-    if(stats){stats.classList.add('enrolment-cards');row4.appendChild(stats);}
-    if(slider)row4.appendChild(slider);
-    if(calendar)row5.appendChild(calendar);
-    if(social)row6.appendChild(social);
-    host.replaceChildren(row1,row3,row4,row5,row6);
-    host.dataset.layoutBuilt='1';
-    // Bekas grid lama tidak lagi diperlukan selepas komponennya dipindahkan.
-    const oldEvents=get('events');if(oldEvents)oldEvents.remove();
-    const oldLower=document.querySelector('.lower-grid');if(oldLower)oldLower.remove();
-  }
-  
-  function applyPortalSectionOrder(order){
-    // Susunan enam baris adalah standard portal yang dipersetujui.
-    // Simpan nilai tetapan sedia ada sebagai metadata untuk keserasian versi Admin.
-    buildPortalLayout();
-    const host=document.getElementById('portalOrderHost');
-    if(host && Array.isArray(order)) host.dataset.savedSectionOrder=order.join(',');
-  }
-  function applyPortalContent(payload){
-  if(!payload || payload.ok !== true || !payload.data) throw new Error('Respons Public API tidak sah.');
-  const data=payload.data;
-
-  // Direktori aplikasi diproses secara berasingan. Kegagalan komponen dashboard
-  // lain tidak boleh memadam atau menyembunyikan senarai aplikasi yang berjaya diterima.
-  try{
-    renderPortalApplications(Array.isArray(data.applications)?data.applications:[]);
-  }catch(appError){
-    console.error('Ralat memaparkan direktori aplikasi:',appError);
-    ['#intekAppsGrid','#kpmAppsGrid'].forEach(selector=>{
-      const grid=$(selector);
-      if(grid)grid.innerHTML='<div class="app-directory-empty">Senarai aplikasi tidak dapat dipaparkan. Sila muat semula portal.</div>';
-    });
-  }
-
-  const safeApply=(label,fn)=>{
-    try{fn();}
-    catch(err){console.error('Ralat komponen '+label+':',err);}
-  };
-  safeApply('Mutiara Kata',()=>configureIslamicQuotes(data));
-  safeApply('Statistik dan enrolmen',()=>renderPortalStatsAndEnrolment(data));
-  if(Array.isArray(data.quickLinks)) safeApply('Pautan Pantas',()=>renderPortalQuickLinks(data.quickLinks));
-  safeApply('Info Mingguan',()=>renderWeeklyInfo(data.weeklyInfo,data));
-  if(Array.isArray(data.menuLinks)) safeApply('Menu Portal',()=>renderPortalMenu(data.menuLinks));
-  safeApply('Ticker',()=>{
-    const ticker=$('#portalTickerText');
-    if(!ticker)return;
-    const tickerValue=typeof data.tickerText==='string'?data.tickerText.trim():'';
-    ticker.replaceChildren();
-    if(tickerValue){
-      const first=document.createElement('span');first.textContent=tickerValue;
-      const second=document.createElement('span');second.textContent=tickerValue;second.setAttribute('aria-hidden','true');
-      ticker.append(first,second);
-    }else{
-      const placeholder=document.createElement('span');
-      placeholder.textContent='Maklumat akan dikemas kini.';
-      ticker.appendChild(placeholder);
-    }
-  });
-  if(Array.isArray(data.countdowns)) safeApply('Countdown',()=>renderPortalCountdowns(data.countdowns));
-  if(Array.isArray(data.announcements)) safeApply('Pengumuman',()=>renderPortalAnnouncements(data.announcements));
-  if(Array.isArray(data.slides)) safeApply('Slider',()=>renderPortalSlides(data.slides));
-  safeApply('Susunan seksyen',()=>applyPortalSectionOrder(data.sectionOrder));
-}
-function loadPortalContent(){
-  const MAX_ATTEMPTS=3;
-  const REQUEST_TIMEOUT_MS=18000;
-  const RETRY_DELAYS_MS=[800,1800];
-  let attempt=0;
-  let retryTimer=null;
-
-  const showApiFailure=()=>{
-    const ticker=$('#portalTickerText');
-    if(ticker){
-      ticker.replaceChildren();
-      const msg=document.createElement('span');
-      msg.textContent='Maklumat akan dikemas kini.';
-      ticker.appendChild(msg);
-    }
-    const countGrid=$('.count-grid');
-    if(countGrid){
-      countGrid.replaceChildren();
-      const msg=document.createElement('p');
-      msg.className='count-note';
-      msg.textContent='Data countdown belum dapat dimuatkan.';
-      countGrid.appendChild(msg);
-    }
-    ['#intekAppsGrid','#kpmAppsGrid'].forEach(selector=>{
-      const grid=$(selector);
-      if(grid)grid.innerHTML='<div class="app-directory-empty">Sambungan data aplikasi belum berjaya selepas beberapa percubaan. Sila cuba muat semula portal.</div>';
-    });
-    document.documentElement.classList.remove('portal-content-pending');
-    console.error('Public API INTEK gagal selepas '+MAX_ATTEMPTS+' percubaan.');
-  };
-
-  const retryOrFail=(reason)=>{
-    console.warn('Public API INTEK: percubaan '+attempt+'/'+MAX_ATTEMPTS+' gagal.',reason||'Tiada respons callback.');
-    if(attempt<MAX_ATTEMPTS){
-      const delay=RETRY_DELAYS_MS[attempt-1]||1800;
-      retryTimer=setTimeout(runAttempt,delay);
-    }else{
-      showApiFailure();
-    }
-  };
-
-  function runAttempt(){
-    if(retryTimer){clearTimeout(retryTimer);retryTimer=null;}
-    attempt++;
-
-    const callback='__intekPortalCallback_'+Date.now()+'_'+attempt+'_'+Math.floor(Math.random()*100000);
-    let script=document.createElement('script');
-    let timer=null;
-    let settled=false;
-
-    const cleanup=()=>{
-      if(settled)return;
-      settled=true;
-      if(timer)clearTimeout(timer);
-      if(script){
-        script.onerror=null;
-        script.remove();
-        script=null;
-      }
-      try{delete window[callback];}
-      catch(e){window[callback]=undefined;}
-    };
-
-    const fail=(reason)=>{
-      if(settled)return;
-      cleanup();
-      retryOrFail(reason);
-    };
-
-    window[callback]=payload=>{
-      if(settled)return;
-      cleanup();
-
-      if(!payload||payload.ok!==true||!payload.data){
-        retryOrFail('Respons JSONP tidak sah.');
-        return;
-      }
-
-      try{
-        applyPortalContent(payload);
-        document.documentElement.classList.remove('portal-content-pending');
-        console.info('Public API INTEK berjaya dimuatkan pada percubaan '+attempt+'.');
-      }catch(err){
-        console.error('Ralat memproses kandungan Public API INTEK:',err);
-        // API telah memberi respons sah. Jangan ulang permintaan rangkaian
-        // hanya kerana komponen paparan tertentu mengalami ralat.
-        document.documentElement.classList.remove('portal-content-pending');
-      }
-    };
-
-    const separator=PORTAL_CONTENT_API_URL.includes('?')?'&':'?';
-    const cacheBuster=Date.now()+'_'+attempt+'_'+Math.floor(Math.random()*1000000);
-    script.async=true;
-    script.src=PORTAL_CONTENT_API_URL+separator+
-      'api=1&callback='+encodeURIComponent(callback)+'&_='+cacheBuster;
-    script.onerror=()=>fail('Ralat memuatkan skrip JSONP.');
-    timer=setTimeout(()=>fail('Timeout selepas '+REQUEST_TIMEOUT_MS+' ms.'),REQUEST_TIMEOUT_MS);
-    document.head.appendChild(script);
-  }
-
-  runAttempt();
-}
-
-// Theme and accessible font controls.
-$('#lightBtn').addEventListener('click',()=>{document.body.classList.remove('dark');$('#lightBtn').setAttribute('aria-pressed','true');$('#darkBtn').setAttribute('aria-pressed','false')});$('#darkBtn').addEventListener('click',()=>{document.body.classList.add('dark');$('#darkBtn').setAttribute('aria-pressed','true');$('#lightBtn').setAttribute('aria-pressed','false')});let scale=1;function setScale(){document.documentElement.style.setProperty('--scale',scale)}$('#fontDown').addEventListener('click',()=>{scale=Math.max(.85,+(scale-.05).toFixed(2));setScale()});$('#fontUp').addEventListener('click',()=>{scale=Math.min(1.2,+(scale+.05).toFixed(2));setScale()});$('#fontReset').addEventListener('click',()=>{scale=1;setScale()});
-// Search filters announcements, events and quick links in place.
-$('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLocaleLowerCase('ms');let count=0;$$('.searchable').forEach(el=>{const show=el.textContent.toLocaleLowerCase('ms').includes(q);el.style.display=show?'':'none';if(show&&q)count++});$$('.quick').forEach(el=>{const show=el.textContent.toLocaleLowerCase('ms').includes(q);el.style.display=(!q||show)?'':'none';if(show&&q)count++});$$('.searchable-panel').forEach(panel=>panel.style.opacity=q&&!panel.textContent.toLocaleLowerCase('ms').includes(q)?'.65':'1');if(q&&count===0)toast('Tiada padanan ditemui. Cuba kata kunci lain.')});
-// Pautan rasmi yang telah disahkan oleh pihak INTEK. Pautan yang belum diberi tidak direka.
-const OFFICIAL_LINKS = {
-  'DELIMa 3.0':'https://d3.delima.edu.my/landing',
-  'Jadual Waktu':'https://drive.google.com/drive/folders/1FD2M0pVHvS6NJmeLDyYUYuKZ4Xv9F6FK?usp=sharing',
-  'Tempahan Bilik Khas':'https://www.appsheet.com/Account/Login?appName=TEMPAHAN%20BILIK%20INTEK%202026&FullScope=False&provider=google&returnUrl=https%3A%2F%2Fwww.appsheet.com%2Fstart%2Fc5e75c0f-d9c5-491a-94a1-b16af29856ef',
-  'Laporan Kerosakan':'https://docs.google.com/forms/d/e/1FAIpQLScJlAqaCBTBJ5peCj8D2lIQ25iD46kBozsKVjIxh3edLcw0mQ/viewform',
-  'Google Calendar':'https://calendar.google.com/calendar/u/0?cid=Zy0zMzE1NTUyOUBtb2UtZGwuZWR1Lm15',
-  'Facebook INTEK':'https://www.facebook.com/myINTEK',
-  'Instagram INTEK':'https://www.instagram.com/intekkuantan',
-  'TikTok INTEK':'https://www.tiktok.com/@intekkuantan',
-  'YouTube INTEK':'https://www.youtube.com/@INTEKKuantan',
-  'X INTEK':'https://x.com/INTEK_Kuantan',
-  'Alumni INTEK':'https://alumniintek.com/'
+/**
+ * INTEK_PUBLIC_API_V2 — Open Portal, Protected Resources.
+ * Deployment: Execute as ME; Who has access: ANYONE.
+ * Script Property wajib:
+ * INTEK_PORTAL_DATA_SPREADSHEET_ID = ID spreadsheet PortalData sedia ada.
+ * Optional:
+ * INTEK_PORTAL_CALENDAR_ID = g-33155529@moe-dl.edu.my
+ *
+ * Routes: ?api=1[&callback=functionName] dan ?events=1[&callback=functionName]
+ * Tiada fungsi simpan, padam atau muat naik dalam projek ini.
+ *
+ * V2 UPDATE:
+ * - Membekalkan 20 rekod classEnrolment kepada portal awam.
+ * - Menjana enrolment T1-T5 daripada classEnrolment.
+ * - Mengira ringkasan DLP/Non-DLP untuk semakan API.
+ */
+const CFG = {
+  SHEET_PROP: 'INTEK_PORTAL_DATA_SPREADSHEET_ID',
+  CALENDAR_PROP: 'INTEK_PORTAL_CALENDAR_ID',
+  WEEKLY_SHEET: 'Weekly_Info_2027',
+  TZ: 'Asia/Kuala_Lumpur'
 };
-const calendarPanel=$('#intekCalendar');
-const calendarToggle=$('#calendarToggle');
-const calendarFrameWrap=$('#calendarFrameWrap');
-const calendarFrame=calendarFrameWrap?.querySelector('iframe');
-function setCalendarOpen(open){
-  if(!calendarPanel||!calendarToggle||!calendarFrameWrap)return;
-  calendarPanel.classList.toggle('is-open',open);
-  calendarFrameWrap.hidden=!open;
-  calendarToggle.setAttribute('aria-expanded',String(open));
-  calendarToggle.textContent=open?'▴ Sembunyikan Kalendar':'▦ Paparkan Kalendar';
-  if(open&&calendarFrame&&!calendarFrame.src){
-    const lazySrc=calendarFrame.dataset.src;
-    if(lazySrc)calendarFrame.src=lazySrc;
-  }
-}
-calendarToggle?.addEventListener('click',()=>setCalendarOpen(calendarFrameWrap?.hidden===true));
-$$('[data-link]').forEach(el=>el.addEventListener('click',e=>{
-  e.preventDefault();
-  const name=el.dataset.link;
-  if(name==='Google Calendar'){
-    setCalendarOpen(true);
-    $('#intekCalendar')?.scrollIntoView({behavior:'smooth',block:'start'});
-    return;
-  }
-  const url=OFFICIAL_LINKS[name];
-  if(url){window.open(url,'_blank','noopener,noreferrer');return;}
-  toast('Pautan '+name+' belum tersedia. Sila berikan URL rasmi.');
-}));
-$('#quickGrid')?.addEventListener('click',e=>{
- const card=e.target.closest('.quick');if(!card)return;
- if(card.dataset.quickAction==='calendar'){
-   setCalendarOpen(true);$('#intekCalendar')?.scrollIntoView({behavior:'smooth',block:'start'});return;
- }
- const url=card.dataset.quickUrl;
- if(url)window.open(url,'_blank','noopener,noreferrer');
- else toast('URL pautan ini belum diisi. Kemas kini melalui Admin Panel.');
-});
-$('#noticeBtn').addEventListener('click',()=>{const important=portalAnnouncements.filter(x=>x.important===true);toast(important.length?'Pengumuman penting: '+important.map(x=>x.title).join(' • '):'Tiada pengumuman penting aktif.');});
-$('#allLinks').addEventListener('click',()=>{$('#quick')?.scrollIntoView({behavior:'smooth',block:'start'});toast('Pautan rasmi yang tersedia boleh dibuka melalui kad Akses Pantas.');});
-$$('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{
-  const targetId=b.dataset.scroll;
-  if(targetId==='events'){$('#intekCalendar')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
-  document.getElementById(targetId)?.scrollIntoView({behavior:'smooth',block:'start'});
-}));
-// Delegated click handler untuk menu dinamik.
-document.querySelector('.nav')?.addEventListener('click',e=>{
-  const button=e.target.closest('button');if(!button)return;
-  $$('.nav button').forEach(item=>item.classList.remove('active'));button.classList.add('active');
-  const type=button.dataset.menuType||(button.id==='settingsBtn'?'settings':'section');
-  const label=button.dataset.menuLabel||button.textContent.trim();
-  const menuItem=portalMenuItems[Number(button.dataset.menuIndex)]||{};
-  if(type==='settings'){openPortalSettings();return;}
-  if(type==='category'){openMenuCategory(menuItem);return;}
-  if(type==='url'){
-    const url=button.dataset.menuUrl||'';
-    try{const parsed=new URL(url);if(parsed.protocol!=='https:')throw new Error('URL tidak selamat');window.open(parsed.href,'_blank','noopener,noreferrer');}
-    catch(error){toast('Pautan '+label+' belum sah atau belum tersedia.');}
-    return;
-  }
-  if(type==='section'){
-    let targetId=button.dataset.menuTarget||button.dataset.section||'';
-    if(targetId==='events')targetId='intekCalendar';
-    const target=document.getElementById(targetId);
-    if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
-    else toast('Bahagian '+label+' belum mempunyai paparan khusus.');
-    return;
-  }
-  toast('Jenis tindakan menu tidak disokong.');
-});
-// Slider: support data from Admin Panel while retaining static fallback if API fails.
-let slideIndex=0;
-let slideTimer=null;
-function currentSlides(){return $$('#slider .slide')}
-function currentDots(){return $$('#slider .slider-dots button')}
-function setSlide(i){
-  const slides=currentSlides(),dots=currentDots();
-  if(!slides.length)return;
-  slideIndex=((i%slides.length)+slides.length)%slides.length;
-  slides.forEach((s,j)=>s.classList.toggle('active',j===slideIndex));
-  dots.forEach((d,j)=>d.classList.toggle('active',j===slideIndex));
-}
-function startSlideTimer(){
-  if(slideTimer)clearInterval(slideTimer);
-  slideTimer=setInterval(()=>{const slides=currentSlides();if(slides.length>1)setSlide((slideIndex+1)%slides.length);},45000);
-}
-function bindSlideDots(){
-  currentDots().forEach((d,i)=>d.addEventListener('click',()=>setSlide(i)));
-}
-function renderPortalSlides(items){
-  const slider=$('#slider');
-  if(!slider||!Array.isArray(items))return;
-  const active=items.filter(x=>x&&x.active!==false&&String(x.imageUrl||'').trim());
-  // Keep the existing hard-coded gallery if the API contains no usable slides.
-  if(!active.length)return;
-  slider.querySelectorAll('.slide').forEach(el=>el.remove());
-  let dots=slider.querySelector('.slider-dots');
-  if(!dots){dots=document.createElement('div');dots.className='slider-dots';slider.append(dots)}
-  dots.replaceChildren();
-  active.slice(0,7).forEach((item,i)=>{
-    const figure=document.createElement('figure');
-    figure.className='slide'+(i===0?' active':'');
-    const img=document.createElement('img');
-    img.referrerPolicy='no-referrer';
-    img.src=String(item.imageUrl).trim();
-    img.alt=String(item.caption||('Foto INTEK '+(i+1)));
-    img.loading=i===0?'eager':'lazy';
-    img.onerror=()=>{figure.style.display='none';if(figure.classList.contains('active')){const next=currentSlides().findIndex(el=>el!==figure&&el.style.display!=='none');if(next>=0)setSlide(next)}};
-    const caption=document.createElement('figcaption');
-    caption.style.setProperty('color','#d6a000','important');
-    caption.textContent=String(item.caption||'');
-    figure.append(img,caption);
-    slider.insertBefore(figure,dots);
-    const dot=document.createElement('button');
-    dot.type='button';dot.className=i===0?'active':'';
-    dot.setAttribute('aria-label','Foto '+(i+1));
-    dots.append(dot);
-  });
-  slideIndex=0;
-  bindSlideDots();
-  startSlideTimer();
-}
-// Initial static controls remain functional if the Public API is unavailable.
-bindSlideDots();
-startSlideTimer();
 
-// Waktu solat JAKIM untuk zon PHG02 (Kuantan/Pekan/Muadzam Shah).
-// JSONP digunakan kerana portal GitHub Pages berbeza origin daripada Apps Script.
-const PRAYER_API_URL = 'https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbzjKCUfreFdBAPn4497B0NM-RfB9IeNkJtoKbBZmmIFsLScu956OGWGQWJqu7YrZalO/exec';
-let prayerDataDate = '';
-let prayerRequestTimer = null;
-
-function prayerDisplayTime(value){
-  const parts = String(value || '').split(':').map(Number);
-  if(parts.length < 2 || !Number.isFinite(parts[0]) || !Number.isFinite(parts[1])) return '—';
-  const h = parts[0] % 12 || 12;
-  return h + ':' + String(parts[1]).padStart(2,'0');
-}
-
-function setPrayerStatus(message, isError=false){
-  const status = $('#prayerStatus');
-  if(status){
-    status.textContent = message;
-    status.style.color = isError ? '#ffd3d3' : '';
-  }
-}
-
-function applyPrayerData(payload){
-  if(!payload || payload.ok !== true || !payload.times){
-    setPrayerStatus('Data JAKIM tidak tersedia; cuba semula.', true);
-    return;
-  }
-  const keys = ['subuh','zohor','asar','maghrib','isyak'];
-  for(const key of keys){
-    const value = payload.times[key];
-    if(typeof value !== 'string' || !/^\d{2}:\d{2}$/.test(value)){
-      setPrayerStatus('Format data JAKIM tidak sah; cuba semula.', true);
-      return;
-    }
-  }
-  keys.forEach(key=>{
-    const card = document.querySelector('.prayertime[data-prayer="'+key+'"]');
-    if(!card) return;
-    card.dataset.time = payload.times[key];
-    const bold = card.querySelector('b');
-    if(bold) bold.textContent = prayerDisplayTime(payload.times[key]);
-  });
-  prayerDataDate = String(payload.date || '');
-  setPrayerStatus('JAKIM · Dikemas kini ' + (prayerDataDate || 'hari ini'));
-  updatePrayerWarnings();
-}
-
-function loadPrayerTimes(){
-  if(prayerRequestTimer) clearTimeout(prayerRequestTimer);
-  setPrayerStatus('Mengemas kini daripada JAKIM…');
-  const callback = '__intekPrayerCallback_' + Date.now() + '_' + Math.floor(Math.random()*100000);
-  let script;
-  let finished = false;
-  const cleanup = ()=>{
-    if(finished) return;
-    finished = true;
-    if(script) script.remove();
-    try{ delete window[callback]; }catch(e){ window[callback] = undefined; }
-    if(prayerRequestTimer) clearTimeout(prayerRequestTimer);
-  };
-  window[callback] = payload=>{
-    cleanup();
-    applyPrayerData(payload);
-  };
-  script = document.createElement('script');
-  script.src = PRAYER_API_URL + '?prayer=1&callback=' + encodeURIComponent(callback) + '&_=' + Date.now();
-  script.async = true;
-  script.onerror = ()=>{
-    cleanup();
-    setPrayerStatus('Sambungan JAKIM gagal; cuba semula kemudian.', true);
-  };
-  prayerRequestTimer = setTimeout(()=>{
-    cleanup();
-    setPrayerStatus('JAKIM lambat memberi respons; cuba semula kemudian.', true);
-  }, 15000);
-  document.head.appendChild(script);
-}
-
-// Amaran berkelip apabila waktu solat seterusnya kurang daripada 10 minit.
-function updatePrayerWarnings(){
-  const now=nowMY();
-  const current=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
-  $$('.prayertime[data-time]').forEach(card=>{
-    const raw=card.dataset.time||'';
-    if(!/^\d{2}:\d{2}$/.test(raw)){
-      card.classList.remove('soon','in-time');
-      card.removeAttribute('aria-label');
-      return;
-    }
-    const [hh,mm]=raw.split(':').map(Number);
-    const target=hh*60+mm;
-    const remaining=(target-current+1440)%1440;
-    const elapsed=(current-target+1440)%1440;
-    const isCurrentPrayer=elapsed>=0 && elapsed<60;
-    const isSoon=remaining>0 && remaining<10;
-    card.classList.toggle('in-time',isCurrentPrayer);
-    card.classList.toggle('soon',isSoon && !isCurrentPrayer);
-    if(isCurrentPrayer) card.setAttribute('aria-label',card.textContent.trim()+' — waktu solat telah masuk');
-    else if(isSoon) card.setAttribute('aria-label',card.textContent.trim()+' — waktu hampir masuk');
-    else card.removeAttribute('aria-label');
-  });
-}
-
-
-// Mutiara Islam: data utama dibaca daripada Apps Script; senarai asal kekal sebagai fallback.
-const defaultIslamicQuotes=[
-  {text:'“Wahai Tuhanku, tambahkanlah ilmuku.”',source:'(Surah Taha, 20:114)',active:true},
-  {text:'“Sesungguhnya Allah bersama orang-orang yang sabar.”',source:'(Maksud Surah Al-Baqarah, 2:153)',active:true},
-  {text:'“Sesungguhnya Allah menyuruh kamu menyampaikan amanah kepada yang berhak menerimanya.”',source:'(Maksud Surah An-Nisa’, 4:58)',active:true},
-  {text:'“Dan berbuat baiklah; sesungguhnya Allah mengasihi orang-orang yang berbuat baik.”',source:'(Maksud Surah Al-Baqarah, 2:195)',active:true},
-  {text:'“Tidak sempurna iman seseorang sehingga dia mengasihi saudaranya sebagaimana dia mengasihi dirinya sendiri.”',source:'(Sahih al-Bukhari, 13; Sahih Muslim, 45)',active:true}
+// Roster rasmi 20 kelas. Turutan ini juga digunakan untuk validasi API.
+const CLASS_ROSTER = [
+  {classCode:'1AKT', className:'1 AKTUARI (AKT)', form:'T1'},
+  {classCode:'1ANT', className:'1 ANATOMI (ANT)', form:'T1'},
+  {classCode:'1ARK', className:'1 ARKEOLOGI (ARK)', form:'T1'},
+  {classCode:'1ASN', className:'1 ASTRONOMI (ASN)', form:'T1'},
+  {classCode:'2AKT', className:'2 AKTUARI (AKT)', form:'T2'},
+  {classCode:'2ANT', className:'2 ANATOMI (ANT)', form:'T2'},
+  {classCode:'2ARK', className:'2 ARKEOLOGI (ARK)', form:'T2'},
+  {classCode:'2ASN', className:'2 ASTRONOMI (ASN)', form:'T2'},
+  {classCode:'3AKT', className:'3 AKTUARI', form:'T3'},
+  {classCode:'3ANT', className:'3 ANATOMI', form:'T3'},
+  {classCode:'3ARK', className:'3 ARKEOLOGI', form:'T3'},
+  {classCode:'3ASN', className:'3 ASTRONOMI', form:'T3'},
+  {classCode:'4AB', className:'4 AL BIRUNI', form:'T4'},
+  {classCode:'4AF', className:'4 AL FARABI', form:'T4'},
+  {classCode:'4IK', className:'4 IBNU KHALDUN', form:'T4'},
+  {classCode:'4IS', className:'4 IBNU SINA', form:'T4'},
+  {classCode:'5AB', className:'5 AL BIRUNI', form:'T5'},
+  {classCode:'5AF', className:'5 AL FARABI', form:'T5'},
+  {classCode:'5IK', className:'5 IBNU KHALDUN', form:'T5'},
+  {classCode:'5IS', className:'5 IBNU SINA', form:'T5'}
 ];
-let islamicQuotes=defaultIslamicQuotes.slice(),islamicQuoteIndex=0,quoteTimer=null,quoteIntervalMinutes=5;
-function showIslamicQuote(index){
-  const panel=$('#islamicQuote'),text=$('#islamicQuoteText'),source=$('#islamicQuoteSource');
-  if(!panel||!text||!source||!islamicQuotes.length)return;
-  islamicQuoteIndex=(index+islamicQuotes.length)%islamicQuotes.length;
-  panel.classList.remove('quote-changing');void panel.offsetWidth;
-  text.textContent=islamicQuotes[islamicQuoteIndex].text;
-  source.textContent=islamicQuotes[islamicQuoteIndex].source||'';
-  panel.classList.add('quote-changing');
-}
-function configureIslamicQuotes(data){
-  if(Array.isArray(data.islamicQuotes)){
-    const active=data.islamicQuotes.filter(x=>x&&x.active!==false&&String(x.text||'').trim());
-    islamicQuotes=active.map(x=>({text:String(x.text),source:String(x.source||'')}));
-    const panel=$('#islamicQuote');
-    if(panel)panel.style.display=islamicQuotes.length?'':'none';
+
+const DLP_CODES = new Set([
+  '1AKT','1ARK','2AKT','2ARK','3AKT','3ARK','4IK','4IS','5IK','5IS'
+]);
+
+function doGet(e) {
+  const p = e && e.parameter ? e.parameter : {};
+  try {
+    if (p.api === '1') return output_(portalPayload_(), p.callback);
+    if (p.events === '1') return output_(calendarPayload_(), p.callback);
+    return output_({ok:true, service:'INTEK_PUBLIC_API_V2', routes:['?api=1','?events=1']}, p.callback);
+  } catch (err) {
+    console.error('INTEK Public API failure: ' + (err && err.stack ? err.stack : err));
+    return output_({ok:false, error:'Public API unavailable', message:'Data portal belum dapat dimuatkan. Sila cuba lagi.'}, p.callback);
   }
-  const minutes=Number(data.quoteIntervalMinutes);
-  quoteIntervalMinutes=Number.isInteger(minutes)&&minutes>=1&&minutes<=60?minutes:5;
-  islamicQuoteIndex=0;if(islamicQuotes.length)showIslamicQuote(0);
-  if(quoteTimer)clearInterval(quoteTimer);
-  quoteTimer=setInterval(()=>{if(islamicQuotes.length>1)showIslamicQuote(islamicQuoteIndex+1);},quoteIntervalMinutes*60*1000);
 }
-showIslamicQuote(0);
 
-buildPortalLayout();
-document.documentElement.classList.remove("portal-layout-pending");
-document.documentElement.classList.add("portal-layout-ready");
-drawClock();
-updateCountdowns();
-loadPortalContent();
-loadPrayerTimes();
-updatePrayerWarnings();
-setInterval(drawClock,1000);
-setInterval(updateCountdowns,60000);
-setInterval(updatePrayerWarnings,1000);
-// Refresh berkala untuk menangani perubahan hari dan kemas kini sumber.
-setInterval(loadPrayerTimes,6*60*60*1000);
-</script>
-
-<script>
-// INTEK Visitor Statistics — separate API only. Existing portal content and JAKIM APIs remain untouched.
-// Configure this after the dedicated Visitor Statistics API has been deployed and tested.
-const VISITOR_STATS_API_URL = 'https://script.google.com/macros/s/AKfycbyCA4BBLVFgUuIzC8UgnsBcAqRsw08oUG77JJs5ASHeKxEZtjtYAeGdNoJ0AsuUJlcy/exec';
-function getOrCreateVisitorId(){
-  const key='intek_portal_visitor_id_v1';
-  try{let id=localStorage.getItem(key);if(!id||!/^[A-Fa-f0-9]{48}$/.test(id)){const bytes=new Uint8Array(24);crypto.getRandomValues(bytes);id=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem(key,id)}return id}
-  catch(e){const bytes=new Uint8Array(24);crypto.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')}
+function spreadsheet_() {
+  const id = PropertiesService.getScriptProperties().getProperty(CFG.SHEET_PROP);
+  if (!id) throw new Error('Script Property INTEK_PORTAL_DATA_SPREADSHEET_ID belum ditetapkan.');
+  return SpreadsheetApp.openById(id);
 }
-function callVisitorStatsApi(params){return new Promise((resolve,reject)=>{if(!(/^https:\/\/script\.google\.com\/(?:macros\/s\/|a\/macros\/[^/]+\/s\/)[^/]+\/exec$/.test(VISITOR_STATS_API_URL))){reject(new Error('API statistik belum dikonfigurasi'));return}const callback='intekVisitorCb_'+Date.now()+'_'+Math.floor(Math.random()*100000);const script=document.createElement('script');let done=false;const timer=setTimeout(()=>cleanup(new Error('Masa menunggu API tamat')),10000);function cleanup(error){if(done)return;done=true;clearTimeout(timer);try{delete window[callback]}catch(e){window[callback]=undefined}script.remove();if(error)reject(error)}window[callback]=data=>{cleanup();resolve(data)};script.onerror=()=>cleanup(new Error('API statistik tidak dapat dicapai'));const query=new URLSearchParams({visitor:'1',callback,...params,_:String(Date.now())});script.src=VISITOR_STATS_API_URL+'?'+query.toString();document.head.appendChild(script)})}
-function fmtVisitorNumber(value){return (Number(value)||0).toLocaleString('ms-MY')}
-function renderVisitorStats(stats){if(!stats||!stats.ok)throw new Error('Respons statistik tidak sah');const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=fmtVisitorNumber(v)};set('visitorsTodayUnique',stats.today?.uniqueVisitors);set('visitorsYesterdayUnique',stats.yesterday?.uniqueVisitors);set('visitorsMonthUnique',stats.thisMonth?.uniqueVisitors);set('visitorsLastMonthUnique',stats.lastMonth?.uniqueVisitors);set('visitorsAllTimeUnique',stats.allTime?.uniqueVisitors);set('visitsTodayTotal',stats.today?.visits);set('visitsYesterdayTotal',stats.yesterday?.visits);set('visitsMonthTotal',stats.thisMonth?.visits);set('visitsLastMonthTotal',stats.lastMonth?.visits);set('visitsAllTimeTotal',stats.allTime?.visits);const status=document.getElementById('visitorStatsStatus');if(status)status.textContent='Dikemas kini: '+new Intl.DateTimeFormat('ms-MY',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kuala_Lumpur'}).format(new Date(stats.updatedAt))}
-async function initVisitorStats(){if(!(/^https:\/\/script\.google\.com\/(?:macros\/s\/|a\/macros\/[^/]+\/s\/)[^/]+\/exec$/.test(VISITOR_STATS_API_URL)))return;try{await callVisitorStatsApi({action:'visit',visitorId:getOrCreateVisitorId()})}catch(e){console.warn('Rekod lawatan gagal:',e.message)}try{renderVisitorStats(await callVisitorStatsApi({action:'stats'}))}catch(e){console.warn('Statistik pelawat tidak tersedia:',e.message);const status=document.getElementById('visitorStatsStatus');if(status)status.textContent='Statistik belum dapat dimuatkan. Semak sambungan API atau akses Web app.'}}
-document.addEventListener('DOMContentLoaded',initVisitorStats);
-</script>
-<script>
 
-// INTEK Smart Portal — program akan datang daripada Google Calendar.
-// Endpoint events=1 ditambah dalam Apps Script sedia ada; hanya acara bertajuk [PORTAL] dipulangkan.
-const PORTAL_EVENTS_API_URL = PORTAL_CONTENT_API_URL + '?events=1';
-function eventDateParts(value){
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return {day:'—',month:'',dateText:''};
-  const day = new Intl.DateTimeFormat('ms-MY',{day:'2-digit',timeZone:'Asia/Kuala_Lumpur'}).format(d);
-  const month = new Intl.DateTimeFormat('ms-MY',{month:'short',timeZone:'Asia/Kuala_Lumpur'}).format(d).replace('.','').toUpperCase();
-  const dateText = new Intl.DateTimeFormat('ms-MY',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'}).format(d);
-  return {day,month,dateText};
+function portalPayload_() {
+  const ss = spreadsheet_();
+  const sh = ss.getSheetByName('PortalData');
+  if (!sh || sh.getLastRow() < 2) throw new Error('Rekod PortalData tidak ditemui.');
+  const rows = sh.getRange(2,1,sh.getLastRow()-1,2).getValues();
+  const row = rows.find(r => String(r[0]).trim() === 'content');
+  if (!row || !row[1]) throw new Error('Kandungan portal belum tersedia.');
+  const d = JSON.parse(String(row[1]));
+  const weekly = weeklyWindow_(ss);
+
+  // Class-level data mesti lengkap. API tidak akan mereka atau meneka angka.
+  const classEnrolment = classEnrolmentPayload_(d.classEnrolment);
+  const enrolment = buildFormEnrolment_(classEnrolment);
+  const dlp = buildDlpSummary_(classEnrolment);
+
+  // Whitelist medan: jangan pulangkan objek backend mentah.
+  const data = {
+    schemaVersion: d.schemaVersion || 1,
+    updatedAt: txt_(d.updatedAt,80),
+    staff: {
+      classes:num_(d.staff && d.staff.classes),
+      teachers:num_(d.staff && d.staff.teachers),
+      panitia:num_(d.staff && d.staff.panitia),
+      akp:num_(d.staff && d.staff.akp),
+      dorm:num_(d.staff && d.staff.dorm)
+    },
+    // Pecahan 20 kelas dan jumlah tingkatan dijana daripada sumber yang sama.
+    classEnrolment: classEnrolment,
+    enrolment: enrolment,
+    dlp: dlp,
+    countdowns:arr_(d.countdowns,12).map(x=>({
+      title:txt_(x.title,80),date:txt_(x.date || x.startDate,10),
+      startDate:txt_(x.startDate || x.date,10),endDate:txt_(x.endDate || x.date,10),
+      icon:txt_(x.icon,8),active:x.active!==false
+    })),
+    announcements:arr_(d.announcements,30).map(x=>({
+      date:txt_(x.date,10),title:txt_(x.title,180),description:txt_(x.description,300),
+      important:x.important===true,active:x.active!==false
+    })),
+    tickerText:txt_(d.tickerText,1500),
+    quoteIntervalMinutes:num_(d.quoteIntervalMinutes) || 5,
+    islamicQuotes:arr_(d.islamicQuotes,30).map(x=>({
+      text:txt_(x.text,500),source:txt_(x.source,180),active:x.active!==false
+    })),
+    slides:arr_(d.slides,7).map(x=>({
+      imageUrl:imageUrl_(x.imageUrl),caption:txt_(x.caption,180),active:x.active!==false
+    })),
+    quickLinks:arr_(d.quickLinks,8).map(x=>({
+      label:txt_(x.label,80),url:url_(x.url),active:x.active!==false,
+      iconKey:txt_(x.iconKey,20),description:txt_(x.description,80),
+      action:x.action==='calendar'?'calendar':''
+    })),
+    applications:arr_(d.applications,100).map(x=>({
+      id:txt_(x.id,40),tab:x.tab==='kpm'?'kpm':'intek',label:txt_(x.label,80),
+      icon:txt_(x.icon,40),category:txt_(x.category,50),url:url_(x.url),
+      description:txt_(x.description,180),color:/^#[0-9a-f]{6}$/i.test(x.color||'')?x.color:'#2563EB',
+      order:num_(x.order),active:x.active!==false
+    })),
+    menuLinks:arr_(d.menuLinks,50).map(menuItem_).filter(Boolean),
+    sectionOrder:arr_(d.sectionOrder,20).map(x=>txt_(x,60)).filter(Boolean),
+    weeklyInfo:weekly[1],
+    weeklyInfoWeeks:weekly
+  };
+  return {ok:true,data:data,updatedAt:new Date().toISOString()};
 }
-function renderCalendarEvents(events){
-  const list = document.getElementById('calendarEventsList');
-  const status = document.getElementById('calendarEventsStatus');
-  if(!list || !status) return;
-  list.replaceChildren();
-  if(!Array.isArray(events) || !events.length){
-    const empty = document.createElement('div');
-    empty.className = 'calendar-events-empty';
-    empty.textContent = 'Tiada program bertanda [PORTAL] yang akan datang buat masa ini.';
-    list.appendChild(empty);
-    status.textContent = 'Sumber: Google Calendar · Acara bertanda [PORTAL] sahaja.';
-    return;
+
+function classEnrolmentPayload_(value) {
+  if (!Array.isArray(value) || value.length !== CLASS_ROSTER.length) {
+    throw new Error('Data classEnrolment mesti mengandungi tepat 20 kelas. Sila semak Admin Panel.');
   }
-  events.slice(0,5).forEach(ev=>{
-    const date = eventDateParts(ev.start);
-    const row = document.createElement('div');
-    row.className = 'item searchable';
-    const badge = document.createElement('div'); badge.className='datebadge';
-    const day = document.createElement('strong'); day.textContent=date.day;
-    const month = document.createElement('span'); month.textContent=date.month;
-    badge.append(day,month);
-    const body = document.createElement('div');
-    const title = document.createElement('h4'); title.textContent=String(ev.title||'Program INTEK');
-    const details = document.createElement('p');
-    const time = ev.allDay ? 'Sepanjang hari' : (ev.timeText || '');
-    const location = ev.location ? ' · ' + ev.location : '';
-    details.textContent = [date.dateText,time].filter(Boolean).join(' · ')+location;
-    body.append(title,details);
-    const arrow = document.createElement('span'); arrow.className='arrow'; arrow.textContent='›';
-    row.append(badge,body,arrow);
-    if(ev.url){
-      row.tabIndex=0; row.setAttribute('role','link'); row.setAttribute('aria-label','Buka acara '+String(ev.title||''));
-      const openEvent=()=>window.open(ev.url,'_blank','noopener,noreferrer');
-      row.addEventListener('click',openEvent);
-      row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEvent();}});
-    }
-    list.appendChild(row);
+  const byCode = new Map(value.map(x => [String(x && x.classCode || '').trim(), x]));
+  return CLASS_ROSTER.map(expected => {
+    const source = byCode.get(expected.classCode);
+    if (!source) throw new Error('Rekod kelas tiada: ' + expected.classCode);
+    const boys = integerRange_(source.boys, 0, 1000, 'Lelaki ' + expected.className);
+    const girls = integerRange_(source.girls, 0, 1000, 'Perempuan ' + expected.className);
+    return {
+      classCode: expected.classCode,
+      className: expected.className,
+      form: expected.form,
+      boys: boys,
+      girls: girls,
+      total: boys + girls
+    };
   });
-  status.textContent = 'Dipaparkan secara automatik daripada Google Calendar · Acara bertanda [PORTAL] sahaja.';
 }
-function loadCalendarEvents(){
-  const list=document.getElementById('calendarEventsList');
-  const status=document.getElementById('calendarEventsStatus');
-  if(!list||!status)return;
-  const callbackName='intekCalendarEventsCallback';
-  window[callbackName]=function(payload){
-    try{
-      if(!payload||payload.ok!==true||!Array.isArray(payload.events)) throw new Error('Respons acara tidak sah');
-      renderCalendarEvents(payload.events);
-    }catch(err){
-      status.textContent='Program belum dapat dimuatkan. Sila cuba semula kemudian atau gunakan pautan Kalendar.';
-      const row=document.createElement('div'); row.className='calendar-events-empty';
-      row.textContent='Data Google Calendar tidak dapat dibaca pada masa ini.';
-      list.replaceChildren(row);
-    }finally{
-      delete window[callbackName];
-    }
-  };
-  const script=document.createElement('script');
-  script.src=PORTAL_EVENTS_API_URL+'&callback='+callbackName+'&_='+Date.now();
-  script.onerror=()=>{
-    status.textContent='Sambungan Google Calendar belum tersedia. Semak deployment Apps Script.';
-    list.innerHTML='<div class="calendar-events-empty">Program akan dipaparkan selepas endpoint acara diaktifkan.</div>';
-    delete window[callbackName];
-    script.remove();
-  };
-  document.head.appendChild(script);
+
+function buildFormEnrolment_(classRows) {
+  return ['T1','T2','T3','T4','T5'].map(form => {
+    const rows = classRows.filter(x => x.form === form);
+    const boys = rows.reduce((sum,x) => sum + x.boys, 0);
+    const girls = rows.reduce((sum,x) => sum + x.girls, 0);
+    return {form:form, boys:boys, girls:girls, total:boys+girls};
+  });
 }
-document.addEventListener('DOMContentLoaded',loadCalendarEvents);
 
-
-
-// V20.3.5 — Interaksi resize sidebar dan jadual enrolmen mengikut tetikus.
-(function initSidebarInteractions(){
-  const shell=document.querySelector('.shell');
-  const sidebar=document.querySelector('.sidebar');
-  const enrol=document.getElementById('enrolment');
-  if(!shell||!sidebar||!enrol)return;
-
-  // Pemegang resize: lebar minimum ialah lebar lalai breakpoint semasa;
-  // lebar maksimum sentiasa 25% daripada lebar halaman.
-  const handle=document.createElement('div');
-  handle.className='sidebar-resize-handle';
-  handle.setAttribute('role','separator');
-  handle.setAttribute('aria-orientation','vertical');
-  handle.setAttribute('aria-label','Tarik untuk mengubah lebar menu sisi');
-  handle.setAttribute('tabindex','0');
-  sidebar.appendChild(handle);
-
-  let resizing=false;
-  let minWidth=0;
-  let activePointer=null;
-  const getCurrentWidth=()=>{
-    const firstTrack=getComputedStyle(shell).gridTemplateColumns.split(' ')[0];
-    return parseFloat(firstTrack)||sidebar.getBoundingClientRect().width;
+function buildDlpSummary_(classRows) {
+  const dlpRows = classRows.filter(x => DLP_CODES.has(x.classCode));
+  const totalBoys = classRows.reduce((sum,x) => sum + x.boys, 0);
+  const totalGirls = classRows.reduce((sum,x) => sum + x.girls, 0);
+  const boys = dlpRows.reduce((sum,x) => sum + x.boys, 0);
+  const girls = dlpRows.reduce((sum,x) => sum + x.girls, 0);
+  const nonBoys = totalBoys - boys;
+  const nonGirls = totalGirls - girls;
+  return {
+    dlp:{boys:boys,girls:girls,total:boys+girls},
+    nonDlp:{boys:nonBoys,girls:nonGirls,total:nonBoys+nonGirls},
+    total:{boys:totalBoys,girls:totalGirls,total:totalBoys+totalGirls}
   };
-  const maxWidth=()=>Math.max(minWidth,Math.floor(shell.getBoundingClientRect().width*.25));
-  const setWidth=value=>{
-    const width=Math.min(maxWidth(),Math.max(minWidth,value));
-    shell.style.setProperty('--intek-sidebar-width',width+'px');
-    handle.setAttribute('aria-valuemin',String(Math.round(minWidth)));
-    handle.setAttribute('aria-valuemax',String(Math.round(maxWidth())));
-    handle.setAttribute('aria-valuenow',String(Math.round(width)));
-  };
-  handle.addEventListener('pointerdown',event=>{
-    if(window.matchMedia('(max-width: 760px)').matches)return;
-    event.preventDefault();
-    minWidth=getCurrentWidth();
-    resizing=true;
-    activePointer=event.pointerId;
-    sidebar.classList.add('is-resizing');
-    handle.classList.add('is-dragging');
-    handle.setPointerCapture(event.pointerId);
-  });
-  handle.addEventListener('pointermove',event=>{
-    if(!resizing||event.pointerId!==activePointer)return;
-    const shellRect=shell.getBoundingClientRect();
-    setWidth(event.clientX-shellRect.left);
-  });
-  const stopResize=event=>{
-    if(!resizing||(event&&event.pointerId!==activePointer))return;
-    resizing=false;activePointer=null;
-    sidebar.classList.remove('is-resizing');
-    handle.classList.remove('is-dragging');
-  };
-  handle.addEventListener('pointerup',stopResize);
-  handle.addEventListener('pointercancel',stopResize);
-  handle.addEventListener('lostpointercapture',stopResize);
-  handle.addEventListener('keydown',event=>{
-    if(window.matchMedia('(max-width: 760px)').matches)return;
-    if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
-    event.preventDefault();
-    minWidth=minWidth||getCurrentWidth();
-    setWidth(getCurrentWidth()+(event.key==='ArrowRight'?12:-12));
-  });
-  window.addEventListener('resize',()=>{
-    if(window.matchMedia('(max-width: 760px)').matches){
-      shell.style.removeProperty('--intek-sidebar-width');
-      return;
-    }
-    if(shell.style.getPropertyValue('--intek-sidebar-width'))setWidth(parseFloat(shell.style.getPropertyValue('--intek-sidebar-width')));
-  });
+}
 
-  // Jadual enrolmen mengikuti kedudukan tetikus secara menegak dalam sidebar.
-  // Pergerakan dihadkan supaya keseluruhan kad kekal di dalam sidebar.
-  let followFrame=0;
-  let pointerY=null;
-  const resetEnrolPosition=()=>{
-    enrol.style.top='';
-    enrol.style.bottom='';
-    enrol.classList.remove('is-following');
-  };
-  const updateEnrolPosition=()=>{
-    followFrame=0;
-    if(pointerY===null||window.matchMedia('(max-width: 760px)').matches||resizing)return;
-    const sideRect=sidebar.getBoundingClientRect();
-    const cardHeight=enrol.getBoundingClientRect().height;
-    const visitorPanel=sidebar.querySelector('.visitor-stats-panel');
-    const banner=sidebar.querySelector('.mini-weather');
-    // Jadual bergerak di antara bawah panel statistik dan atas banner.
-    // Banner kekal di bawah jadual dan tidak ditindih.
-    const minTop=visitorPanel
-      ? visitorPanel.getBoundingClientRect().bottom-sideRect.top+8
-      : 8;
-    const maxTop=banner
-      ? banner.getBoundingClientRect().top-sideRect.top-cardHeight-8
-      : sideRect.height-cardHeight-12;
-    if(maxTop<minTop){
-      resetEnrolPosition();
-      return;
-    }
-    const desired=pointerY-sideRect.top-cardHeight/2;
-    const top=Math.min(maxTop,Math.max(minTop,desired));
-    enrol.style.bottom='auto';
-    enrol.style.top=top+'px';
-    enrol.classList.add('is-following');
-  };
-  sidebar.addEventListener('pointermove',event=>{
-    if(event.pointerType==='touch'||resizing||event.target.closest('.sidebar-resize-handle'))return;
-    pointerY=event.clientY;
-    if(!followFrame)followFrame=requestAnimationFrame(updateEnrolPosition);
-  });
-  sidebar.addEventListener('pointerleave',()=>{pointerY=null;resetEnrolPosition();});
-  const syncEnrolReserve=()=>{
-    if(window.matchMedia('(max-width: 760px)').matches){
-      sidebar.style.removeProperty('--intek-enrol-reserve');
-      resetEnrolPosition();
-      return;
-    }
-    const banner=sidebar.querySelector('.mini-weather');
-    const bannerHeight=banner?banner.offsetHeight:60;
-    sidebar.style.setProperty('--intek-banner-reserve',(bannerHeight+20)+'px');
-  };
-  if('ResizeObserver' in window){new ResizeObserver(syncEnrolReserve).observe(enrol)}
-  window.addEventListener('resize',syncEnrolReserve);
-  syncEnrolReserve();
-})();
+function integerRange_(v,min,max,label) {
+  const n = Number(v);
+  if (!Number.isInteger(n) || n < min || n > max) {
+    throw new Error(label + ' mesti nombor bulat antara ' + min + ' hingga ' + max + '.');
+  }
+  return n;
+}
 
-</script>
+function menuItem_(x) {
+  if (!x || x.type === 'settings') return null; // Jangan dedahkan menu Tetapan Admin.
+  const type = ['section','url','category'].includes(x.type) ? x.type : 'section';
+  return {
+    label:txt_(x.label,80),icon:txt_(x.icon,12),type:type,target:txt_(x.target,80),
+    url:url_(x.url),order:num_(x.order),active:x.active!==false,
+    children:type==='category'?arr_(x.children,100).map(c=>({
+      label:txt_(c.label,100),url:url_(c.url),active:c.active!==false
+    })):[]
+  };
+}
 
-<script>
-/* V20.3.8 — enforce dark-gold text on static and Admin Panel gallery captions */
-(function(){
-  const applyGalleryCaptionColor = function(root){
-    const scope = root && root.querySelectorAll ? root : document;
-    scope.querySelectorAll('#slider figcaption').forEach(function(caption){
-      caption.style.setProperty('color', '#D6A000', 'important');
+function weeklyWindow_(ss) {
+  const sh = ss.getSheetByName(CFG.WEEKLY_SHEET);
+  if (!sh || sh.getLastRow()<2) return [null,null,null];
+  const records = sh.getRange(2,1,sh.getLastRow()-1,12).getValues()
+    .filter(r=>String(r[0]||'').trim())
+    .map(r=>{
+      const start=date_(r[2]), end=date_(r[3]);
+      return {
+        weekId:txt_(r[0],80),weekNo:num_(r[1]),startDate:start,endDate:end,
+        activationDate:shiftDate_(start,-1),
+        teachers:[txt_(r[4],120),txt_(r[5],120),txt_(r[6],120),txt_(r[7],120)],
+        weeklyTheme:txt_(r[8],180),themeDescription:txt_(r[9],300),manualActive:r[10]===true
+      };
+    }).sort((a,b)=>a.startDate.localeCompare(b.startDate)||a.weekNo-b.weekNo);
+  if (!records.length) return [null,null,null];
+  const today=Utilities.formatDate(new Date(),CFG.TZ,'yyyy-MM-dd');
+  const eligible=records.filter(r=>r.activationDate<=today && r.endDate>=today);
+  let current=eligible.length===1?eligible[0]:null;
+  if (eligible.length>1) {
+    const manual=eligible.filter(r=>r.manualActive);
+    if (manual.length===1) current=manual[0];
+  }
+  if (!current) current=records.find(r=>r.activationDate>today)||null;
+  if (!current) return [null,null,null];
+  const i=records.findIndex(r=>r.weekId===current.weekId);
+  const pub=r=>r?({
+    weekId:r.weekId,weekNo:r.weekNo,startDate:r.startDate,endDate:r.endDate,
+    teachers:r.teachers,weeklyTheme:r.weeklyTheme,themeDescription:r.themeDescription
+  }):null;
+  return [i>0?pub(records[i-1]):null,pub(current),i>=0&&i<records.length-1?pub(records[i+1]):null];
+}
+
+function calendarPayload_() {
+  const id=PropertiesService.getScriptProperties().getProperty(CFG.CALENDAR_PROP)||'g-33155529@moe-dl.edu.my';
+  const cal=CalendarApp.getCalendarById(id);
+  if (!cal) throw new Error('Kalendar portal tidak dapat diakses.');
+  const now=new Date(), until=new Date(now.getTime()+120*86400000);
+  const events=cal.getEvents(now,until)
+    .filter(e=>String(e.getTitle()||'').trim().startsWith('[PORTAL]'))
+    .sort((a,b)=>a.getStartTime()-b.getStartTime()).slice(0,30)
+    .map(e=>{
+      const start=e.getStartTime(), end=e.getEndTime(), allDay=e.isAllDayEvent();
+      return {
+        id:txt_(e.getId(),160),
+        title:txt_(String(e.getTitle()||'').replace(/^\[PORTAL\]\s*/i,''),180),
+        start:start.toISOString(),end:end.toISOString(),allDay:allDay,
+        timeText:allDay?'':Utilities.formatDate(start,CFG.TZ,'h:mm a'),
+        location:txt_(e.getLocation(),180),url:''
+      };
     });
-    if(root && root.matches && root.matches('#slider figcaption')){
-      root.style.setProperty('color', '#D6A000', 'important');
-    }
-  };
-  function startGalleryCaptionEnforcer(){
-    applyGalleryCaptionColor(document);
-    const slider = document.getElementById('slider');
-    if(!slider) return;
-    const observer = new MutationObserver(function(records){
-      records.forEach(function(record){
-        record.addedNodes.forEach(function(node){
-          if(node.nodeType === 1) applyGalleryCaptionColor(node);
-        });
-      });
-    });
-    observer.observe(slider, {childList:true, subtree:true});
-  }
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', startGalleryCaptionEnforcer, {once:true});
-  }else{
-    startGalleryCaptionEnforcer();
-  }
-})();
-</script>
+  return {ok:true,events:events,updatedAt:new Date().toISOString()};
+}
 
-</body></html>
-```
+function output_(payload, callback) {
+  const body=JSON.stringify(payload), cb=String(callback||'').trim();
+  if (cb) {
+    if (!/^[A-Za-z_$][0-9A-Za-z_$\.]{0,100}$/.test(cb))
+      return ContentService.createTextOutput('/* invalid callback */').setMimeType(ContentService.MimeType.JAVASCRIPT);
+    return ContentService.createTextOutput(cb+'('+body+');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
+}
+
+function arr_(v,max){return Array.isArray(v)?v.slice(0,max):[];}
+function txt_(v,max){return String(v==null?'':v).trim().slice(0,max);}
+function num_(v){const n=Number(v);return Number.isFinite(n)?n:0;}
+function url_(v){const s=txt_(v,2000);return /^https:\/\/[^\s"'<>]+$/i.test(s)?s:'';}
+function imageUrl_(v){const s=txt_(v,2000);return /^(https:\/\/|assets\/)[^\s"'<>]+$/i.test(s)?s:'';}
+function date_(v){
+  if(v instanceof Date && !isNaN(v.getTime())) return Utilities.formatDate(v,CFG.TZ,'yyyy-MM-dd');
+  const s=String(v||'').trim(); if(!/^\d{4}-\d{2}-\d{2}$/.test(s)) throw new Error('Tarikh Info Mingguan tidak sah.');
+  return s;
+}
+function shiftDate_(iso,days){
+  const p=iso.split('-').map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]));
+  d.setUTCDate(d.getUTCDate()+days);
+  return [d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,'0'),String(d.getUTCDate()).padStart(2,'0')].join('-');
+}
+
+/** Ujian manual selepas Script Property ditetapkan. */
+function testPublicApiV2(){
+  const p=portalPayload_();
+  const hasSettings=p.data.menuLinks.some(x=>x.type==='settings');
+  const classCount=p.data.classEnrolment.length;
+  const dlp=p.data.dlp;
+  const result={
+    ok:p.ok,
+    fields:Object.keys(p.data),
+    classEnrolmentCount:classCount,
+    enrolment:p.data.enrolment,
+    dlp:dlp,
+    applications:p.data.applications.length,
+    announcements:p.data.announcements.length,
+    menuLinks:p.data.menuLinks.length,
+    settingsExposed:hasSettings,
+    weeklyInfo:!!p.data.weeklyInfo
+  };
+  if(hasSettings) throw new Error('Tetapan Admin tidak boleh dihantar kepada API awam.');
+  if(classCount!==20) throw new Error('API mesti memulangkan tepat 20 kelas.');
+  if(dlp.total.total!==583 || dlp.dlp.total!==287 || dlp.nonDlp.total!==296) {
+    throw new Error('Semakan jumlah enrolmen/DLP tidak sepadan dengan rekod 24 November 2026.');
+  }
+  Logger.log(JSON.stringify(result,null,2));
+  return p;
+}
