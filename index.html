@@ -8,7 +8,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#082d63">
 <meta name="description" content="INTEK Smart Portal 2027 — pusat maklumat dan pautan Sekolah Berasrama Penuh Integrasi Kuantan.">
 <title>INTEK Smart Portal 2027</title>
-<meta name="portal-build" content="V21.3.9 · Visitor Statistics Public Access Fix">
+<meta name="portal-build" content="V21.3.10 · Statistics, Countdown & App Directory Display Fix">
 <style>
 :root{--navy:#082d63;--navy2:#041b3e;--blue:#0878e8;--gold:#f7c644;--gold2:#ffe9a2;--bg:#f1f6fd;--surface:#fff;--ink:#102e5e;--muted:#637795;--line:#d8e5f5;--shadow:0 8px 24px #123e7110;--radius:18px;--scale:1}
 *{box-sizing:border-box}html{font-size:calc(16px * var(--scale));scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:650;transition:background .2s,color .2s}body.dark{--bg:#07162a;--surface:#102541;--ink:#edf5ff;--muted:#b4c6df;--line:#2a4365;--shadow:0 8px 24px #0003;--navy:#0b2b54}button,input,a{font:inherit}button{cursor:pointer;font-weight:800}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f7c644;outline-offset:2px}.shell{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}
@@ -1082,7 +1082,13 @@ function renderAppDirectory(tab){
   if(!grid)return;
   try{
     const rows=portalApplications
-      .filter(x=>x&&x.tab===tab&&x.active!==false&&String(x.url||'').trim())
+      .filter(x=>{
+        if(!x)return false;
+        const itemTab=String(x.tab||'').trim().toLowerCase();
+        const enabled=!(x.active===false||String(x.active).toLowerCase()==='false');
+        const url=String(x.url||'').trim();
+        return itemTab===tab&&enabled&&/^https:\/\/[^\s"'<>]+$/i.test(url);
+      })
       .sort((a,b)=>(Number(a.order)||999)-(Number(b.order)||999));
     const categories=[...new Set(rows.map(x=>String(x.category||'Umum')).filter(Boolean))]
       .sort((a,b)=>a.localeCompare(b));
@@ -1113,7 +1119,12 @@ function renderPortalApplications(items){
   renderAppDirectory('intek');
   renderAppDirectory('kpm');
 }
-['intek','kpm'].forEach(tab=>{const search=$(tab==='kpm'?'#kpmAppSearch':'#intekAppSearch'),filter=$(tab==='kpm'?'#kpmAppCategory':'#intekAppCategory');search.addEventListener('input',()=>renderAppDirectory(tab));filter.addEventListener('change',()=>renderAppDirectory(tab))});
+['intek','kpm'].forEach(tab=>{
+  const search=$(tab==='kpm'?'#kpmAppSearch':'#intekAppSearch');
+  const filter=$(tab==='kpm'?'#kpmAppCategory':'#intekAppCategory');
+  search?.addEventListener('input',()=>renderAppDirectory(tab));
+  filter?.addEventListener('change',()=>renderAppDirectory(tab));
+});
 let portalAnnouncements = [];
 function portalDateParts(value){
   const m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -1156,14 +1167,23 @@ function renderPortalAnnouncements(items){
   const q = ($('#search')?.value || '').trim().toLocaleLowerCase('ms');
   panel.querySelectorAll('.item.searchable').forEach(el=>{el.style.display=el.textContent.toLocaleLowerCase('ms').includes(q)?'':'none';});
 }
+function countdownDateOnly(value){
+  const raw=String(value??'').trim();
+  const match=raw.match(/^(\d{4}-\d{2}-\d{2})(?:$|T|\s)/);
+  if(!match)return '';
+  const date=match[1],parts=date.split('-').map(Number);
+  const check=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+  return check.getUTCFullYear()===parts[0]&&check.getUTCMonth()===parts[1]-1&&check.getUTCDate()===parts[2]?date:'';
+}
 function renderPortalCountdowns(items){
   const grid=$('.count-grid');
   if(!grid||!Array.isArray(items)) return;
-  const active=items.filter(x=>{
-    if(!x||x.active===false||!String(x.title||'').trim())return false;
-    const start=String(x.startDate||x.date||''),end=String(x.endDate||x.startDate||x.date||'');
-    return /^\d{4}-\d{2}-\d{2}$/.test(start)&&/^\d{4}-\d{2}-\d{2}$/.test(end)&&end>=start;
-  });
+  const active=items.map(item=>{
+    if(!item||item.active===false||String(item.active).toLowerCase()==='false'||!String(item.title||'').trim())return null;
+    const start=countdownDateOnly(item.startDate||item.date);
+    const end=countdownDateOnly(item.endDate||item.startDate||item.date);
+    return start&&end&&end>=start?{item,start,end}:null;
+  }).filter(Boolean);
 
   // Data API ialah sumber utama. Jangan kekalkan kad statik lama jika
   // Admin Panel menghantar senarai kosong atau tiada rekod yang sah.
@@ -1175,9 +1195,10 @@ function renderPortalCountdowns(items){
     grid.appendChild(empty);
     return;
   }
-  active.slice(0,12).forEach(item=>{
-    const date=String(item.startDate||item.date);
-    const endDate=String(item.endDate||item.startDate||item.date);
+  active.slice(0,12).forEach(entry=>{
+    const item=entry.item;
+    const date=entry.start;
+    const endDate=entry.end;
     const formatDate=value=>new Intl.DateTimeFormat('en-GB',{
       day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Kuala_Lumpur'
     }).format(new Date(value+'T00:00:00+08:00')).toUpperCase();
@@ -2007,7 +2028,28 @@ function getOrCreateVisitorId(){
 function callVisitorStatsApi(params){return new Promise((resolve,reject)=>{if(!(/^https:\/\/script\.google\.com\/(?:macros\/s\/|a\/macros\/[^/]+\/s\/)[^/]+\/exec$/.test(VISITOR_STATS_API_URL))){reject(new Error('API statistik belum dikonfigurasi'));return}const callback='intekVisitorCb_'+Date.now()+'_'+Math.floor(Math.random()*100000);const script=document.createElement('script');let done=false;const timer=setTimeout(()=>cleanup(new Error('Masa menunggu API tamat')),10000);function cleanup(error){if(done)return;done=true;clearTimeout(timer);try{delete window[callback]}catch(e){window[callback]=undefined}script.remove();if(error)reject(error)}window[callback]=data=>{cleanup();resolve(data)};script.onerror=()=>cleanup(new Error('API statistik tidak dapat dicapai'));const query=new URLSearchParams({visitor:'1',callback,...params,_:String(Date.now())});script.src=VISITOR_STATS_API_URL+'?'+query.toString();document.head.appendChild(script)})}
 function fmtVisitorNumber(value){return (Number(value)||0).toLocaleString('ms-MY')}
 function renderVisitorStats(stats){if(!stats||!stats.ok)throw new Error('Respons statistik tidak sah');const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=fmtVisitorNumber(v)};set('visitorsTodayUnique',stats.today?.uniqueVisitors);set('visitorsYesterdayUnique',stats.yesterday?.uniqueVisitors);set('visitorsMonthUnique',stats.thisMonth?.uniqueVisitors);set('visitorsLastMonthUnique',stats.lastMonth?.uniqueVisitors);set('visitorsAllTimeUnique',stats.allTime?.uniqueVisitors);set('visitsTodayTotal',stats.today?.visits);set('visitsYesterdayTotal',stats.yesterday?.visits);set('visitsMonthTotal',stats.thisMonth?.visits);set('visitsLastMonthTotal',stats.lastMonth?.visits);set('visitsAllTimeTotal',stats.allTime?.visits);const status=document.getElementById('visitorStatsStatus');if(status)status.textContent='Dikemas kini: '+new Intl.DateTimeFormat('ms-MY',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kuala_Lumpur'}).format(new Date(stats.updatedAt))}
-async function initVisitorStats(){if(!(/^https:\/\/script\.google\.com\/(?:macros\/s\/|a\/macros\/[^/]+\/s\/)[^/]+\/exec$/.test(VISITOR_STATS_API_URL)))return;try{await callVisitorStatsApi({action:'visit',visitorId:getOrCreateVisitorId()})}catch(e){console.warn('Rekod lawatan gagal:',e.message)}try{renderVisitorStats(await callVisitorStatsApi({action:'stats'}))}catch(e){console.warn('Statistik pelawat tidak tersedia:',e.message);const status=document.getElementById('visitorStatsStatus');if(status)status.textContent='Statistik belum dapat dimuatkan. Semak sambungan API atau akses Web app.'}}
+async function initVisitorStats(){
+  if(!(/^https:\/\/script\.google\.com\/(?:macros\/s\/|a\/macros\/[^/]+\/s\/)[^/]+\/exec$/.test(VISITOR_STATS_API_URL)))return;
+  const status=document.getElementById('visitorStatsStatus');
+  // Baca statistik dahulu supaya paparan tidak menunggu proses rekod lawatan.
+  try{
+    const firstStats=await callVisitorStatsApi({action:'stats'});
+    renderVisitorStats(firstStats);
+  }catch(e){
+    console.warn('Statistik pelawat tidak tersedia:',e.message);
+    if(status)status.textContent='Statistik belum dapat dimuatkan. Semak sambungan API atau akses Web app.';
+  }
+  // Rekod lawatan secara berasingan; kegagalan di sini tidak memadam angka yang telah dipaparkan.
+  try{
+    const visit=await callVisitorStatsApi({action:'visit',visitorId:getOrCreateVisitorId()});
+    if(visit&&visit.recorded){
+      const refreshed=await callVisitorStatsApi({action:'stats'});
+      renderVisitorStats(refreshed);
+    }
+  }catch(e){
+    console.warn('Rekod lawatan gagal:',e.message);
+  }
+}
 document.addEventListener('DOMContentLoaded',initVisitorStats);
 </script>
 <script>
@@ -2258,3 +2300,4 @@ document.addEventListener('DOMContentLoaded',loadCalendarEvents);
 
 </body></html>
 ```
+````
