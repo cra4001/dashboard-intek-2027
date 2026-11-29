@@ -8,7 +8,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#082d63">
 <meta name="description" content="INTEK Smart Portal 2027 — pusat maklumat dan pautan Sekolah Berasrama Penuh Integrasi Kuantan.">
 <title>INTEK Smart Portal 2027</title>
-<meta name="portal-build" content="V21.3.10 · Statistics, Countdown & App Directory Display Fix">
+<meta name="portal-build" content="V21.4.0 · Weekly Warden 7-Day Integration">
 <style>
 :root{--navy:#082d63;--navy2:#041b3e;--blue:#0878e8;--gold:#f7c644;--gold2:#ffe9a2;--bg:#f1f6fd;--surface:#fff;--ink:#102e5e;--muted:#637795;--line:#d8e5f5;--shadow:0 8px 24px #123e7110;--radius:18px;--scale:1}
 *{box-sizing:border-box}html{font-size:calc(16px * var(--scale));scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:650;transition:background .2s,color .2s}body.dark{--bg:#07162a;--surface:#102541;--ink:#edf5ff;--muted:#b4c6df;--line:#2a4365;--shadow:0 8px 24px #0003;--navy:#0b2b54}button,input,a{font:inherit}button{cursor:pointer;font-weight:800}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f7c644;outline-offset:2px}.shell{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}
@@ -581,6 +581,38 @@ body.dark .hero-copy{
 }
 body.dark .hero-copy:after{background:linear-gradient(90deg,transparent,rgba(7,22,42,.3)) !important}
 
+
+/* V21.4.0 — Weekly Warden module (isolated; existing portal styles untouched) */
+.weekly-warden{margin-top:16px;padding:14px 0 2px;border-top:1px solid #d7e4f4}
+.weekly-warden-head{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;color:#174b83;font-size:.9rem;font-weight:950;letter-spacing:1px}
+.warden-carousel{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px}
+.warden-nav{width:34px;height:38px;border:1px solid #cbdcf0;border-radius:11px;background:#fff;color:#174b83;font-size:1.45rem;line-height:1;box-shadow:0 3px 9px #123e7110}
+.warden-nav:disabled{opacity:.3;cursor:not-allowed}
+.warden-slide{min-width:0;text-align:center;padding:3px 4px 8px;touch-action:pan-y}
+.warden-day{display:block;color:#174b83;font-size:.98rem;font-weight:950;letter-spacing:.5px}
+.warden-date{display:block;color:#627994;font-size:.72rem;margin-top:3px}
+.warden-today{display:inline-flex;align-items:center;margin:7px 0 5px;padding:4px 11px;border-radius:20px;background:#fff0bd;color:#775000;border:1px solid #f1d477;font-size:.64rem;font-weight:950;animation:wardenPulse 1.25s ease-in-out infinite}
+@keyframes wardenPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.62;transform:scale(1.035)}}
+.warden-group-pill{display:table;margin:6px auto 9px;padding:5px 13px;border-radius:20px;background:#e7f1ff;color:#174b83;font-size:.7rem;font-weight:950;letter-spacing:.5px}
+.warden-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:left}
+.warden-sex-card{padding:9px 11px;border-radius:11px;background:#eaf2ff;border:1px solid #cbdcf0;min-width:0}
+.warden-sex-card.female{background:#fff4d9;border-color:#f0d995}
+.warden-sex-label{font-size:.64rem;font-weight:950;letter-spacing:.7px;color:#174b83;margin-bottom:5px}
+.warden-sex-card.female .warden-sex-label{color:#8b6410}
+.warden-name{font-size:.73rem;line-height:1.4;font-weight:800;color:#294b6b;padding:2px 0;overflow-wrap:anywhere}
+.warden-all-message{grid-column:1/-1;text-align:center;background:#e9f7ef;border-color:#b9e2c8;color:#17663e;font-size:.9rem;font-weight:950;letter-spacing:.4px}
+.warden-note,.warden-empty{margin-top:8px;padding:8px 10px;border-radius:9px;text-align:center;font-size:.7rem;font-weight:800;background:#fff7e3;border:1px solid #f2d58a;color:#795b17}
+.warden-empty{background:#f3f6fa;border-color:#d9e2ed;color:#637795}
+.warden-dots{display:flex;justify-content:center;gap:7px;margin-top:9px}
+.warden-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#c7d5e7;cursor:pointer}
+.warden-dots button[aria-current="true"]{width:20px;border-radius:8px;background:#174b83}
+body.dark .weekly-warden{border-color:#2a4365}body.dark .weekly-warden-head,body.dark .warden-day{color:#c9e0ff}
+body.dark .warden-date{color:#b4c6df}body.dark .warden-nav{background:#102541;border-color:#2a4365;color:#d7eaff}
+body.dark .warden-sex-card{background:#173455;border-color:#2a4365}body.dark .warden-sex-card.female{background:#4b411f;border-color:#8b7535}
+body.dark .warden-name{color:#e5f0ff}body.dark .warden-all-message{background:#153d32;border-color:#286b50;color:#a9f0c9}
+body.dark .warden-empty{background:#172b43;border-color:#2a4365;color:#b4c6df}
+@media(max-width:520px){.warden-names{grid-template-columns:1fr}.warden-all-message{grid-column:auto}.warden-carousel{grid-template-columns:30px minmax(0,1fr) 30px;gap:5px}.warden-nav{width:30px}}
+
 /* Three-week information carousel */
 .weekly-info-section{margin:18px auto 20px;padding:0 16px;max-width:1400px}
 .weekly-info-heading{font-size:1.15rem;letter-spacing:1.5px;margin:0 0 13px;color:#174b83}
@@ -919,6 +951,33 @@ body.dark .main-tabs button.active{
         <div class="weekly-teacher-card">Maklumat belum dikemas kini</div>
       </div>
       <div id="weeklyInfoEmpty" class="weekly-info-empty" role="status">Maklumat belum dikemas kini</div>
+
+      <section class="weekly-warden" id="weeklyWardenPanel" aria-label="Warden bertugas mingguan">
+        <h3 class="weekly-warden-head">🛡️ WARDEN BERTUGAS MINGGUAN</h3>
+        <div class="warden-carousel">
+          <button class="warden-nav" id="wardenPrev" type="button" aria-label="Papar tiga hari sebelumnya">‹</button>
+          <div class="warden-slide" id="wardenSlide" aria-live="polite">
+            <strong class="warden-day" id="wardenDay">-</strong>
+            <span class="warden-date" id="wardenDate">-</span>
+            <div id="wardenTodayBadge"></div>
+            <div id="wardenGroup" class="warden-group-pill">-</div>
+            <div id="wardenNames" class="warden-names"></div>
+            <div id="wardenNote" class="warden-note" hidden></div>
+            <div id="wardenEmpty" class="warden-empty" role="status" hidden>Tiada jadual warden dikemas kini untuk tarikh ini.</div>
+          </div>
+          <button class="warden-nav" id="wardenNext" type="button" aria-label="Papar tiga hari berikutnya">›</button>
+        </div>
+        <div class="warden-dots" id="wardenDots" aria-label="Pilih tarikh warden">
+          <button type="button" data-warden-index="0" aria-label="Papar hari 1 daripada 7" aria-current="false"></button>
+          <button type="button" data-warden-index="1" aria-label="Papar hari 2 daripada 7" aria-current="false"></button>
+          <button type="button" data-warden-index="2" aria-label="Papar hari 3 daripada 7" aria-current="false"></button>
+          <button type="button" data-warden-index="3" aria-label="Papar hari 4 daripada 7" aria-current="true"></button>
+          <button type="button" data-warden-index="4" aria-label="Papar hari 5 daripada 7" aria-current="false"></button>
+          <button type="button" data-warden-index="5" aria-label="Papar hari 6 daripada 7" aria-current="false"></button>
+          <button type="button" data-warden-index="6" aria-label="Papar hari 7 daripada 7" aria-current="false"></button>
+        </div>
+      </section>
+
     </article>
     <button class="weekly-nav weekly-next" id="weeklyNext" type="button" aria-label="Papar minggu seterusnya">›</button>
   </div>
@@ -1458,6 +1517,74 @@ function renderWeeklySlide(index){
     dot.setAttribute('aria-current',i===weeklyInfoIndex?'true':'false');
   });
 }
+
+/* ===== WEEKLY WARDEN — 7-day carousel; data supplied by Public API ===== */
+let weeklyWardenItems=[null,null,null,null,null,null,null];
+let weeklyWardenIndex=3;
+function renderWeeklyWardenSlide(index){
+  const panel=$('#weeklyWardenPanel'); if(!panel)return;
+  weeklyWardenIndex=Math.max(0,Math.min(6,index));
+  const item=weeklyWardenItems[weeklyWardenIndex];
+  const day=$('#wardenDay'),date=$('#wardenDate'),group=$('#wardenGroup');
+  const names=$('#wardenNames'),note=$('#wardenNote'),empty=$('#wardenEmpty');
+  day.textContent=item?String(item.day||'').toUpperCase():'-';
+  date.textContent=item?String(item.dateLabel||item.date||''):'-';
+  $('#wardenTodayBadge').replaceChildren();
+  if(item&&item.isToday){const badge=document.createElement('span');badge.className='warden-today';badge.textContent='HARI INI';$('#wardenTodayBadge').appendChild(badge);}
+  names.replaceChildren();note.hidden=true;empty.hidden=true;
+  if(!item||!item.available){
+    group.textContent='TIADA REKOD';empty.hidden=false;
+  }else{
+    const type=String(item.group||'').toUpperCase();
+    group.textContent=type==='SEMUA'?'TUGASAN KHAS · SEMUA WARDEN':(type==='KHAS'?'TUGASAN KHAS':'KUMPULAN '+type);
+    if(type==='SEMUA'){
+      const all=document.createElement('div');all.className='warden-all-message';all.textContent='SEMUA WARDEN BERTUGAS';names.appendChild(all);
+    }else{
+      const details=Array.isArray(item.wardenDetails)?item.wardenDetails:[];
+      const getName=x=>String(x.name??x.warden??x.wardenName??'').trim();
+      const male=details.filter(x=>String(x.gender||'').toUpperCase()==='L').map(getName).filter(Boolean);
+      const female=details.filter(x=>String(x.gender||'').toUpperCase()==='P').map(getName).filter(Boolean);
+      if(details.length){
+        [['L','WARDEN LELAKI',male,''],['P','WARDEN PEREMPUAN',female,'female']].forEach(([key,label,list,cls])=>{
+          if(!list.length)return;
+          const card=document.createElement('div');card.className='warden-sex-card '+cls;
+          const heading=document.createElement('div');heading.className='warden-sex-label';heading.textContent=label;card.appendChild(heading);
+          list.forEach(n=>{const line=document.createElement('div');line.className='warden-name';line.textContent=n;card.appendChild(line);});
+          names.appendChild(card);
+        });
+      }else{
+        // Compatibility fallback for older API payloads without slot/gender details.
+        const list=Array.isArray(item.wardens)?item.wardens.filter(Boolean):[];
+        if(list.length){const card=document.createElement('div');card.className='warden-sex-card';const heading=document.createElement('div');heading.className='warden-sex-label';heading.textContent='SENARAI WARDEN';card.appendChild(heading);list.forEach(n=>{const line=document.createElement('div');line.className='warden-name';line.textContent=String(n);card.appendChild(line);});names.appendChild(card);}
+      }
+      if(!names.children.length){const msg=document.createElement('div');msg.className='warden-empty';msg.textContent='Nama warden belum dikemas kini.';names.appendChild(msg);}
+    }
+    const start=String(item.startTime||'19:00'),end=String(item.endTime||'07:00');
+    const fmt=t=>{const p=t.split(':');let h=Number(p[0]),m=p[1]||'00';const suffix=h>=12?'malam':'pagi';h=h%12||12;return h+'.'+m+' '+suffix;};
+    note.textContent=(item.note?String(item.note)+' · ':'')+'Waktu bertugas: '+fmt(start)+' hingga '+fmt(end)+' keesokan pagi';note.hidden=false;
+  }
+  $('#wardenPrev').disabled=weeklyWardenIndex===0;
+  $('#wardenNext').disabled=weeklyWardenIndex===6;
+  $$('#wardenDots button').forEach((dot,i)=>dot.setAttribute('aria-current',i===weeklyWardenIndex?'true':'false'));
+}
+function renderWeeklyWarden(data){
+  const panel=$('#weeklyWardenPanel');if(!panel)return;
+  weeklyWardenItems=Array.isArray(data)&&data.length===7?data:[null,null,null,null,null,null,null];
+  if(Array.isArray(data)&&data.length===7){const section=$('#weeklyInfoSection');if(section)section.style.display='block';}
+  const todayIndex=weeklyWardenItems.findIndex(x=>x&&x.isToday===true);
+  weeklyWardenIndex=todayIndex>=0?todayIndex:3;
+  renderWeeklyWardenSlide(weeklyWardenIndex);
+}
+$('#wardenPrev')?.addEventListener('click',()=>renderWeeklyWardenSlide(weeklyWardenIndex-1));
+$('#wardenNext')?.addEventListener('click',()=>renderWeeklyWardenSlide(weeklyWardenIndex+1));
+$$('#wardenDots button').forEach(dot=>dot.addEventListener('click',()=>renderWeeklyWardenSlide(Number(dot.dataset.wardenIndex))));
+(function bindWeeklyWardenSwipe(){
+  const slide=$('#wardenSlide');if(!slide)return;let sx=0,sy=0;
+  slide.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+  slide.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)renderWeeklyWardenSlide(weeklyWardenIndex+(dx<0?1:-1));},{passive:true});
+})();
+/* ===== END WEEKLY WARDEN ===== */
+
 function renderWeeklyInfo(info, data={}){
   const section=$('#weeklyInfoSection');
   if(!section)return;
@@ -1598,6 +1725,7 @@ function renderPortalQuickLinks(items){
   safeApply('Statistik dan enrolmen',()=>renderPortalStatsAndEnrolment(data));
   if(Array.isArray(data.quickLinks)) safeApply('Pautan Pantas',()=>renderPortalQuickLinks(data.quickLinks));
   safeApply('Info Mingguan',()=>renderWeeklyInfo(data.weeklyInfo,data));
+  safeApply('Warden Bertugas Mingguan',()=>renderWeeklyWarden(data.weeklyWardenWindow));
   if(Array.isArray(data.menuLinks)) safeApply('Menu Portal',()=>renderPortalMenu(data.menuLinks));
   safeApply('Ticker',()=>{
     const ticker=$('#portalTickerText');
@@ -2299,5 +2427,3 @@ document.addEventListener('DOMContentLoaded',loadCalendarEvents);
 </script>
 
 </body></html>
-```
-````
