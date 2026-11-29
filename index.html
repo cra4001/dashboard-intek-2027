@@ -8,7 +8,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#082d63">
 <meta name="description" content="INTEK Smart Portal 2027 — pusat maklumat dan pautan Sekolah Berasrama Penuh Integrasi Kuantan.">
 <title>INTEK Smart Portal 2027</title>
-<meta name="portal-build" content="V21.4.0 · Weekly Warden 7-Day Integration">
+<meta name="portal-build" content="V21.4.1 · Weekly Warden Today Pulse Fix">
 <style>
 :root{--navy:#082d63;--navy2:#041b3e;--blue:#0878e8;--gold:#f7c644;--gold2:#ffe9a2;--bg:#f1f6fd;--surface:#fff;--ink:#102e5e;--muted:#637795;--line:#d8e5f5;--shadow:0 8px 24px #123e7110;--radius:18px;--scale:1}
 *{box-sizing:border-box}html{font-size:calc(16px * var(--scale));scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:650;transition:background .2s,color .2s}body.dark{--bg:#07162a;--surface:#102541;--ink:#edf5ff;--muted:#b4c6df;--line:#2a4365;--shadow:0 8px 24px #0003;--navy:#0b2b54}button,input,a{font:inherit}button{cursor:pointer;font-weight:800}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f7c644;outline-offset:2px}.shell{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}
@@ -852,6 +852,17 @@ body.dark .main-tabs button.active{
   }
 }
 
+
+
+/* V21.4.1 — FIX: kekalkan denyutan badge HARI INI Warden
+   Override khusus ini mengatasi global prefers-reduced-motion. */
+.warden-today {
+  animation: wardenPulse 1.25s ease-in-out infinite !important;
+  -webkit-animation: wardenPulse 1.25s ease-in-out infinite !important;
+  animation-duration: 1.25s !important;
+  animation-iteration-count: infinite !important;
+  will-change: opacity, transform;
+}
 </style>
 </head>
 <body>
