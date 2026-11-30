@@ -8,11 +8,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#082d63">
 <meta name="description" content="INTEK Smart Portal 2027 — pusat maklumat dan pautan Sekolah Berasrama Penuh Integrasi Kuantan.">
 <title>INTEK Smart Portal 2027</title>
-<meta name="portal-build" content="V21.4.2 · Mobile Responsive Refinement">
+<meta name="portal-build" content="V21.4.3 · Confirmed Enrolment & DLP Integration">
 <style>
 :root{--navy:#082d63;--navy2:#041b3e;--blue:#0878e8;--gold:#f7c644;--gold2:#ffe9a2;--bg:#f1f6fd;--surface:#fff;--ink:#102e5e;--muted:#637795;--line:#d8e5f5;--shadow:0 8px 24px #123e7110;--radius:18px;--scale:1}
 *{box-sizing:border-box}html{font-size:calc(16px * var(--scale));scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:650;transition:background .2s,color .2s}body.dark{--bg:#07162a;--surface:#102541;--ink:#edf5ff;--muted:#b4c6df;--line:#2a4365;--shadow:0 8px 24px #0003;--navy:#0b2b54}button,input,a{font:inherit}button{cursor:pointer;font-weight:800}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f7c644;outline-offset:2px}.shell{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}
-/* Sidebar */.sidebar{background:linear-gradient(165deg,#0b407e 0%,#062a5a 46%,#041a3a 100%);color:white;padding:16px 12px;display:flex;flex-direction:column;gap:12px;min-width:0}.brand{display:flex;align-items:center;gap:12px;padding:4px 5px 16px;border-bottom:1px solid #ffffff25}.brand img{width:58px;height:72px;object-fit:contain;background:#fff;border-radius:11px;padding:3px}.brand h2{font-size:1.1rem;letter-spacing:2px;margin:0 0 3px}.brand p{font-size:.63rem;line-height:1.4;margin:0;color:#dbeaff}.brand .gold{color:var(--gold);font-weight:900;letter-spacing:.7px}.nav-label{font-size:.65rem;letter-spacing:1.8px;color:#a9c9f4;padding:4px 10px 0}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff08;color:#eef6ff;text-align:left;transition:transform .18s,background .18s,color .18s}.nav button .ico{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#ffffff16;font-size:1rem;flex-shrink:0}.nav button span:last-child{font-size:.79rem}.nav button:hover{background:var(--gold);color:#082d63;transform:translateX(3px)}.nav button.active{background:linear-gradient(100deg,#ffe58d,#f7bb23);color:#082d63;border-color:#ffe7a1;box-shadow:0 5px 15px #f7c64430}.nav button.active .ico{background:#fff8}.side-bottom{margin-top:auto;display:grid;gap:9px}.mini-weather{padding:12px;border-radius:13px;background:#ffffff10;border:1px solid #ffffff25;font-size:.76rem;line-height:1.6}.mini-weather strong{color:var(--gold);display:block}.enrol{background:#fff;color:#102e5e;border:1px solid #b9d7ff;border-radius:14px;overflow:hidden}.enrol-head{padding:10px 11px;background:#092f66;color:white;display:flex;justify-content:space-between;align-items:center;font-size:.76rem}.enrol table{width:100%;border-collapse:collapse;font-size:.7rem}.enrol th,.enrol td{padding:6px 3px;border:1px solid #d6e5f8;text-align:center}.enrol th{background:#eaf3ff}.enrol tfoot{background:#ffdc72;font-weight:950}.enrol button{border:0;background:#f7fbff;color:#09285c;width:100%;text-align:left;padding:8px 10px;font-size:.68rem}
+/* Sidebar */.sidebar{background:linear-gradient(165deg,#0b407e 0%,#062a5a 46%,#041a3a 100%);color:white;padding:16px 12px;display:flex;flex-direction:column;gap:12px;min-width:0}.brand{display:flex;align-items:center;gap:12px;padding:4px 5px 16px;border-bottom:1px solid #ffffff25}.brand img{width:58px;height:72px;object-fit:contain;background:#fff;border-radius:11px;padding:3px}.brand h2{font-size:1.1rem;letter-spacing:2px;margin:0 0 3px}.brand p{font-size:.63rem;line-height:1.4;margin:0;color:#dbeaff}.brand .gold{color:var(--gold);font-weight:900;letter-spacing:.7px}.nav-label{font-size:.65rem;letter-spacing:1.8px;color:#a9c9f4;padding:4px 10px 0}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff08;color:#eef6ff;text-align:left;transition:transform .18s,background .18s,color .18s}.nav button .ico{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#ffffff16;font-size:1rem;flex-shrink:0}.nav button span:last-child{font-size:.79rem}.nav button:hover{background:var(--gold);color:#082d63;transform:translateX(3px)}.nav button.active{background:linear-gradient(100deg,#ffe58d,#f7bb23);color:#082d63;border-color:#ffe7a1;box-shadow:0 5px 15px #f7c64430}.nav button.active .ico{background:#fff8}.side-bottom{margin-top:auto;display:grid;gap:9px}.mini-weather{padding:12px;border-radius:13px;background:#ffffff10;border:1px solid #ffffff25;font-size:.76rem;line-height:1.6}.mini-weather strong{color:var(--gold);display:block}.enrol{background:#fff;color:#102e5e;border:1px solid #b9d7ff;border-radius:14px;overflow:hidden}.enrol-head{padding:10px 11px;background:#092f66;color:white;display:flex;justify-content:space-between;align-items:center;font-size:.76rem}.enrol table{width:100%;border-collapse:collapse;font-size:.7rem}.enrol th,.enrol td{padding:6px 3px;border:1px solid #d6e5f8;text-align:center}.enrol th{background:#eaf3ff}.enrol tfoot{background:#ffdc72;font-weight:950}.enrol-dlp{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:7px 8px;background:#f3f7fd;border-top:1px solid #d6e5f8}.enrol-dlp>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 5px;padding:5px 6px;border-radius:7px;background:#e8f1ff}.enrol-dlp>div+div{background:#fff1d8}.enrol-dlp span{font-size:.58rem;font-weight:900;letter-spacing:.35px}.enrol-dlp strong{font-size:.85rem;color:#082d63}.enrol-dlp small{grid-column:1/-1;font-size:.57rem;color:#526985}.enrol-dlp b{color:#102e5e}.enrol button{border:0;background:#f7fbff;color:#09285c;width:100%;text-align:left;padding:8px 10px;font-size:.68rem}
 /* Main header */main{min-width:0;padding:16px 18px 14px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.school-title{min-width:0}.eyebrow{font-size:.65rem;letter-spacing:2.8px;color:#b47b00;font-weight:950;margin-bottom:4px}.school-title h1{font-size:clamp(1.05rem,1.7vw,1.65rem);line-height:1.15;margin:0;color:var(--ink);font-weight:950}.tools{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}.toolgroup{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}.toolgroup button,.iconbtn{border:0;border-radius:18px;padding:7px 10px;background:transparent;color:var(--ink);font-size:.75rem}.toolgroup button[aria-pressed=true]{background:var(--blue);color:white}.iconbtn{border:1px solid var(--line);background:var(--surface)}.search{width:145px;border:1px solid var(--line);border-radius:22px;padding:9px 12px;background:var(--surface);color:var(--ink);min-width:0;font-size:.8rem}
 /* Hero reimagined */.hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr);min-height:320px;border-radius:22px;overflow:hidden;position:relative;background:#fff;box-shadow:0 16px 38px #082d6318;margin-bottom:12px;border:1px solid #d8e5f5;isolation:isolate}.hero-copy{padding:32px clamp(24px,2.4vw,42px);position:relative;z-index:1;background:linear-gradient(112deg,#fff 0%,#fff 66%,#fffaf0 100%);color:#092d63;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0}.hero-copy:before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:5px;border-radius:0 5px 5px 0;background:linear-gradient(180deg,#f7c644,#d99b00);z-index:-1}.hero-copy:after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:34px;background:linear-gradient(90deg,#fff0 0%,#fffaf0 75%);z-index:-1;pointer-events:none}.greeting{font-family:Georgia,serif;font-style:italic;color:#a96e00;margin:0 0 10px;font-size:clamp(1rem,1.35vw,1.28rem);font-weight:700}.hero-copy h2{font-size:clamp(2.05rem,3.25vw,3.35rem);line-height:1.01;letter-spacing:-1.35px;margin:0;font-weight:1000;max-width:620px;text-wrap:balance}.hero-copy h2 span{color:#d99b00;white-space:nowrap}.hero-copy .sub{font-size:.69rem;letter-spacing:1.7px;line-height:1.65;margin-top:13px;font-weight:900;color:#173d72}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.cta{border:0;border-radius:11px;padding:11px 15px;background:linear-gradient(135deg,#0b3c7c,#082653);color:white;font-size:.76rem;box-shadow:0 6px 16px #082d6328;transition:transform .18s,box-shadow .18s,background .18s}.cta.secondary{background:#fff;color:#082d63;border:1px solid #d5e4f8}.cta:hover{background:var(--gold);color:#082d63;transform:translateY(-2px);box-shadow:0 9px 20px #082d6330}.hero-visual{position:relative;min-height:320px;background:#8eb6dc;isolation:isolate;overflow:hidden;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%);margin-left:-22px}.hero-visual .hero-image-accent{position:absolute;z-index:0;inset:0 auto 0 0;width:12%;background:linear-gradient(110deg,#f7c644aa,#fff4 42%,transparent);clip-path:polygon(83% 0,100% 0,17% 100%,0 100%);pointer-events:none}.hero-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 48%;z-index:-2;transform:scale(1.015);filter:saturate(1.04) contrast(1.02)}.hero-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fffaf0 0%,#fffaf0d9 7%,#fff8 18%,#082d6308 42%,#082d6328 100%);z-index:-1;pointer-events:none}.hero-visual:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#f7c644 0%,#f7c64488 28%,#fff0 72%);pointer-events:none}.clockcard{position:absolute;z-index:2;right:16px;top:16px;width:222px;padding:12px;background:rgba(255,255,255,.30);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid #ffffffb8;border-radius:17px;box-shadow:0 10px 30px #06275330;color:#092d63}.clockrow{display:flex;gap:11px;align-items:center}.clock{width:82px;height:82px;border:3px solid #082d63;border-radius:50%;position:relative;background:#fff;flex-shrink:0;box-shadow:inset 0 0 0 2px #e2efff}.clock .num{position:absolute;font-size:8px;font-weight:950;transform:translate(-50%,-50%);line-height:1;color:#082d63;z-index:1;white-space:nowrap;pointer-events:none}.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;transform:translateX(-50%) rotate(0);border-radius:5px;z-index:2}.hand.h{height:24%;width:3px;background:#082d63}.hand.m{height:34%;width:2px;background:#0878e8}.hand.s{height:39%;width:1px;background:#e34b55}.hub{position:absolute;left:calc(50% - 4px);top:calc(50% - 4px);width:8px;height:8px;border:1px solid white;background:#f7c644;border-radius:50%;z-index:3}.datebox{min-width:0}.datebox .weekday{font-size:.72rem;font-weight:900}.datebox .daynum{font-size:2rem;font-weight:1000;line-height:1.05}.datebox .month{font-size:.72rem}.digital{background:#082d63;color:#fff;padding:6px 7px;border-radius:7px;margin-top:5px;text-align:center;font-size:.78rem;white-space:nowrap}.hijri{font-size:.6rem;color:#587096;margin-top:4px}.weather{display:flex;justify-content:space-between;gap:5px;border-top:1px solid #d4e0f0;margin-top:9px;padding-top:8px;font-size:.62rem}
 /* ticker */.ticker{margin:0 0 14px;background:linear-gradient(90deg,#06285b,#0878e8);border:1px solid #58b4ff;color:#fff;border-radius:11px;display:flex;align-items:center;overflow:hidden;min-height:37px}.ticker-icon{padding:0 12px;color:#ffdc64;font-size:1.1rem;flex:0 0 auto}.ticker-window{overflow:hidden;white-space:nowrap;flex:1;min-width:0}.ticker-text{display:flex;width:max-content;flex:0 0 auto;white-space:nowrap;will-change:transform;animation:marquee 28s linear infinite!important;font-size:.78rem;line-height:1.2;transform:translateX(0)}.ticker-text span{display:block;flex:0 0 auto;white-space:nowrap;padding-right:4rem}.ticker:hover .ticker-text{animation-play-state:paused!important}@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}to{transform:translateX(-50%)}}
@@ -988,7 +988,7 @@ body.dark .main-tabs button.active{
     <small class="visitor-stats-note">Pelawat unik dianggarkan berdasarkan pelayar/peranti.</small>
   </section>
   <div class="side-bottom">
-    <section class="enrol" id="enrolment"><div class="enrol-head"><span>ENROLEN MURID TERKINI</span><span>↗</span></div><table><thead><tr><th>Tingkatan</th><th>Lelaki</th><th>Perempuan</th><th>Jumlah</th></tr></thead><tbody id="enrolBody"></tbody><tfoot><tr><td>JUMLAH</td><td id="totalB">290</td><td id="totalG">294</td><td id="totalAll">584</td></tr></tfoot></table><button id="openClasses">KLIK KELAS UNTUK LIHAT BILANGAN ↗</button><div style="padding:0 9px 8px;font-size:.61rem;color:#637795" id="enrolUpdated">Tarikh kemas kini: 19 Oktober 2026</div></section>
+    <section class="enrol" id="enrolment"><div class="enrol-head"><span>ENROLEN MURID TERKINI</span><span>↗</span></div><table><thead><tr><th>Tingkatan</th><th>Lelaki</th><th>Perempuan</th><th>Jumlah</th></tr></thead><tbody id="enrolBody"></tbody><tfoot><tr><td>JUMLAH</td><td id="totalB">286</td><td id="totalG">293</td><td id="totalAll">579</td></tr></tfoot></table><div class="enrol-dlp" aria-label="Pecahan enrolmen DLP"><div><span>DLP</span><strong id="dlpTotal">285</strong><small>Jumlah murid DLP</small></div><div><span>BUKAN DLP</span><strong id="nonDlpTotal">294</strong><small>Jumlah murid bukan DLP</small></div></div><button id="openClasses">KLIK KELAS UNTUK LIHAT BILANGAN ↗</button><div style="padding:0 9px 8px;font-size:.61rem;color:#637795" id="enrolUpdated">Data disahkan: 30 November 2026</div></section>
     <div class="mini-weather"><strong>✦ INTEK - We Are The Best</strong>Membentuk . Generasi. Pemimpin.</div>
   </div>
 </aside>
@@ -1202,7 +1202,19 @@ function updateCountdowns(){
     }
   });
 }
-const enrolment=[{form:'T1',boys:60,girls:60,classes:[['1 AKTUARI (AKT)',15,15],['1 ANATOMI (ANT)',15,15],['1 ARKEOLOGI (ARK)',16,14],['1 ASTRONOMI (ASN)',14,16]]},{form:'T2',boys:57,girls:59,classes:[['2 AKTUARI (AKT)',12,17],['2 ANATOMI (ANT)',16,14],['2 ARKEOLOGI (ARK)',14,14],['2 ASTRONOMI (ASN)',15,14]]},{form:'T3',boys:55,girls:58,classes:[['3 AKTUARI',14,13],['3 ANATOMI',14,14],['3 ARKEOLOGI',14,16],['3 ASTRONOMI',13,15]]},{form:'T4',boys:57,girls:56,classes:[['4 AL BIRUNI',13,14],['4 AL FARABI',15,15],['4 IBNU KHALDUN',14,13],['4 IBNU SINA',15,14]]},{form:'T5',boys:61,girls:61,classes:[['5 AL BIRUNI',16,15],['5 AL FARABI',16,17],['5 IBNU KHALDUN',16,13],['5 IBNU SINA',13,16]]}];
+const ENROLMENT_AS_OF='30 November 2026';
+const enrolment=[
+ {form:'T1',boys:59,girls:60,classes:[['1 AKTUARI (AKT)',15,15],['1 ANATOMI (ANT)',14,15],['1 ARKEOLOGI (ARK)',16,14],['1 ASTRONOMI (ASN)',14,16]]},
+ {form:'T2',boys:57,girls:58,classes:[['2 AKTUARI',12,16],['2 ANATOMI',16,14],['2 ARKEOLOGI',14,14],['2 ASTRONOMI',15,14]]},
+ {form:'T3',boys:55,girls:58,classes:[['3 AKTUARI',14,13],['3 ANATOMI',14,14],['3 ARKEOLOGI',14,16],['3 ASTRONOMI',13,15]]},
+ {form:'T4',boys:54,girls:56,classes:[['4 AL BIRUNI',12,14],['4 AL FARABI',15,15],['4 IBNU KHALDUN',12,13],['4 IBNU SINA',15,14]]},
+ {form:'T5',boys:61,girls:61,classes:[['5 AL BIRUNI',16,15],['5 AL FARABI',16,17],['5 IBNU KHALDUN',16,13],['5 IBNU SINA',13,16]]}
+];
+const confirmedDlp={
+ dlp:{boys:141,girls:144,total:285},
+ nonDlp:{boys:145,girls:149,total:294},
+ total:{boys:286,girls:293,total:579}
+};
 $('#enrolBody').innerHTML=enrolment.map(e=>`<tr><td>${e.form}</td><td>${e.boys}</td><td>${e.girls}</td><td>${e.boys+e.girls}</td></tr>`).join('');$('#totalB').textContent=enrolment.reduce((a,e)=>a+e.boys,0);$('#totalG').textContent=enrolment.reduce((a,e)=>a+e.girls,0);$('#totalAll').textContent=enrolment.reduce((a,e)=>a+e.boys+e.girls,0);
 const modal=$('#classModal');function showClass(c){$('#classDetail').innerHTML=`<div class="class-stats"><div class="class-stat"><span>Lelaki</span><strong>${c[1]}</strong></div><div class="class-stat"><span>Perempuan</span><strong>${c[2]}</strong></div><div class="class-stat"><span>Jumlah</span><strong>${c[1]+c[2]}</strong></div></div>`;$('#modalTitle').textContent=c[0]}
 const picker=$('#classPicker');enrolment.forEach(e=>e.classes.forEach(c=>{const b=document.createElement('button');b.textContent=c[0];b.addEventListener('click',()=>showClass(c));picker.appendChild(b)}));$('#openClasses').addEventListener('click',()=>modal.classList.add('open'));$('#closeModal').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
@@ -1388,14 +1400,14 @@ function renderPortalStatsAndEnrolment(data){
   if(!data || typeof data !== 'object') return;
 
   const staff=data.staff && typeof data.staff==='object' ? data.staff : null;
-  const enrolment=Array.isArray(data.enrolment) ? data.enrolment : null;
+
+  // Enrolmen 30 Nov 2026 telah disahkan secara manual dan mengatasi
+  // snapshot enrolmen API yang masih bertarikh 24 Nov 2026.
+  const totalStudents=confirmedDlp.total.total;
 
   // Kad statistik: susunan kad sepadan dengan KELAS, MURID, GURU,
   // PANITIA, AKP dan DORM dalam HTML asal.
   if(staff){
-    const totalStudents=enrolment
-      ? enrolment.reduce((sum,row)=>sum+(Number(row.boys)||0)+(Number(row.girls)||0),0)
-      : null;
     const values=[
       staff.classes,
       totalStudents,
@@ -1412,40 +1424,42 @@ function renderPortalStatsAndEnrolment(data){
     });
   }
 
-  // Jadual enrolmen sidebar dan jumlah keseluruhan.
-  if(enrolment){
-    const validRows=enrolment.filter(row=>
-      row && /^T[1-5]$/i.test(String(row.form||'')) &&
-      Number.isFinite(Number(row.boys)) &&
-      Number.isFinite(Number(row.girls))
-    );
-    if(validRows.length){
-      const body=$('#enrolBody');
-      if(body){
-        body.replaceChildren();
-        validRows.forEach(row=>{
-          const tr=document.createElement('tr');
-          [String(row.form).toUpperCase(),Number(row.boys),Number(row.girls),Number(row.boys)+Number(row.girls)]
-            .forEach(value=>{
-              const td=document.createElement('td');
-              td.textContent=String(value);
-              tr.appendChild(td);
-            });
-          body.appendChild(tr);
-        });
-      }
-      const boys=validRows.reduce((sum,row)=>sum+Number(row.boys),0);
-      const girls=validRows.reduce((sum,row)=>sum+Number(row.girls),0);
-      if($('#totalB')) $('#totalB').textContent=boys.toLocaleString('en-US');
-      if($('#totalG')) $('#totalG').textContent=girls.toLocaleString('en-US');
-      if($('#totalAll')) $('#totalAll').textContent=(boys+girls).toLocaleString('en-US');
-    }
+  // Paparan enrolmen kekal berpandukan data disahkan 30 Nov 2026.
+  // Abaikan data.enrolment dan data.dlp daripada snapshot API yang lebih lama.
+  const body=$('#enrolBody');
+  if(body){
+    body.replaceChildren();
+    enrolment.forEach(row=>{
+      const tr=document.createElement('tr');
+      [row.form,row.boys,row.girls,row.boys+row.girls].forEach(value=>{
+        const td=document.createElement('td');
+        td.textContent=String(value);
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
   }
+  const totalBoys=enrolment.reduce((sum,row)=>sum+row.boys,0);
+  const totalGirls=enrolment.reduce((sum,row)=>sum+row.girls,0);
+  if($('#totalB')) $('#totalB').textContent=String(totalBoys);
+  if($('#totalG')) $('#totalG').textContent=String(totalGirls);
+  if($('#totalAll')) $('#totalAll').textContent=String(totalBoys+totalGirls);
 
-  if(typeof data.updatedAt==='string' && data.updatedAt.trim()){
-    const updated=$('#enrolUpdated');
-    if(updated) updated.textContent='Tarikh kemas kini: '+data.updatedAt;
-  }
+  const dlpNodes={
+    dlpTotal:confirmedDlp.dlp.total,
+    dlpBoys:confirmedDlp.dlp.boys,
+    dlpGirls:confirmedDlp.dlp.girls,
+    nonDlpTotal:confirmedDlp.nonDlp.total,
+    nonDlpBoys:confirmedDlp.nonDlp.boys,
+    nonDlpGirls:confirmedDlp.nonDlp.girls
+  };
+  Object.entries(dlpNodes).forEach(([id,value])=>{
+    const node=document.getElementById(id);
+    if(node) node.textContent=String(value);
+  });
+
+  const updated=$('#enrolUpdated');
+  if(updated) updated.textContent='Data disahkan: '+ENROLMENT_AS_OF;
 }
 
 function openPortalSettings(){
