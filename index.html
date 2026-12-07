@@ -154,6 +154,7 @@
 @media(max-width:760px){.portal-row-split,.portal-row-enrolment{grid-template-columns:minmax(0,1fr)}.portal-row .enrolment-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.portal-row #slider{min-height:260px}}
 @media(max-width:480px){.portal-row .enrolment-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-row #slider{min-height:220px}}
 footer{padding:15px 3px 3px;display:flex;justify-content:space-between;gap:12px;font-size:.66rem;color:var(--muted)}.toast{display:none;position:fixed;right:18px;bottom:18px;background:var(--navy);color:white;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:30;max-width:min(360px,calc(100vw - 36px));font-size:.82rem}.toast.show{display:block;animation:toastIn .2s ease-out}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.modal-backdrop{display:none;position:fixed;inset:0;background:#06162dcc;z-index:25;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{background:var(--surface);color:var(--ink);width:min(500px,100%);border-radius:18px;padding:21px;box-shadow:0 20px 60px #0005}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.modal h3{margin:0}.close{border:0;background:transparent;color:var(--ink);font-size:1.4rem}.class-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.class-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}.class-stat strong{font-size:1.5rem;display:block}.class-picker{display:flex;gap:7px;flex-wrap:wrap}.class-picker button{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--surface);color:var(--ink)}.class-picker button:hover{background:var(--gold);color:#102b60}
+.class-teachers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:-6px 0 15px}.class-teacher{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:.78rem}.class-teacher-label{font-weight:850;color:var(--muted);white-space:nowrap}.class-teacher-name{font-weight:750;overflow-wrap:anywhere}
 @media(max-width:1400px){.shell{grid-template-columns:220px minmax(0,1fr)}.dashboard-grid{grid-template-columns:1fr 1fr}.count-panel{grid-column:span 2}.count-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.count-card{min-height:96px}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr 1fr}.slider{min-height:280px}}
 @media(max-width:1050px){.shell{grid-template-columns:190px minmax(0,1fr)}main{padding:12px}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:24px 25px;background:linear-gradient(112deg,#fff 0%,#fff 78%,#fffaf0 100%)}.hero-copy h2{font-size:clamp(2.1rem,5vw,3.1rem)}.hero-visual{min-height:280px;clip-path:none;margin-left:0}.dashboard-grid{grid-template-columns:1fr 1fr}.count-panel{grid-column:span 2}.count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}.slider{min-height:300px}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{padding:9px 10px;gap:8px}.brand{padding:0 3px 9px;gap:10px}.brand img{width:43px;height:48px}.brand h2{font-size:.95rem}.brand p{font-size:.58rem}.nav-label{display:none}.nav{display:flex;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin}.nav button{min-width:max-content;width:auto;padding:8px 10px}.nav button span:last-child{font-size:.7rem}.nav button .ico{width:24px;height:24px}.side-bottom{display:none}.topbar{align-items:flex-start;flex-direction:column}.tools{justify-content:flex-start;width:100%}.search{flex:1;min-width:100px}.hero-copy{padding:24px 20px}.hero-copy h2{font-size:clamp(2rem,8vw,3.3rem)}.hero-visual{min-height:260px;clip-path:none;margin-left:0}.clockcard{width:205px;right:10px;top:10px}.clock{width:72px;height:72px}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.quick{min-height:84px;padding:10px}.quick strong{font-size:.7rem}.dashboard-grid{grid-template-columns:1fr}.count-panel{grid-column:auto}.count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}.prayer{grid-template-columns:repeat(3,minmax(0,1fr))}.prayer-intro{grid-column:span 3}.statsrow{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{min-height:105px}.slider{min-height:260px}footer{flex-direction:column}}
@@ -721,7 +722,7 @@ html.portal-content-pending #countdownPanel{
   visibility:hidden !important;
 }
 
-/* V20.3.6 — Slider caption override and safe enrolment follow area */
+/* V20.3.6 — Slider caption override and fixed enrolment panel */
 .shell{grid-template-columns:var(--intek-sidebar-width,236px) minmax(0,1fr)}
 .sidebar{position:relative;isolation:isolate}
 .sidebar-resize-handle{position:absolute;z-index:20;top:0;right:-4px;bottom:0;width:9px;cursor:col-resize;touch-action:none;background:transparent}
@@ -731,8 +732,7 @@ html.portal-content-pending #countdownPanel{
 .sidebar.is-resizing{user-select:none;cursor:col-resize}
 .sidebar .side-bottom{padding-bottom:0}
 .sidebar .mini-weather{position:absolute;z-index:7;left:8px;right:8px;bottom:12px}
-.sidebar #enrolment{position:absolute;z-index:8;left:8px;right:8px;bottom:calc(var(--intek-banner-reserve,80px) + 20px);width:auto;transition:top .16s ease-out,bottom .16s ease-out,box-shadow .16s;box-shadow:0 5px 16px #00152b38}
-.sidebar #enrolment.is-following{box-shadow:0 8px 22px #00152b55}
+.sidebar #enrolment{position:fixed;z-index:8;left:8px;right:auto;bottom:12px;width:calc(var(--intek-sidebar-width,236px) - 16px);max-height:calc(100vh - 24px);overflow-y:auto;box-shadow:0 5px 16px #00152b38}
 #slider .slide figcaption,#slider figcaption{color:#d6a000!important;text-shadow:0 2px 10px #000b,0 0 2px #000}
 @media(max-width:1400px){.shell{grid-template-columns:var(--intek-sidebar-width,220px) minmax(0,1fr)}}
 @media(max-width:1050px){.shell{grid-template-columns:var(--intek-sidebar-width,190px) minmax(0,1fr)}}
@@ -755,6 +755,8 @@ html.portal-content-pending #countdownPanel{
     bottom:auto!important;
     width:100%;
     max-width:100%;
+    max-height:none;
+    overflow:visible;
     transition:none;
     box-shadow:none;
   }
@@ -1245,7 +1247,44 @@ const confirmedDlp={
  total:{boys:286,girls:293,total:579}
 };
 $('#enrolBody').innerHTML=enrolment.map(e=>`<tr><td>${e.form}</td><td>${e.boys}</td><td>${e.girls}</td><td>${e.boys+e.girls}</td></tr>`).join('');$('#totalB').textContent=enrolment.reduce((a,e)=>a+e.boys,0);$('#totalG').textContent=enrolment.reduce((a,e)=>a+e.girls,0);$('#totalAll').textContent=enrolment.reduce((a,e)=>a+e.boys+e.girls,0);
-const modal=$('#classModal');function showClass(c){$('#classDetail').innerHTML=`<div class="class-stats"><div class="class-stat"><span>Lelaki</span><strong>${c[1]}</strong></div><div class="class-stat"><span>Perempuan</span><strong>${c[2]}</strong></div><div class="class-stat"><span>Jumlah</span><strong>${c[1]+c[2]}</strong></div></div>`;$('#modalTitle').textContent=c[0]}
+let classTeacherByClass=Object.create(null);
+let selectedClassForDetails=null;
+function classTeacherKey(value){return String(value||'').trim().replace(/\s+/g,' ').toLocaleUpperCase('ms-MY')}
+function setClassTeacherData(rows){
+  const next=Object.create(null);
+  if(Array.isArray(rows)) rows.forEach(row=>{
+    if(!row||typeof row!=='object')return;
+    const key=classTeacherKey(row.className);
+    if(!key)return;
+    next[key]={gk1:String(row.gk1||'').trim(),gk2:String(row.gk2||'').trim()};
+  });
+  classTeacherByClass=next;
+  if(selectedClassForDetails) showClass(selectedClassForDetails);
+}
+const modal=$('#classModal');
+function showClass(c){
+  selectedClassForDetails=c;
+  const className=String(c[0]||'');
+  const teachers=classTeacherByClass[classTeacherKey(className)]||{};
+  const detail=$('#classDetail');
+  const stats=document.createElement('div');
+  stats.className='class-stats';
+  [['Lelaki',c[1]],['Perempuan',c[2]],['Jumlah',c[1]+c[2]]].forEach(([label,value])=>{
+    const item=document.createElement('div');item.className='class-stat';
+    const title=document.createElement('span');title.textContent=label;
+    const number=document.createElement('strong');number.textContent=String(value);
+    item.append(title,number);stats.appendChild(item);
+  });
+  const teacherList=document.createElement('div');teacherList.className='class-teachers';
+  [['GK1',teachers.gk1],['GK2',teachers.gk2]].forEach(([title,value])=>{
+    const item=document.createElement('div');item.className='class-teacher';
+    const label=document.createElement('span');label.className='class-teacher-label';label.textContent=title;
+    const name=document.createElement('span');name.className='class-teacher-name';name.textContent=value||'Nama belum diisi';
+    item.append(label,name);teacherList.appendChild(item);
+  });
+  detail.replaceChildren(stats,teacherList);
+  $('#modalTitle').textContent=className;
+}
 const picker=$('#classPicker');enrolment.forEach(e=>e.classes.forEach(c=>{const b=document.createElement('button');b.textContent=c[0];b.addEventListener('click',()=>showClass(c));picker.appendChild(b)}));$('#openClasses').addEventListener('click',()=>modal.classList.add('open'));$('#closeModal').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 // INTEK Smart Portal — kandungan ticker dan pengumuman daripada Public API.
 // Public API V2 — JSONP disahkan untuk laluan api=1 dan events=1.
@@ -1454,6 +1493,8 @@ function renderPortalCountdowns(items){
 
 function renderPortalStatsAndEnrolment(data){
   if(!data || typeof data !== 'object') return;
+
+  setClassTeacherData(data.classTeachers);
 
   const staff=data.staff && typeof data.staff==='object' ? data.staff : null;
 
@@ -2503,7 +2544,7 @@ document.addEventListener('DOMContentLoaded',loadCalendarEvents);
 
 
 
-// V20.3.5 — Interaksi resize sidebar dan jadual enrolmen mengikut tetikus.
+// V20.3.5 — Interaksi resize sidebar dan kedudukan tetap jadual enrolmen.
 (function initSidebarInteractions(){
   const shell=document.querySelector('.shell');
   const sidebar=document.querySelector('.sidebar');
@@ -2528,12 +2569,40 @@ document.addEventListener('DOMContentLoaded',loadCalendarEvents);
     return parseFloat(firstTrack)||sidebar.getBoundingClientRect().width;
   };
   const maxWidth=()=>Math.max(minWidth,Math.floor(shell.getBoundingClientRect().width*.25));
+  function syncEnrolPosition(){
+    if(window.matchMedia('(max-width: 760px)').matches){
+      ['left','width','top','bottom','max-height','overflow-y'].forEach(property=>enrol.style.removeProperty(property));
+      return;
+    }
+    const sideRect=sidebar.getBoundingClientRect();
+    const viewportHeight=window.innerHeight;
+    const visitorPanel=sidebar.querySelector('.visitor-stats-panel');
+    const visitorRect=visitorPanel?visitorPanel.getBoundingClientRect():null;
+    const visitorVisible=visitorRect&&visitorRect.bottom>0&&visitorRect.top<viewportHeight;
+    const minTop=visitorVisible
+      ? Math.min(Math.max(8,visitorRect.bottom+8),Math.max(8,viewportHeight-80))
+      : 8;
+    const banner=sidebar.querySelector('.mini-weather');
+    const bannerRect=banner?banner.getBoundingClientRect():null;
+    let bottomLimit=viewportHeight-8;
+    if(bannerRect&&bannerRect.bottom>0&&bannerRect.top<viewportHeight)bottomLimit=Math.min(bottomLimit,bannerRect.top-8);
+    enrol.style.left=Math.round(sideRect.left+8)+'px';
+    enrol.style.width=Math.max(0,Math.round(sideRect.width-16))+'px';
+    const available=Math.max(0,bottomLimit-minTop);
+    const cardHeight=enrol.scrollHeight;
+    const top=Math.max(minTop,bottomLimit-Math.min(cardHeight,available));
+    enrol.style.top=Math.round(top)+'px';
+    enrol.style.bottom='auto';
+    enrol.style.maxHeight=Math.floor(available)+'px';
+    enrol.style.overflowY=cardHeight>available?'auto':'visible';
+  }
   const setWidth=value=>{
     const width=Math.min(maxWidth(),Math.max(minWidth,value));
     shell.style.setProperty('--intek-sidebar-width',width+'px');
     handle.setAttribute('aria-valuemin',String(Math.round(minWidth)));
     handle.setAttribute('aria-valuemax',String(Math.round(maxWidth())));
     handle.setAttribute('aria-valuenow',String(Math.round(width)));
+    syncEnrolPosition();
   };
   handle.addEventListener('pointerdown',event=>{
     if(window.matchMedia('(max-width: 760px)').matches)return;
@@ -2569,64 +2638,15 @@ document.addEventListener('DOMContentLoaded',loadCalendarEvents);
   window.addEventListener('resize',()=>{
     if(window.matchMedia('(max-width: 760px)').matches){
       shell.style.removeProperty('--intek-sidebar-width');
+      syncEnrolPosition();
       return;
     }
     if(shell.style.getPropertyValue('--intek-sidebar-width'))setWidth(parseFloat(shell.style.getPropertyValue('--intek-sidebar-width')));
+    else syncEnrolPosition();
   });
-
-  // Jadual enrolmen mengikuti kedudukan tetikus secara menegak dalam sidebar.
-  // Pergerakan dihadkan supaya keseluruhan kad kekal di dalam sidebar.
-  let followFrame=0;
-  let pointerY=null;
-  const resetEnrolPosition=()=>{
-    enrol.style.top='';
-    enrol.style.bottom='';
-    enrol.classList.remove('is-following');
-  };
-  const updateEnrolPosition=()=>{
-    followFrame=0;
-    if(pointerY===null||window.matchMedia('(max-width: 760px)').matches||resizing)return;
-    const sideRect=sidebar.getBoundingClientRect();
-    const cardHeight=enrol.getBoundingClientRect().height;
-    const visitorPanel=sidebar.querySelector('.visitor-stats-panel');
-    const banner=sidebar.querySelector('.mini-weather');
-    // Jadual bergerak di antara bawah panel statistik dan atas banner.
-    // Banner kekal di bawah jadual dan tidak ditindih.
-    const minTop=visitorPanel
-      ? visitorPanel.getBoundingClientRect().bottom-sideRect.top+8
-      : 8;
-    const maxTop=banner
-      ? banner.getBoundingClientRect().top-sideRect.top-cardHeight-8
-      : sideRect.height-cardHeight-12;
-    if(maxTop<minTop){
-      resetEnrolPosition();
-      return;
-    }
-    const desired=pointerY-sideRect.top-cardHeight/2;
-    const top=Math.min(maxTop,Math.max(minTop,desired));
-    enrol.style.bottom='auto';
-    enrol.style.top=top+'px';
-    enrol.classList.add('is-following');
-  };
-  sidebar.addEventListener('pointermove',event=>{
-    if(event.pointerType==='touch'||resizing||event.target.closest('.sidebar-resize-handle'))return;
-    pointerY=event.clientY;
-    if(!followFrame)followFrame=requestAnimationFrame(updateEnrolPosition);
-  });
-  sidebar.addEventListener('pointerleave',()=>{pointerY=null;resetEnrolPosition();});
-  const syncEnrolReserve=()=>{
-    if(window.matchMedia('(max-width: 760px)').matches){
-      sidebar.style.removeProperty('--intek-enrol-reserve');
-      resetEnrolPosition();
-      return;
-    }
-    const banner=sidebar.querySelector('.mini-weather');
-    const bannerHeight=banner?banner.offsetHeight:60;
-    sidebar.style.setProperty('--intek-banner-reserve',(bannerHeight+20)+'px');
-  };
-  if('ResizeObserver' in window){new ResizeObserver(syncEnrolReserve).observe(enrol)}
-  window.addEventListener('resize',syncEnrolReserve);
-  syncEnrolReserve();
+  window.addEventListener('scroll',syncEnrolPosition,{passive:true});
+  if('ResizeObserver' in window){new ResizeObserver(syncEnrolPosition).observe(enrol)}
+  syncEnrolPosition();
 })();
 
 </script>
