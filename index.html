@@ -1330,7 +1330,19 @@ body:not(.dark) #countdownPanel .count-note { color: #60758d; }
   #countdownPanel .count-card .count-number { font-size: 1.32rem !important; }
   #countdownPanel .count-card .count-status { margin-top: 2px; font-size: .55rem; }
   #countdownPanel .count-note { margin: 8px 2px 0; font-size: .62rem; line-height: 1.3; }
-}</style>
+}
+/* V21.5.4 — Countdown: latar merah lembut untuk bezakan panel daripada kad */
+body:not(.dark) #countdownPanel {
+  background: linear-gradient(155deg, #f8e8eb, #efd4da);
+  border-color: #e2b9c2;
+}
+body:not(.dark) #countdownPanel .panel-icon {
+  background: linear-gradient(145deg, #ffe6ea, #f7d4db);
+  border-color: #e7bdc6;
+  color: #873a4b;
+}
+body:not(.dark) #countdownPanel .count-note { color: #79545c; }
+</style>
 </head>
 <body>
 <div class="menu-dialog-backdrop" id="menuDialog" role="dialog" aria-modal="true" aria-labelledby="menuDialogTitle"><div class="menu-dialog"><div class="menu-dialog-head"><h2 id="menuDialogTitle">Pautan bahagian</h2><button class="menu-dialog-close" id="menuDialogClose" type="button">Tutup ✕</button></div><div class="menu-submenu-list" id="menuSubmenuList"></div></div></div>
