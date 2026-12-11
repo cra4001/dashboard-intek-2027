@@ -1245,7 +1245,92 @@ body.dark .data-status-item[data-status="NO DATA"] .data-status-state{background
   #weeklyInfoSection .warden-dots { margin-top: 7px; }
   #weeklyInfoSection .weekly-dots { margin-top: 8px; }
 }
-</style>
+
+/* V21.5.3 — Countdown: palet cerah dan kad lebih ringkas */
+#countdownPanel {
+  padding: 12px;
+}
+#countdownPanel .count-grid { gap: 7px; }
+#countdownPanel .count-card {
+  min-height: 86px;
+  padding: 9px;
+  gap: 6px;
+  border-radius: 11px;
+}
+#countdownPanel .count-card .count-number { font-size: 1.42rem !important; }
+
+/* Palet light: kekalkan dark mode dan warna status yang mudah dibezakan. */
+body:not(.dark) #countdownPanel {
+  background: linear-gradient(155deg, #f1f6ff, #e8f1fc);
+  color: #244363;
+  border: 1px solid #cfdeef;
+  box-shadow: 0 5px 16px rgba(20, 50, 80, .07);
+}
+body:not(.dark) #countdownPanel .panel-head h3 { color: #174b83; }
+body:not(.dark) #countdownPanel .panel-icon {
+  background: linear-gradient(145deg, #e4efff, #cfe1f8);
+  border: 1px solid #c4d9f1;
+  color: #174b83;
+}
+body:not(.dark) #countdownPanel .count-card {
+  background: #fff;
+  border-color: #d3e0ef;
+  box-shadow: 0 2px 7px rgba(32, 67, 105, .05);
+}
+body:not(.dark) #countdownPanel .count-card:nth-child(even) { background: #f7faff; }
+body:not(.dark) #countdownPanel .count-card .cicon { color: #5e7fa4; }
+body:not(.dark) #countdownPanel .count-card small { color: #637992; }
+body:not(.dark) #countdownPanel .count-card strong { color: #294b6b; }
+body:not(.dark) #countdownPanel .count-card .count-number { color: #986600 !important; }
+body:not(.dark) #countdownPanel .count-card .count-status { color: #60758d; }
+body:not(.dark) #countdownPanel .count-card:hover {
+  border-color: #91b7e4;
+  box-shadow: 0 4px 10px rgba(32, 67, 105, .09);
+}
+body:not(.dark) #countdownPanel .count-card.ongoing,
+body:not(.dark) #countdownPanel .count-card.elapsed {
+  background: #e8f7ef;
+  border-color: #a8ddc2;
+}
+body:not(.dark) #countdownPanel .count-card.ongoing .count-number,
+body:not(.dark) #countdownPanel .count-card.elapsed .count-number { color: #167252 !important; }
+body:not(.dark) #countdownPanel .count-card.ongoing .count-status,
+body:not(.dark) #countdownPanel .count-card.elapsed .count-status { color: #456e5b; }
+body:not(.dark) #countdownPanel .count-card.finished {
+  background: #f0f3f7;
+  border-color: #d4dce6;
+}
+body:not(.dark) #countdownPanel .count-card.finished .count-number { color: #737f8e !important; }
+body:not(.dark) #countdownPanel .count-card.finished .count-status { color: #5f6e7f; }
+body:not(.dark) #countdownPanel .count-card.urgent .count-number,
+body:not(.dark) #countdownPanel .count-card.urgent .count-status { color: #c83242 !important; }
+body:not(.dark) #countdownPanel .count-card.done.urgent .count-number,
+body:not(.dark) #countdownPanel .count-card.done.urgent .count-status {
+  color: #167252 !important;
+  animation: none !important;
+  -webkit-animation: none !important;
+}
+body:not(.dark) #countdownPanel .count-note { color: #60758d; }
+
+@media (max-width: 900px) {
+  #countdownPanel { padding: 11px; }
+  #countdownPanel .panel-head { gap: 7px; margin-bottom: 6px; }
+  #countdownPanel .panel-icon { padding: 7px; font-size: .95rem; }
+  #countdownPanel .panel-head h3 { font-size: .86rem; }
+  #countdownPanel .count-grid { gap: 7px; }
+  #countdownPanel .count-card {
+    min-height: 82px;
+    padding: 8px;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 6px;
+  }
+  #countdownPanel .count-card .cicon { font-size: 1.3rem; }
+  #countdownPanel .count-card small { font-size: .56rem; }
+  #countdownPanel .count-card strong { margin: 2px 0; font-size: .71rem; line-height: 1.2; }
+  #countdownPanel .count-card .count-number { font-size: 1.32rem !important; }
+  #countdownPanel .count-card .count-status { margin-top: 2px; font-size: .55rem; }
+  #countdownPanel .count-note { margin: 8px 2px 0; font-size: .62rem; line-height: 1.3; }
+}</style>
 </head>
 <body>
 <div class="menu-dialog-backdrop" id="menuDialog" role="dialog" aria-modal="true" aria-labelledby="menuDialogTitle"><div class="menu-dialog"><div class="menu-dialog-head"><h2 id="menuDialogTitle">Pautan bahagian</h2><button class="menu-dialog-close" id="menuDialogClose" type="button">Tutup ✕</button></div><div class="menu-submenu-list" id="menuSubmenuList"></div></div></div>
