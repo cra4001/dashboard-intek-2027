@@ -1130,6 +1130,121 @@ body.dark .data-status-item[data-status="NO DATA"] .data-status-state{background
   #weeklyInfoSection .weekly-info-value { font-size: .76rem; }
   #weeklyInfoSection .weekly-week-number { font-size: .98rem; }
 }
+
+/* V21.5.2 — Info Mingguan: pemadatan paparan laptop sahaja */
+@media (min-width: 761px) and (max-width: 1536px) {
+  #weeklyInfoSection {
+    margin: 12px auto 14px;
+    padding: 0 12px;
+  }
+  #weeklyInfoSection .weekly-info-heading {
+    margin: 0 0 9px;
+    font-size: 1.02rem;
+    line-height: 1.2;
+    letter-spacing: 1px;
+  }
+  #weeklyInfoSection .weekly-slider { gap: 7px; }
+  #weeklyInfoSection .weekly-slide-card {
+    padding: 12px 14px 10px;
+    border-radius: 15px;
+  }
+  #weeklyInfoSection .weekly-nav {
+    flex-basis: 32px;
+    width: 32px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 1.4rem;
+  }
+  #weeklyInfoSection .weekly-slide-topline { margin-bottom: 8px; }
+  #weeklyInfoSection .weekly-info-cards { gap: 9px; }
+  #weeklyInfoSection .weekly-info-card {
+    padding: 10px 12px;
+    border-radius: 13px;
+  }
+  #weeklyInfoSection .weekly-info-label {
+    margin-bottom: 5px;
+    font-size: .68rem;
+    line-height: 1.25;
+    letter-spacing: .7px;
+  }
+  #weeklyInfoSection .weekly-info-value {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  #weeklyInfoSection .weekly-week-number { font-size: 1.25rem; }
+  #weeklyInfoSection .weekly-info-description {
+    margin-top: 5px;
+    font-size: .76rem;
+    line-height: 1.35;
+  }
+  #weeklyInfoSection .weekly-teachers-heading {
+    margin: 10px 0 6px;
+    font-size: .76rem;
+    line-height: 1.2;
+    letter-spacing: .7px;
+  }
+  #weeklyInfoSection .weekly-teacher-card {
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: .75rem;
+    line-height: 1.3;
+    gap: 6px;
+  }
+  /* Elakkan status kosong berulang di bawah kad guru placeholder. */
+  #weeklyInfoSection .weekly-teachers-heading:has(+ #weeklyTeachersGrid + #weeklyInfoEmpty.show),
+  #weeklyInfoSection #weeklyTeachersGrid:has(+ #weeklyInfoEmpty.show) {
+    display: none;
+  }
+  #weeklyInfoSection .weekly-info-empty {
+    margin-top: 7px;
+    padding: 7px 10px;
+    font-size: .7rem;
+    line-height: 1.25;
+  }
+  #weeklyInfoSection .weekly-warden {
+    margin-top: 10px;
+    padding: 10px 0 1px;
+  }
+  #weeklyInfoSection .weekly-warden-head {
+    gap: 6px;
+    margin: 0 0 6px;
+    font-size: .82rem;
+    line-height: 1.2;
+    letter-spacing: .7px;
+  }
+  #weeklyInfoSection .warden-carousel {
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    gap: 7px;
+  }
+  #weeklyInfoSection .warden-nav {
+    width: 32px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 1.3rem;
+  }
+  #weeklyInfoSection .warden-slide { padding: 2px 3px 6px; }
+  #weeklyInfoSection .warden-day { font-size: .92rem; line-height: 1.2; }
+  #weeklyInfoSection .warden-date { margin-top: 2px; font-size: .68rem; }
+  #weeklyInfoSection .warden-today { margin: 5px 0 4px; padding: 3px 9px; font-size: .6rem; }
+  #weeklyInfoSection .warden-group-pill {
+    margin: 5px auto 7px;
+    padding: 4px 10px;
+    font-size: .66rem;
+  }
+  #weeklyInfoSection .warden-names { gap: 7px; }
+  #weeklyInfoSection .warden-sex-card { padding: 7px 9px; border-radius: 10px; }
+  #weeklyInfoSection .warden-sex-label { margin-bottom: 3px; font-size: .61rem; }
+  #weeklyInfoSection .warden-name { padding: 1px 0; font-size: .69rem; line-height: 1.25; }
+  #weeklyInfoSection .warden-note,
+  #weeklyInfoSection .warden-empty {
+    margin-top: 6px;
+    padding: 6px 9px;
+    font-size: .67rem;
+    line-height: 1.25;
+  }
+  #weeklyInfoSection .warden-dots { margin-top: 7px; }
+  #weeklyInfoSection .weekly-dots { margin-top: 8px; }
+}
 </style>
 </head>
 <body>
