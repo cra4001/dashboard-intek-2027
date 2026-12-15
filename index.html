@@ -1874,16 +1874,47 @@ function renderPortalStatsAndEnrolment(data){
 
   setClassTeacherData(data.classTeachers);
 
-  const staff=data.staff && typeof data.staff==='object' ? data.staff : null;
+  const staff = data.staff && typeof data.staff === 'object'
+    ? data.staff : null;
 
-  // Enrolmen 30 Nov 2026 telah disahkan secara manual dan mengatasi
-  // snapshot enrolmen API yang masih bertarikh 24 Nov 2026.
-  const totalStudents=confirmedDlp.total.total;
+  // Sahkan data enrolmen daripada Public API.
+  const apiEnrolment = Array.isArray(data.enrolment)
+    ? data.enrolment : [];
 
-  // Kad statistik: susunan kad sepadan dengan KELAS, MURID, GURU,
-  // PANITIA, AKP dan DORM dalam HTML asal.
+  const requiredForms = ['T1','T2','T3','T4','T5'];
+
+  const validEnrolment =
+    requiredForms.every(form => {
+      const row = apiEnrolment.find(x => x && x.form === form);
+      return row &&
+        Number.isInteger(Number(row.boys)) &&
+        Number.isInteger(Number(row.girls)) &&
+        Number(row.boys) >= 0 &&
+        Number(row.girls) >= 0;
+    });
+
+  if(!validEnrolment){
+    console.error('Data enrolmen API tidak lengkap atau tidak sah.');
+    return;
+  }
+
+  // Gunakan satu sumber data API untuk semua jumlah.
+  const liveEnrolment = requiredForms.map(form => {
+    const row = apiEnrolment.find(x => x.form === form);
+    return {
+      form,
+      boys: Number(row.boys),
+      girls: Number(row.girls)
+    };
+  });
+
+  const totalBoys = liveEnrolment.reduce((sum,row) => sum + row.boys,0);
+  const totalGirls = liveEnrolment.reduce((sum,row) => sum + row.girls,0);
+  const totalStudents = totalBoys + totalGirls;
+
+  // Kemaskini kad statistik.
   if(staff){
-    const values=[
+    const values = [
       staff.classes,
       totalStudents,
       staff.teachers,
@@ -1891,50 +1922,130 @@ function renderPortalStatsAndEnrolment(data){
       staff.akp,
       staff.dorm
     ];
-    const cards=$$('.statsrow .stat');
-    values.forEach((value,index)=>{
-      if(value===null || value===undefined || !Number.isFinite(Number(value))) return;
-      const number=cards[index]?.querySelector('strong');
-      if(number) number.textContent=Number(value).toLocaleString('en-US');
+
+    const cards = $$('.statsrow .stat');
+
+    values.forEach((value,index) => {
+      if(value === null || value === undefined ||
+         !Number.isFinite(Number(value))) return;
+
+      const number = cards[index]?.querySelector('strong');
+      if(number){
+        number.textContent = Number(value).toLocaleString('en-US');
+      }
     });
   }
 
-  // Paparan enrolmen kekal berpandukan data disahkan 30 Nov 2026.
-  // Abaikan data.enrolment dan data.dlp daripada snapshot API yang lebih lama.
-  const body=$('#enrolBody');
+  // Kemaskini jadual enrolmen lima tingkatan.
+  const body = $('#enrolBody');
+
   if(body){
     body.replaceChildren();
-    enrolment.forEach(row=>{
-      const tr=document.createElement('tr');
-      [row.form,row.boys,row.girls,row.boys+row.girls].forEach(value=>{
-        const td=document.createElement('td');
-        td.textContent=String(value);
+
+    liveEnrolment.forEach(row => {
+      const tr = document.createElement('tr');
+
+      [
+        row.form,
+        row.boys,
+        row.girls,
+        row.boys + row.girls
+      ].forEach(value => {
+        const td = document.createElement('td');
+        td.textContent = String(value);
         tr.appendChild(td);
       });
+
       body.appendChild(tr);
     });
   }
-  const totalBoys=enrolment.reduce((sum,row)=>sum+row.boys,0);
-  const totalGirls=enrolment.reduce((sum,row)=>sum+row.girls,0);
-  if($('#totalB')) $('#totalB').textContent=String(totalBoys);
-  if($('#totalG')) $('#totalG').textContent=String(totalGirls);
-  if($('#totalAll')) $('#totalAll').textContent=String(totalBoys+totalGirls);
 
-  const dlpNodes={
-    dlpTotal:confirmedDlp.dlp.total,
-    dlpBoys:confirmedDlp.dlp.boys,
-    dlpGirls:confirmedDlp.dlp.girls,
-    nonDlpTotal:confirmedDlp.nonDlp.total,
-    nonDlpBoys:confirmedDlp.nonDlp.boys,
-    nonDlpGirls:confirmedDlp.nonDlp.girls
-  };
-  Object.entries(dlpNodes).forEach(([id,value])=>{
-    const node=document.getElementById(id);
-    if(node) node.textContent=String(value);
+  if($('#totalB')) $('#totalB').textContent = String(totalBoys);
+  if($('#totalG')) $('#totalG').textContent = String(totalGirls);
+  if($('#totalAll')) $('#totalAll').textContent = String(totalStudents);
+
+  // Kemaskini bilangan murid setiap kelas daripada API.
+  if(Array.isArray(data.classEnrolment)){
+    const normalizeClassName = value =>
+      String(value || '')
+        .replace(/\s*\([^)]*\)/g,'')
+        .replace(/\s+/g,' ')
+        .trim()
+        .toLocaleUpperCase('ms-MY');
+
+    const classMap = new Map();
+
+    data.classEnrolment.forEach(row => {
+      if(!row || !row.className) return;
+
+      const key = normalizeClassName(row.className);
+
+      if(Number.isInteger(Number(row.boys)) &&
+         Number.isInteger(Number(row.girls))){
+        classMap.set(key,{
+          boys:Number(row.boys),
+          girls:Number(row.girls)
+        });
+      }
+    });
+
+    enrolment.forEach(formRow => {
+      formRow.classes.forEach(classRow => {
+        const key = normalizeClassName(classRow[0]);
+        const liveClass = classMap.get(key);
+
+        if(liveClass){
+          classRow[1] = liveClass.boys;
+          classRow[2] = liveClass.girls;
+        }
+      });
+    });
+
+    // Segarkan butang pemilihan kelas menggunakan data terkini.
+    const picker = $('#classPicker');
+
+    if(picker){
+      picker.replaceChildren();
+
+      enrolment.forEach(formRow => {
+        formRow.classes.forEach(classRow => {
+          const button = document.createElement('button');
+          button.dataset.form = formRow.form;
+          button.textContent = classRow[0];
+          button.addEventListener('click',() => showClass(classRow));
+          picker.appendChild(button);
+        });
+      });
+    }
+
+    if(selectedClassForDetails){
+      showClass(selectedClassForDetails);
+    }
+  }
+
+  // API semasa belum membekalkan pecahan DLP.
+  // Jangan paparkan angka DLP lama sebagai data terkini.
+  [
+    'dlpTotal',
+    'dlpBoys',
+    'dlpGirls',
+    'nonDlpTotal',
+    'nonDlpBoys',
+    'nonDlpGirls'
+  ].forEach(id => {
+    const node = document.getElementById(id);
+    if(node) node.textContent = '—';
   });
 
-  const updated=$('#enrolUpdated');
-  if(updated) updated.textContent='Data disahkan: '+ENROLMENT_AS_OF;
+  // Paparkan tarikh kemaskini sebenar daripada API.
+  const updated = $('#enrolUpdated');
+
+  if(updated){
+    updated.textContent = data.updatedAt
+      ? 'Data API dikemas kini: ' + data.updatedAt +
+        ' | Data DLP belum tersedia'
+      : 'Data API diterima | Data DLP belum tersedia';
+  }
 }
 
 function openPortalSettings(){
