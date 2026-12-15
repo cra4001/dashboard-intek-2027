@@ -2023,30 +2023,40 @@ function renderPortalStatsAndEnrolment(data){
     }
   }
 
-  // API semasa belum membekalkan pecahan DLP.
-  // Jangan paparkan angka DLP lama sebagai data terkini.
-  [
-    'dlpTotal',
-    'dlpBoys',
-    'dlpGirls',
-    'nonDlpTotal',
-    'nonDlpBoys',
-    'nonDlpGirls'
-  ].forEach(id => {
+  // Kemaskini pecahan DLP dan Non-DLP daripada Public API.
+  const dlpData = data.dlp || {};
+  const dlp = dlpData.dlp || {};
+  const nonDlp = dlpData.nonDlp || {};
+
+  const dlpNodes = {
+    dlpTotal: dlp.total,
+    dlpBoys: dlp.boys,
+    dlpGirls: dlp.girls,
+    nonDlpTotal: nonDlp.total,
+    nonDlpBoys: nonDlp.boys,
+    nonDlpGirls: nonDlp.girls
+  };
+
+  Object.entries(dlpNodes).forEach(([id, value]) => {
     const node = document.getElementById(id);
-    if(node) node.textContent = '—';
+    if (node) {
+      node.textContent =
+        Number.isFinite(Number(value))
+          ? Number(value).toLocaleString('en-US')
+          : '—';
+    }
   });
 
-  // Paparkan tarikh kemaskini sebenar daripada API.
+  // Paparkan tarikh kemaskini API.
   const updated = $('#enrolUpdated');
 
-  if(updated){
+    if (updated) {
     updated.textContent = data.updatedAt
-      ? 'Data API dikemas kini: ' + data.updatedAt +
-        ' | Data DLP belum tersedia'
-      : 'Data API diterima | Data DLP belum tersedia';
+      ? 'Data API dikemas kini: ' + data.updatedAt
+      : 'Data API diterima';
   }
-}
+
+} // Penutup renderPortalStatsAndEnrolment
 
 function openPortalSettings(){
   const panel = $('#visitorStatsPanel');
