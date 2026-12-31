@@ -8,7 +8,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#082d63">
 <meta name="description" content="INTEK Smart Portal 2027 — pusat maklumat dan pautan Sekolah Berasrama Penuh Integrasi Kuantan.">
 <title>INTEK Smart Portal 2027</title>
-<meta name="portal-build" content="V21.4.3 · Confirmed Enrolment & DLP Integration">
+<meta name="portal-build" content="V21.4.4 · Live API Enrolment & DLP Integration">
 <style>
 :root{--navy:#082d63;--navy2:#041b3e;--blue:#0878e8;--gold:#f7c644;--gold2:#ffe9a2;--bg:#f1f6fd;--surface:#fff;--ink:#102e5e;--muted:#637795;--line:#d8e5f5;--shadow:0 8px 24px #123e7110;--radius:18px;--scale:1}
 *{box-sizing:border-box}html{font-size:calc(16px * var(--scale));scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:650;transition:background .2s,color .2s}body.dark{--bg:#07162a;--surface:#102541;--ink:#edf5ff;--muted:#b4c6df;--line:#2a4365;--shadow:0 8px 24px #0003;--navy:#0b2b54}button,input,a{font:inherit}button{cursor:pointer;font-weight:800}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f7c644;outline-offset:2px}.shell{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}
@@ -1427,22 +1427,15 @@ function renderPortalStatsAndEnrolment(data){
   if(!data || typeof data !== 'object') return;
 
   const staff=data.staff && typeof data.staff==='object' ? data.staff : null;
+  const formRows=Array.isArray(data.enrolment) ? data.enrolment : [];
+  const dlp=data.dlp && typeof data.dlp==='object' ? data.dlp : null;
+  const total=dlp && dlp.total && Number.isFinite(Number(dlp.total.total))
+    ? Number(dlp.total.total) : null;
 
-  // Enrolmen 30 Nov 2026 telah disahkan secara manual dan mengatasi
-  // snapshot enrolmen API yang masih bertarikh 24 Nov 2026.
-  const totalStudents=confirmedDlp.total.total;
-
-  // Kad statistik: susunan kad sepadan dengan KELAS, MURID, GURU,
-  // PANITIA, AKP dan DORM dalam HTML asal.
+  // Kad statistik menggunakan jumlah murid daripada Public API yang sama
+  // dengan jadual enrolmen, bukan angka manual yang boleh menjadi lapuk.
   if(staff){
-    const values=[
-      staff.classes,
-      totalStudents,
-      staff.teachers,
-      staff.panitia,
-      staff.akp,
-      staff.dorm
-    ];
+    const values=[staff.classes,total,staff.teachers,staff.panitia,staff.akp,staff.dorm];
     const cards=$$('.statsrow .stat');
     values.forEach((value,index)=>{
       if(value===null || value===undefined || !Number.isFinite(Number(value))) return;
@@ -1451,44 +1444,69 @@ function renderPortalStatsAndEnrolment(data){
     });
   }
 
-  // Paparan enrolmen kekal berpandukan data disahkan 30 Nov 2026.
-  // Abaikan data.enrolment dan data.dlp daripada snapshot API yang lebih lama.
+  // Jadual enrolmen T1-T5 dikemas kini terus daripada data.enrolment API.
+  const validForms=formRows.filter(row=>row && /^T[1-5]$/.test(String(row.form||'')) &&
+    Number.isFinite(Number(row.boys)) && Number.isFinite(Number(row.girls)));
   const body=$('#enrolBody');
-  if(body){
+  if(body && validForms.length){
     body.replaceChildren();
-    enrolment.forEach(row=>{
+    validForms.forEach(row=>{
+      const boys=Number(row.boys), girls=Number(row.girls);
       const tr=document.createElement('tr');
-      [row.form,row.boys,row.girls,row.boys+row.girls].forEach(value=>{
+      [row.form,boys,girls,Number.isFinite(Number(row.total))?Number(row.total):boys+girls].forEach(value=>{
         const td=document.createElement('td');
         td.textContent=String(value);
         tr.appendChild(td);
       });
       body.appendChild(tr);
     });
+    const totalBoys=validForms.reduce((sum,row)=>sum+Number(row.boys),0);
+    const totalGirls=validForms.reduce((sum,row)=>sum+Number(row.girls),0);
+    if($('#totalB')) $('#totalB').textContent=String(totalBoys);
+    if($('#totalG')) $('#totalG').textContent=String(totalGirls);
+    if($('#totalAll')) $('#totalAll').textContent=String(totalBoys+totalGirls);
   }
-  const totalBoys=enrolment.reduce((sum,row)=>sum+row.boys,0);
-  const totalGirls=enrolment.reduce((sum,row)=>sum+row.girls,0);
-  if($('#totalB')) $('#totalB').textContent=String(totalBoys);
-  if($('#totalG')) $('#totalG').textContent=String(totalGirls);
-  if($('#totalAll')) $('#totalAll').textContent=String(totalBoys+totalGirls);
 
-  const dlpNodes={
-    dlpTotal:confirmedDlp.dlp.total,
-    dlpBoys:confirmedDlp.dlp.boys,
-    dlpGirls:confirmedDlp.dlp.girls,
-    nonDlpTotal:confirmedDlp.nonDlp.total,
-    nonDlpBoys:confirmedDlp.nonDlp.boys,
-    nonDlpGirls:confirmedDlp.nonDlp.girls
-  };
-  Object.entries(dlpNodes).forEach(([id,value])=>{
-    const node=document.getElementById(id);
-    if(node) node.textContent=String(value);
-  });
+  // Pecahan DLP / bukan DLP turut menggunakan ringkasan daripada API.
+  if(dlp){
+    const dlpNodes={
+      dlpTotal:dlp.dlp?.total, dlpBoys:dlp.dlp?.boys, dlpGirls:dlp.dlp?.girls,
+      nonDlpTotal:dlp.nonDlp?.total, nonDlpBoys:dlp.nonDlp?.boys, nonDlpGirls:dlp.nonDlp?.girls
+    };
+    Object.entries(dlpNodes).forEach(([id,value])=>{
+      if(value===null || value===undefined || !Number.isFinite(Number(value))) return;
+      const node=document.getElementById(id);
+      if(node) node.textContent=String(value);
+    });
+  }
+
+  // Direktori kelas dalam modal menggunakan rekod 20 kelas daripada API.
+  const classRows=Array.isArray(data.classEnrolment)?data.classEnrolment:[];
+  const picker=$('#classPicker');
+  if(picker && classRows.length){
+    picker.replaceChildren();
+    classRows.forEach(row=>{
+      if(!row || !row.className) return;
+      const button=document.createElement('button');
+      button.textContent=row.className;
+      button.addEventListener('click',()=>{
+        const boys=Number(row.boys)||0, girls=Number(row.girls)||0;
+        $('#classDetail').innerHTML=`<div class="class-stats"><div class="class-stat"><span>Lelaki</span><strong>${boys}</strong></div><div class="class-stat"><span>Perempuan</span><strong>${girls}</strong></div><div class="class-stat"><span>Jumlah</span><strong>${boys+girls}</strong></div></div>`;
+        $('#modalTitle').textContent=row.className;
+      });
+      picker.appendChild(button);
+    });
+  }
 
   const updated=$('#enrolUpdated');
-  if(updated) updated.textContent='Data disahkan: '+ENROLMENT_AS_OF;
+  if(updated){
+    const stamp=data.updatedAt || data.dataUpdatedAt || '';
+    const parsed=stamp?new Date(stamp):null;
+    updated.textContent=parsed && !Number.isNaN(parsed.getTime())
+      ? 'Kemaskini data: '+new Intl.DateTimeFormat('ms-MY',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kuala_Lumpur'}).format(parsed)
+      : 'Data enrolmen daripada Public API';
+  }
 }
-
 function openPortalSettings(){
   const panel = $('#visitorStatsPanel');
 
