@@ -8,7 +8,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#082d63">
 <meta name="description" content="INTEK Smart Portal 2027 — pusat maklumat dan pautan Sekolah Berasrama Penuh Integrasi Kuantan.">
 <title>INTEK Smart Portal 2027</title>
-<meta name="portal-build" content="V21.4.7 · Live Class Teachers Integration">
+<meta name="portal-build" content="V21.4.3 · Confirmed Enrolment & DLP Integration">
 <style>
 :root{--navy:#082d63;--navy2:#041b3e;--blue:#0878e8;--gold:#f7c644;--gold2:#ffe9a2;--bg:#f1f6fd;--surface:#fff;--ink:#102e5e;--muted:#637795;--line:#d8e5f5;--shadow:0 8px 24px #123e7110;--radius:18px;--scale:1}
 *{box-sizing:border-box}html{font-size:calc(16px * var(--scale));scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:650;transition:background .2s,color .2s}body.dark{--bg:#07162a;--surface:#102541;--ink:#edf5ff;--muted:#b4c6df;--line:#2a4365;--shadow:0 8px 24px #0003;--navy:#0b2b54}button,input,a{font:inherit}button{cursor:pointer;font-weight:800}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f7c644;outline-offset:2px}.shell{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}
@@ -153,23 +153,7 @@
 @media(max-width:900px){.portal-row-enrolment{grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr)}.portal-row .enrolment-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.portal-row-split,.portal-row-enrolment{grid-template-columns:minmax(0,1fr)}.portal-row .enrolment-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.portal-row #slider{min-height:260px}}
 @media(max-width:480px){.portal-row .enrolment-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-row #slider{min-height:220px}}
-footer{padding:15px 3px 3px;display:flex;justify-content:space-between;gap:12px;font-size:.66rem;color:var(--muted)}.toast{display:none;position:fixed;right:18px;bottom:18px;background:var(--navy);color:white;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:30;max-width:min(360px,calc(100vw - 36px));font-size:.82rem}.toast.show{display:block;animation:toastIn .2s ease-out}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.modal-backdrop{display:none;position:fixed;inset:0;background:#06162dcc;z-index:25;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{background:var(--surface);color:var(--ink);width:min(500px,100%);border-radius:18px;padding:21px;box-shadow:0 20px 60px #0005}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.modal h3{margin:0}.close{border:0;background:transparent;color:var(--ink);font-size:1.4rem}.class-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.class-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}.class-stat strong{font-size:1.5rem;display:block}.class-picker{display:flex;gap:7px;flex-wrap:wrap}.class-picker button{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--surface);color:var(--ink);font-weight:800;transition:transform .15s,box-shadow .15s}
-.class-picker button:hover{transform:translateY(-1px);box-shadow:0 3px 10px #102b6020}
-.class-picker button[data-form="T1"]{background:#e8f2ff;border-color:#b8d4f5;color:#174a83}
-.class-picker button[data-form="T2"]{background:#e8f7ef;border-color:#b8e3c9;color:#17633b}
-.class-picker button[data-form="T3"]{background:#f1ebff;border-color:#d4c2fa;color:#56348b}
-.class-picker button[data-form="T4"]{background:#fff3dc;border-color:#f0d39a;color:#80520a}
-.class-picker button[data-form="T5"]{background:#ffeaf0;border-color:#f2c1d0;color:#8a2949}
-.class-picker button.selected{outline:3px solid #f1c84b;outline-offset:1px;box-shadow:0 0 0 5px #f1c84b25}
-.class-stat.stat-boys{background:#e8f2ff;border-color:#b8d4f5;color:#174a83}
-.class-stat.stat-girls{background:#ffeaf0;border-color:#f2c1d0;color:#8a2949}
-.class-stat.stat-total{background:#fff3dc;border-color:#f0d39a;color:#80520a}
-.teacher-card.gk1{background:#e8f7ef;border:1px solid #b8e3c9}
-.teacher-card.gk2{background:#f1ebff;border:1px solid #d4c2fa}
-.teacher-card.gk1 .teacher-caption{color:#17633b}
-.teacher-card.gk2 .teacher-caption{color:#56348b}
-.teacher-card .teacher-value{color:#18365d}
-@media(max-width:480px){.class-picker{gap:6px}.class-picker button{padding:7px 9px;font-size:.78rem}.class-stats{gap:6px}.class-stat{padding:10px 5px}.teacher-panel{gap:6px!important}.teacher-card{padding:9px 7px!important}}
+footer{padding:15px 3px 3px;display:flex;justify-content:space-between;gap:12px;font-size:.66rem;color:var(--muted)}.toast{display:none;position:fixed;right:18px;bottom:18px;background:var(--navy);color:white;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:30;max-width:min(360px,calc(100vw - 36px));font-size:.82rem}.toast.show{display:block;animation:toastIn .2s ease-out}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.modal-backdrop{display:none;position:fixed;inset:0;background:#06162dcc;z-index:25;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{background:var(--surface);color:var(--ink);width:min(500px,100%);border-radius:18px;padding:21px;box-shadow:0 20px 60px #0005}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.modal h3{margin:0}.close{border:0;background:transparent;color:var(--ink);font-size:1.4rem}.class-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.class-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}.class-stat strong{font-size:1.5rem;display:block}.class-picker{display:flex;gap:7px;flex-wrap:wrap}.class-picker button{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--surface);color:var(--ink)}.class-picker button:hover{background:var(--gold);color:#102b60}
 @media(max-width:1400px){.shell{grid-template-columns:220px minmax(0,1fr)}.dashboard-grid{grid-template-columns:1fr 1fr}.count-panel{grid-column:span 2}.count-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.count-card{min-height:96px}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr 1fr}.slider{min-height:280px}}
 @media(max-width:1050px){.shell{grid-template-columns:190px minmax(0,1fr)}main{padding:12px}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:24px 25px;background:linear-gradient(112deg,#fff 0%,#fff 78%,#fffaf0 100%)}.hero-copy h2{font-size:clamp(2.1rem,5vw,3.1rem)}.hero-visual{min-height:280px;clip-path:none;margin-left:0}.dashboard-grid{grid-template-columns:1fr 1fr}.count-panel{grid-column:span 2}.count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}.slider{min-height:300px}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{padding:9px 10px;gap:8px}.brand{padding:0 3px 9px;gap:10px}.brand img{width:43px;height:48px}.brand h2{font-size:.95rem}.brand p{font-size:.58rem}.nav-label{display:none}.nav{display:flex;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin}.nav button{min-width:max-content;width:auto;padding:8px 10px}.nav button span:last-child{font-size:.7rem}.nav button .ico{width:24px;height:24px}.side-bottom{display:none}.topbar{align-items:flex-start;flex-direction:column}.tools{justify-content:flex-start;width:100%}.search{flex:1;min-width:100px}.hero-copy{padding:24px 20px}.hero-copy h2{font-size:clamp(2rem,8vw,3.3rem)}.hero-visual{min-height:260px;clip-path:none;margin-left:0}.clockcard{width:205px;right:10px;top:10px}.clock{width:72px;height:72px}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.quick{min-height:84px;padding:10px}.quick strong{font-size:.7rem}.dashboard-grid{grid-template-columns:1fr}.count-panel{grid-column:auto}.count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}.prayer{grid-template-columns:repeat(3,minmax(0,1fr))}.prayer-intro{grid-column:span 3}.statsrow{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{min-height:105px}.slider{min-height:260px}footer{flex-direction:column}}
@@ -965,19 +949,33 @@ body.dark .main-tabs button.active{
 }
 
 
-/* INTEK PDF Viewer — Jadual Aktiviti Minggu Pertama 2027 */
+/* INTEK SMART PDF VIEWER V1.0 — split layout */
 .intek-pdf-panel{margin:12px 0 14px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0}
-.intek-pdf-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.intek-pdf-head h3{margin:0;font-size:.96rem;font-weight:950;color:var(--ink)}
-.intek-pdf-head p{margin:3px 0 0;color:var(--muted);font-size:.68rem}
-.intek-pdf-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-.intek-pdf-controls button{border:1px solid #b8cbe2;border-radius:9px;padding:7px 13px;background:#082d63;color:#fff;font-size:.72rem;font-weight:900}
+.intek-pdf-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.intek-pdf-head h3{margin:0;font-size:1rem;font-weight:950;color:var(--ink)}
+.intek-pdf-head p{margin:4px 0 0;color:var(--muted);font-size:.7rem}
+.intek-pdf-layout{display:grid;grid-template-columns:minmax(210px,280px) minmax(0,1fr);gap:12px;align-items:stretch}
+.intek-pdf-library{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px;min-width:0;max-height:560px;overflow:auto}
+.intek-pdf-search{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);padding:9px 10px;font-size:.75rem;margin-bottom:9px}
+.intek-pdf-category{font-size:.65rem;letter-spacing:.7px;font-weight:950;color:var(--muted);padding:9px 5px 5px;text-transform:uppercase}
+.intek-pdf-doc{display:block;width:100%;text-align:left;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink);padding:10px;margin:2px 0;font-size:.74rem;line-height:1.35}
+.intek-pdf-doc:hover{background:var(--surface);border-color:var(--line)}
+.intek-pdf-doc.active{background:#e6f0ff;border-color:#8db7ec;color:#082d63}
+body.dark .intek-pdf-doc.active{background:#173a63;color:#fff}
+.intek-pdf-doc small{display:block;margin-top:4px;font-size:.62rem;color:var(--muted);font-weight:700}
+.intek-pdf-view{min-width:0}
+.intek-pdf-selected{font-size:.82rem;font-weight:950;color:var(--ink);margin:2px 0 8px}
+.intek-pdf-controls{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:0 0 9px}
+.intek-pdf-controls button,.intek-pdf-open{border:1px solid #b8cbe2;border-radius:9px;padding:7px 11px;background:#082d63;color:#fff;font-size:.68rem;font-weight:900}
 .intek-pdf-controls button:disabled{opacity:.35;cursor:not-allowed}
-.intek-pdf-page{min-width:100px;text-align:center;color:var(--ink);font-size:.72rem;font-weight:950}
-.intek-pdf-stage{height:450px;display:flex;align-items:center;justify-content:center;overflow:auto;background:#e8eef6;border:1px solid var(--line);border-radius:11px;padding:5px}
-.intek-pdf-stage canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 2px 12px #0002;background:#fff}
+.intek-pdf-page{min-width:95px;text-align:center;color:var(--ink);font-size:.7rem;font-weight:950}
+.intek-pdf-stage{height:500px;display:flex;align-items:center;justify-content:center;overflow:auto;background:#e8eef6;border:1px solid var(--line);border-radius:11px;padding:6px}
+.intek-pdf-stage canvas{display:block;max-width:100%;width:auto;height:auto;box-shadow:0 2px 12px #0002;background:#fff}
 .intek-pdf-status{margin:7px 2px 0;color:var(--muted);font-size:.68rem;text-align:center}
-@media(max-width:600px){.intek-pdf-panel{padding:10px}.intek-pdf-stage{height:450px}.intek-pdf-controls{gap:6px}.intek-pdf-controls button{padding:7px 10px}}
+.intek-pdf-empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:.75rem}
+.intek-pdf-open{display:inline-block;margin-top:8px;text-decoration:none}
+@media(max-width:760px){.intek-pdf-layout{grid-template-columns:1fr}.intek-pdf-library{max-height:220px}.intek-pdf-stage{height:430px}}
+@media(max-width:420px){.intek-pdf-panel{padding:10px}.intek-pdf-stage{height:390px}.intek-pdf-controls{gap:5px}.intek-pdf-controls button{padding:7px 8px;font-size:.62rem}}
 
 </style>
 </head>
@@ -1117,16 +1115,29 @@ body.dark .main-tabs button.active{
 <!-- ===== TAMAT INFO MINGGUAN ===== -->
 </div><!-- /weeklyCountdownRow -->
 
-  <section class="intek-pdf-panel" id="intekPdfViewer" aria-label="Paparan PDF Jadual Aktiviti Minggu Pertama 2027">
-    <div class="intek-pdf-head"><div><h3>📄 JADUAL AKTIVITI MINGGU PERTAMA 2027</h3><p>Paparan dokumen mengikut tingkatan</p></div></div>
-    <div class="intek-pdf-stage" id="intekPdfStage"><canvas id="intekPdfCanvas" aria-label="Halaman PDF"></canvas></div>
-    <div class="intek-pdf-controls">
-      <button type="button" id="intekPdfHome">⌂ HOME</button>
-      <button type="button" id="intekPdfBack">‹ BACK</button>
-      <span class="intek-pdf-page" id="intekPdfPage" aria-live="polite">PAGE — / —</span>
-      <button type="button" id="intekPdfNext">NEXT ›</button>
+  <section class="intek-pdf-panel" id="intekPdfViewer" aria-label="INTEK SMART PDF VIEWER">
+    <div class="intek-pdf-head">
+      <div><h3>📚 INTEK SMART PDF VIEWER</h3><p>Pusat dokumen rasmi INTEK · Pilih dokumen untuk paparan</p></div>
     </div>
-    <div class="intek-pdf-status" id="intekPdfStatus" role="status" aria-live="polite">Memuatkan dokumen PDF…</div>
+    <div class="intek-pdf-layout">
+      <aside class="intek-pdf-library" aria-label="Senarai dokumen PDF">
+        <input class="intek-pdf-search" id="intekPdfSearch" type="search" placeholder="Cari tajuk dokumen…" aria-label="Cari dokumen PDF">
+        <div id="intekPdfList"><div class="intek-pdf-empty">Memuatkan senarai dokumen…</div></div>
+      </aside>
+      <div class="intek-pdf-view">
+        <div class="intek-pdf-selected" id="intekPdfSelected">Pilih dokumen di sebelah kiri</div>
+        <div class="intek-pdf-controls">
+          <button type="button" id="intekPdfHome" disabled>⌂ HOME</button>
+          <button type="button" id="intekPdfBack" disabled>‹ BACK</button>
+          <span class="intek-pdf-page" id="intekPdfPage" aria-live="polite">PAGE — / —</span>
+          <button type="button" id="intekPdfNext" disabled>NEXT ›</button>
+          <button type="button" id="intekPdfZoomOut" disabled>− ZOOM</button>
+          <button type="button" id="intekPdfZoomIn" disabled>+ ZOOM</button>
+        </div>
+        <div class="intek-pdf-stage" id="intekPdfStage"><canvas id="intekPdfCanvas" aria-label="Halaman PDF"></canvas></div>
+        <div class="intek-pdf-status" id="intekPdfStatus" role="status" aria-live="polite">Menghubungkan ke perpustakaan PDF…</div>
+      </div>
+    </div>
   </section>
 
   <div id="portalOrderHost" class="portal-order-host" aria-label="Bahagian utama portal"></div>
@@ -1264,7 +1275,7 @@ const picker=$('#classPicker');enrolment.forEach(e=>e.classes.forEach(c=>{const 
 // INTEK Smart Portal — kandungan ticker dan pengumuman daripada Public API.
 // Public API V2 — JSONP disahkan untuk laluan api=1 dan events=1.
   // GitHub Pages rebuild trigger - 29 November 2026
-const PORTAL_CONTENT_API_URL = 'https://script.google.com/macros/s/AKfycbytfVreFU1HGMnCd26K6reXmcagKUne-tCyeAbPrSOkEJPJHL80cbE3E4K5n_ReGG5WUQ/exec';
+const PORTAL_CONTENT_API_URL = 'https://script.google.com/macros/s/AKfycbz6AiElviuKeWMnrx9_XwIKBjjus1KtdZd3bXqOfDdTlioo0Zzs8Flrahz_SSUaFSaE/exec';
 
 // V21.0 — navigasi tiga tab dan direktori aplikasi daripada Admin Portal.
 let portalApplications=[];
@@ -1443,15 +1454,22 @@ function renderPortalStatsAndEnrolment(data){
   if(!data || typeof data !== 'object') return;
 
   const staff=data.staff && typeof data.staff==='object' ? data.staff : null;
-  const formRows=Array.isArray(data.enrolment) ? data.enrolment : [];
-  const dlp=data.dlp && typeof data.dlp==='object' ? data.dlp : null;
-  const total=dlp && dlp.total && Number.isFinite(Number(dlp.total.total))
-    ? Number(dlp.total.total) : null;
 
-  // Kad statistik menggunakan jumlah murid daripada Public API yang sama
-  // dengan jadual enrolmen, bukan angka manual yang boleh menjadi lapuk.
+  // Enrolmen 30 Nov 2026 telah disahkan secara manual dan mengatasi
+  // snapshot enrolmen API yang masih bertarikh 24 Nov 2026.
+  const totalStudents=confirmedDlp.total.total;
+
+  // Kad statistik: susunan kad sepadan dengan KELAS, MURID, GURU,
+  // PANITIA, AKP dan DORM dalam HTML asal.
   if(staff){
-    const values=[staff.classes,total,staff.teachers,staff.panitia,staff.akp,staff.dorm];
+    const values=[
+      staff.classes,
+      totalStudents,
+      staff.teachers,
+      staff.panitia,
+      staff.akp,
+      staff.dorm
+    ];
     const cards=$$('.statsrow .stat');
     values.forEach((value,index)=>{
       if(value===null || value===undefined || !Number.isFinite(Number(value))) return;
@@ -1460,115 +1478,44 @@ function renderPortalStatsAndEnrolment(data){
     });
   }
 
-  // Jadual enrolmen T1-T5 dikemas kini terus daripada data.enrolment API.
-  const validForms=formRows.filter(row=>row && /^T[1-5]$/.test(String(row.form||'')) &&
-    Number.isFinite(Number(row.boys)) && Number.isFinite(Number(row.girls)));
+  // Paparan enrolmen kekal berpandukan data disahkan 30 Nov 2026.
+  // Abaikan data.enrolment dan data.dlp daripada snapshot API yang lebih lama.
   const body=$('#enrolBody');
-  if(body && validForms.length){
+  if(body){
     body.replaceChildren();
-    validForms.forEach(row=>{
-      const boys=Number(row.boys), girls=Number(row.girls);
+    enrolment.forEach(row=>{
       const tr=document.createElement('tr');
-      [row.form,boys,girls,Number.isFinite(Number(row.total))?Number(row.total):boys+girls].forEach(value=>{
+      [row.form,row.boys,row.girls,row.boys+row.girls].forEach(value=>{
         const td=document.createElement('td');
         td.textContent=String(value);
         tr.appendChild(td);
       });
       body.appendChild(tr);
     });
-    const totalBoys=validForms.reduce((sum,row)=>sum+Number(row.boys),0);
-    const totalGirls=validForms.reduce((sum,row)=>sum+Number(row.girls),0);
-    if($('#totalB')) $('#totalB').textContent=String(totalBoys);
-    if($('#totalG')) $('#totalG').textContent=String(totalGirls);
-    if($('#totalAll')) $('#totalAll').textContent=String(totalBoys+totalGirls);
   }
+  const totalBoys=enrolment.reduce((sum,row)=>sum+row.boys,0);
+  const totalGirls=enrolment.reduce((sum,row)=>sum+row.girls,0);
+  if($('#totalB')) $('#totalB').textContent=String(totalBoys);
+  if($('#totalG')) $('#totalG').textContent=String(totalGirls);
+  if($('#totalAll')) $('#totalAll').textContent=String(totalBoys+totalGirls);
 
-  // Pecahan DLP / bukan DLP turut menggunakan ringkasan daripada API.
-  if(dlp){
-    const dlpNodes={
-      dlpTotal:dlp.dlp?.total, dlpBoys:dlp.dlp?.boys, dlpGirls:dlp.dlp?.girls,
-      nonDlpTotal:dlp.nonDlp?.total, nonDlpBoys:dlp.nonDlp?.boys, nonDlpGirls:dlp.nonDlp?.girls
-    };
-    Object.entries(dlpNodes).forEach(([id,value])=>{
-      if(value===null || value===undefined || !Number.isFinite(Number(value))) return;
-      const node=document.getElementById(id);
-      if(node) node.textContent=String(value);
-    });
-  }
-
-  // Direktori kelas dalam modal menggunakan rekod 20 kelas daripada API.
-  const classRows=Array.isArray(data.classEnrolment)?data.classEnrolment:[];
-  const picker=$('#classPicker');
-  if(picker && classRows.length){
-    picker.replaceChildren();
-    classRows.forEach(row=>{
-      if(!row || !row.className) return;
-      const button=document.createElement('button');
-      button.textContent=row.className;
-      button.dataset.form=String(row.form||'').toUpperCase();
-      button.addEventListener('click',()=>{
-        picker.querySelectorAll('button').forEach(item=>item.classList.remove('selected'));
-        button.classList.add('selected');
-        const boys=Number(row.boys)||0, girls=Number(row.girls)||0;
-        const detail=$('#classDetail');
-        detail.replaceChildren();
-
-        const stats=document.createElement('div');
-        stats.className='class-stats';
-        [['👦 Lelaki',boys,'stat-boys'],['👧 Perempuan',girls,'stat-girls'],['👥 Jumlah',boys+girls,'stat-total']].forEach(([label,value,kind])=>{
-          const card=document.createElement('div');
-          card.className='class-stat '+kind;
-          const caption=document.createElement('span');
-          caption.textContent=label;
-          const number=document.createElement('strong');
-          number.textContent=String(value);
-          card.append(caption,number);
-          stats.appendChild(card);
-        });
-        detail.appendChild(stats);
-
-        // Nama GK1/GK2 dipadankan dengan className daripada Public API.
-        // Public API membaca tab Guru_Kelas_2027 (A: KELAS, B: GK1, C: GK2).
-        const teacherRows=Array.isArray(data.classTeachers)?data.classTeachers:[];
-        const normalize=value=>String(value||'').trim().toLocaleUpperCase('ms')
-          .replace(/\\s+/g,' ');
-        const teacher=teacherRows.find(item=>normalize(item.className)===normalize(row.className));
-
-        const teacherPanel=document.createElement('div');
-        teacherPanel.className='teacher-panel';teacherPanel.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;';
-        [['🧑‍🏫 GURU KELAS 1 (GK1)',teacher?.gk1,'gk1'],['👩‍🏫 GURU KELAS 2 (GK2)',teacher?.gk2,'gk2']].forEach(([label,name,kind])=>{
-          const card=document.createElement('div');
-          card.className='teacher-card '+kind;
-          card.style.cssText='border-radius:12px;padding:10px 9px;min-width:0;';
-          const caption=document.createElement('span');
-          caption.className='teacher-caption';
-          caption.style.cssText='display:block;font-size:.68rem;font-weight:800;margin-bottom:5px;';
-          caption.textContent=label;
-          const value=document.createElement('strong');
-          value.className='teacher-value';
-          value.style.cssText='display:block;font-size:.82rem;line-height:1.35;overflow-wrap:anywhere;';
-          value.textContent=String(name||'Belum ditetapkan').trim()||'Belum ditetapkan';
-          card.append(caption,value);
-          teacherPanel.appendChild(card);
-        });
-        detail.appendChild(teacherPanel);
-        $('#modalTitle').textContent=row.className;
-      });
-      picker.appendChild(button);
-    });
-  }
+  const dlpNodes={
+    dlpTotal:confirmedDlp.dlp.total,
+    dlpBoys:confirmedDlp.dlp.boys,
+    dlpGirls:confirmedDlp.dlp.girls,
+    nonDlpTotal:confirmedDlp.nonDlp.total,
+    nonDlpBoys:confirmedDlp.nonDlp.boys,
+    nonDlpGirls:confirmedDlp.nonDlp.girls
+  };
+  Object.entries(dlpNodes).forEach(([id,value])=>{
+    const node=document.getElementById(id);
+    if(node) node.textContent=String(value);
+  });
 
   const updated=$('#enrolUpdated');
-  if(updated){
-    // API menyimpan updatedAt sebagai tarikh teks Bahasa Melayu
-    // (contoh: "19 Oktober 2026"), jadi paparkan nilai asal tanpa
-    // Date.parse() yang tidak mengenali nama bulan Bahasa Melayu.
-    const stamp=String(data.updatedAt || data.dataUpdatedAt || '').trim();
-    updated.textContent=stamp
-      ? 'Tarikh kemaskini: '+stamp
-      : 'Tarikh kemaskini belum tersedia daripada Public API';
-  }
+  if(updated) updated.textContent='Data disahkan: '+ENROLMENT_AS_OF;
 }
+
 function openPortalSettings(){
   const panel = $('#visitorStatsPanel');
 
@@ -2644,29 +2591,55 @@ document.addEventListener('DOMContentLoaded',loadCalendarEvents);
 </script>
 
 
-<!-- PDF.js — INTEK PDF Viewer -->
+<!-- PDF.js — INTEK SMART PDF VIEWER V1.0 -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 (function(){
   'use strict';
-  const pdfUrl='https://cra4001.github.io/dashboard-intek-2027/Jadual_Aktiviti_Minggu_Pertama_2027_Mengikut_Tingkatan.pdf';
+  const API_BASE='https://script.google.com/macros/s/AKfycbz6AiElviuKeWMnrx9_XwIKBjjus1KtdZd3bXqOfDdTlioo0Zzs8Flrahz_SSUaFSaE/exec';
+  const list=document.getElementById('intekPdfList');
+  const search=document.getElementById('intekPdfSearch');
   const canvas=document.getElementById('intekPdfCanvas');
   const stage=document.getElementById('intekPdfStage');
   const status=document.getElementById('intekPdfStatus');
+  const selectedLabel=document.getElementById('intekPdfSelected');
   const pageLabel=document.getElementById('intekPdfPage');
   const home=document.getElementById('intekPdfHome');
   const back=document.getElementById('intekPdfBack');
   const next=document.getElementById('intekPdfNext');
-  if(!canvas||!stage||!status||!pageLabel||!home||!back||!next)return;
-  if(!window.pdfjsLib){status.textContent='PDF.js gagal dimuatkan. Sila semak sambungan internet.';return;}
+  const zoomIn=document.getElementById('intekPdfZoomIn');
+  const zoomOut=document.getElementById('intekPdfZoomOut');
+  if(!list||!canvas||!stage||!status)return;
+  if(!window.pdfjsLib){status.textContent='PDF.js gagal dimuatkan. Semak sambungan internet.';return;}
   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  let pdf=null,currentPage=1,renderTask=null,renderToken=0;
+
+  let documents=[],activeDocument=null,pdf=null,currentPage=1,zoom=1,renderTask=null,renderToken=0;
   const ctx=canvas.getContext('2d',{alpha:false});
+
+  function jsonp(url){
+    return new Promise(function(resolve,reject){
+      const callback='intekPdfCallback_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+      const script=document.createElement('script');
+      const timer=setTimeout(function(){cleanup();reject(new Error('Masa menunggu API tamat.'));},20000);
+      function cleanup(){clearTimeout(timer);delete window[callback];if(script.parentNode)script.parentNode.removeChild(script);}
+      window[callback]=function(data){cleanup();resolve(data);};
+      script.onerror=function(){cleanup();reject(new Error('Tidak dapat menghubungi API PDF.'));};
+      script.src=url+(url.indexOf('?')>=0?'&':'?')+'callback='+callback;
+      document.head.appendChild(script);
+    });
+  }
+  function drivePdfUrl(url){
+    const raw=String(url||'').trim();
+    const match=raw.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)||raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    return match?'https://drive.google.com/uc?export=download&id='+encodeURIComponent(match[1]):raw;
+  }
   function updateControls(){
-    pageLabel.textContent='PAGE '+(pdf?currentPage:0)+' / '+(pdf?pdf.numPages:0);
-    home.disabled=!pdf||currentPage===1;
-    back.disabled=!pdf||currentPage<=1;
-    next.disabled=!pdf||currentPage>=pdf.numPages;
+    const ready=!!pdf;
+    pageLabel.textContent='PAGE '+(ready?currentPage:0)+' / '+(ready?pdf.numPages:0);
+    home.disabled=!ready||currentPage===1;
+    back.disabled=!ready||currentPage<=1;
+    next.disabled=!ready||currentPage>=pdf.numPages;
+    zoomIn.disabled=!ready;zoomOut.disabled=!ready||zoom<=0.65;
   }
   async function renderPage(){
     if(!pdf)return;
@@ -2677,15 +2650,11 @@ document.addEventListener('DOMContentLoaded',loadCalendarEvents);
       const page=await pdf.getPage(currentPage);
       if(token!==renderToken)return;
       const base=page.getViewport({scale:1});
-      const maxWidth=Math.max(120,stage.clientWidth-14);
-      const maxHeight=Math.max(120,stage.clientHeight-14);
-      const scale=Math.min(maxWidth/base.width,maxHeight/base.height);
-      const viewport=page.getViewport({scale});
-      const dpr=window.devicePixelRatio||1;
-      canvas.width=Math.floor(viewport.width*dpr);
-      canvas.height=Math.floor(viewport.height*dpr);
-      canvas.style.width=Math.floor(viewport.width)+'px';
-      canvas.style.height=Math.floor(viewport.height)+'px';
+      const fit=Math.min(Math.max(120,stage.clientWidth-18)/base.width,Math.max(120,stage.clientHeight-18)/base.height);
+      const viewport=page.getViewport({scale:Math.max(.35,fit*zoom)});
+      const dpr=Math.min(window.devicePixelRatio||1,2);
+      canvas.width=Math.floor(viewport.width*dpr);canvas.height=Math.floor(viewport.height*dpr);
+      canvas.style.width=Math.floor(viewport.width)+'px';canvas.style.height=Math.floor(viewport.height)+'px';
       renderTask=page.render({canvasContext:ctx,viewport:viewport,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null});
       await renderTask.promise;
       if(token!==renderToken)return;
@@ -2693,22 +2662,61 @@ document.addEventListener('DOMContentLoaded',loadCalendarEvents);
       updateControls();
     }catch(error){
       if(error&&error.name==='RenderingCancelledException')return;
-      status.textContent='Tidak dapat memaparkan halaman PDF. Sila semak fail dan tetapan akses GitHub Pages.';
-      console.error('INTEK PDF Viewer:',error);
+      status.textContent='PDF.js tidak dapat membaca fail ini. Semak akses Anyone with the link atau buka melalui pautan asal.';
+      console.error('INTEK PDF render:',error);
     }
   }
   function goTo(page){if(!pdf)return;currentPage=Math.max(1,Math.min(pdf.numPages,page));updateControls();renderPage();}
-  home.addEventListener('click',()=>goTo(1));
-  back.addEventListener('click',()=>goTo(currentPage-1));
-  next.addEventListener('click',()=>goTo(currentPage+1));
-  let resizeTimer;
-  window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(pdf)renderPage();},160);});
+  async function openDocument(doc){
+    activeDocument=doc;pdf=null;currentPage=1;zoom=1;updateControls();
+    selectedLabel.textContent=doc.title;
+    list.querySelectorAll('.intek-pdf-doc').forEach(function(button){button.classList.toggle('active',button.dataset.pdfId===doc.id);});
+    status.textContent='Membuka '+doc.title+'…';
+    if(renderTask){try{renderTask.cancel();}catch(e){}renderTask=null;}
+    canvas.width=0;canvas.height=0;
+    try{
+      const task=pdfjsLib.getDocument({url:drivePdfUrl(doc.url),withCredentials:false});
+      pdf=await task.promise;
+      currentPage=1;updateControls();await renderPage();
+    }catch(error){
+      pdf=null;updateControls();
+      status.textContent='Paparan terus PDF disekat oleh tetapan perkongsian/CORS Google Drive. Gunakan pautan Buka PDF untuk melihat dokumen.';
+      const open=document.createElement('a');open.className='intek-pdf-open';open.href=doc.url;open.target='_blank';open.rel='noopener noreferrer';open.textContent='BUKA PDF DI GOOGLE DRIVE ↗';
+      status.appendChild(document.createElement('br'));status.appendChild(open);
+      console.error('INTEK PDF load:',error);
+    }
+  }
+  function renderList(){
+    const query=String(search&&search.value||'').trim().toLocaleLowerCase('ms');
+    list.replaceChildren();
+    const filtered=documents.filter(function(doc){return (doc.title+' '+doc.category).toLocaleLowerCase('ms').includes(query);});
+    if(!filtered.length){const empty=document.createElement('div');empty.className='intek-pdf-empty';empty.textContent=documents.length?'Tiada dokumen sepadan.':'Tiada dokumen aktif buat masa ini.';list.appendChild(empty);return;}
+    let category='';
+    filtered.forEach(function(doc){
+      if(doc.category!==category){category=doc.category;const heading=document.createElement('div');heading.className='intek-pdf-category';heading.textContent=category;list.appendChild(heading);}
+      const button=document.createElement('button');button.type='button';button.className='intek-pdf-doc';button.dataset.pdfId=doc.id;
+      const title=document.createElement('span');title.textContent=doc.title;
+      const meta=document.createElement('small');meta.textContent=(doc.uploadDate||'Tarikh tidak dinyatakan')+' · '+doc.id;
+      button.append(title,meta);button.addEventListener('click',function(){openDocument(doc);});list.appendChild(button);
+    });
+  }
+  home.addEventListener('click',function(){goTo(1);});
+  back.addEventListener('click',function(){goTo(currentPage-1);});
+  next.addEventListener('click',function(){goTo(currentPage+1);});
+  zoomIn.addEventListener('click',function(){if(!pdf)return;zoom=Math.min(2.5,zoom+.15);renderPage();});
+  zoomOut.addEventListener('click',function(){if(!pdf)return;zoom=Math.max(.65,zoom-.15);renderPage();});
+  if(search)search.addEventListener('input',renderList);
+  let resizeTimer;window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(function(){if(pdf)renderPage();},180);});
   updateControls();
-  pdfjsLib.getDocument({url:pdfUrl}).promise.then(document=>{
-    pdf=document;currentPage=1;updateControls();renderPage();
-  }).catch(error=>{
-    status.textContent='PDF belum dapat dimuatkan. Pastikan GitHub Pages telah menerbitkan fail PDF dan URL boleh dicapai secara umum.';
-    console.error('INTEK PDF load:',error);
+  jsonp(API_BASE+'?pdfs=1').then(function(result){
+    if(!result||result.ok!==true||!Array.isArray(result.documents))throw new Error(result&&result.error||'Format data API tidak sah.');
+    documents=result.documents;renderList();
+    status.textContent=documents.length+' dokumen tersedia.';
+    if(documents.length)openDocument(documents[0]);
+  }).catch(function(error){
+    list.textContent='Senarai PDF tidak dapat dimuatkan. Sila cuba lagi kemudian.';
+    status.textContent='Ralat sambungan PDF Viewer: '+error.message;
+    console.error('INTEK PDF API:',error);
   });
 })();
 </script>
