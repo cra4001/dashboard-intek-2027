@@ -8,7 +8,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#082d63">
 <meta name="description" content="INTEK Smart Portal 2027 — pusat maklumat dan pautan Sekolah Berasrama Penuh Integrasi Kuantan.">
 <title>INTEK Smart Portal 2027</title>
-<meta name="portal-build" content="V21.4.6 · Live Class Teachers Integration">
+<meta name="portal-build" content="V21.4.7 · Live Class Teachers Integration">
 <style>
 :root{--navy:#082d63;--navy2:#041b3e;--blue:#0878e8;--gold:#f7c644;--gold2:#ffe9a2;--bg:#f1f6fd;--surface:#fff;--ink:#102e5e;--muted:#637795;--line:#d8e5f5;--shadow:0 8px 24px #123e7110;--radius:18px;--scale:1}
 *{box-sizing:border-box}html{font-size:calc(16px * var(--scale));scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:650;transition:background .2s,color .2s}body.dark{--bg:#07162a;--surface:#102541;--ink:#edf5ff;--muted:#b4c6df;--line:#2a4365;--shadow:0 8px 24px #0003;--navy:#0b2b54}button,input,a{font:inherit}button{cursor:pointer;font-weight:800}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f7c644;outline-offset:2px}.shell{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}
@@ -153,7 +153,23 @@
 @media(max-width:900px){.portal-row-enrolment{grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr)}.portal-row .enrolment-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.portal-row-split,.portal-row-enrolment{grid-template-columns:minmax(0,1fr)}.portal-row .enrolment-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.portal-row #slider{min-height:260px}}
 @media(max-width:480px){.portal-row .enrolment-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-row #slider{min-height:220px}}
-footer{padding:15px 3px 3px;display:flex;justify-content:space-between;gap:12px;font-size:.66rem;color:var(--muted)}.toast{display:none;position:fixed;right:18px;bottom:18px;background:var(--navy);color:white;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:30;max-width:min(360px,calc(100vw - 36px));font-size:.82rem}.toast.show{display:block;animation:toastIn .2s ease-out}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.modal-backdrop{display:none;position:fixed;inset:0;background:#06162dcc;z-index:25;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{background:var(--surface);color:var(--ink);width:min(500px,100%);border-radius:18px;padding:21px;box-shadow:0 20px 60px #0005}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.modal h3{margin:0}.close{border:0;background:transparent;color:var(--ink);font-size:1.4rem}.class-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.class-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}.class-stat strong{font-size:1.5rem;display:block}.class-picker{display:flex;gap:7px;flex-wrap:wrap}.class-picker button{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--surface);color:var(--ink)}.class-picker button:hover{background:var(--gold);color:#102b60}
+footer{padding:15px 3px 3px;display:flex;justify-content:space-between;gap:12px;font-size:.66rem;color:var(--muted)}.toast{display:none;position:fixed;right:18px;bottom:18px;background:var(--navy);color:white;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:30;max-width:min(360px,calc(100vw - 36px));font-size:.82rem}.toast.show{display:block;animation:toastIn .2s ease-out}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.modal-backdrop{display:none;position:fixed;inset:0;background:#06162dcc;z-index:25;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{background:var(--surface);color:var(--ink);width:min(500px,100%);border-radius:18px;padding:21px;box-shadow:0 20px 60px #0005}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.modal h3{margin:0}.close{border:0;background:transparent;color:var(--ink);font-size:1.4rem}.class-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.class-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}.class-stat strong{font-size:1.5rem;display:block}.class-picker{display:flex;gap:7px;flex-wrap:wrap}.class-picker button{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--surface);color:var(--ink);font-weight:800;transition:transform .15s,box-shadow .15s}
+.class-picker button:hover{transform:translateY(-1px);box-shadow:0 3px 10px #102b6020}
+.class-picker button[data-form="T1"]{background:#e8f2ff;border-color:#b8d4f5;color:#174a83}
+.class-picker button[data-form="T2"]{background:#e8f7ef;border-color:#b8e3c9;color:#17633b}
+.class-picker button[data-form="T3"]{background:#f1ebff;border-color:#d4c2fa;color:#56348b}
+.class-picker button[data-form="T4"]{background:#fff3dc;border-color:#f0d39a;color:#80520a}
+.class-picker button[data-form="T5"]{background:#ffeaf0;border-color:#f2c1d0;color:#8a2949}
+.class-picker button.selected{outline:3px solid #f1c84b;outline-offset:1px;box-shadow:0 0 0 5px #f1c84b25}
+.class-stat.stat-boys{background:#e8f2ff;border-color:#b8d4f5;color:#174a83}
+.class-stat.stat-girls{background:#ffeaf0;border-color:#f2c1d0;color:#8a2949}
+.class-stat.stat-total{background:#fff3dc;border-color:#f0d39a;color:#80520a}
+.teacher-card.gk1{background:#e8f7ef;border:1px solid #b8e3c9}
+.teacher-card.gk2{background:#f1ebff;border:1px solid #d4c2fa}
+.teacher-card.gk1 .teacher-caption{color:#17633b}
+.teacher-card.gk2 .teacher-caption{color:#56348b}
+.teacher-card .teacher-value{color:#18365d}
+@media(max-width:480px){.class-picker{gap:6px}.class-picker button{padding:7px 9px;font-size:.78rem}.class-stats{gap:6px}.class-stat{padding:10px 5px}.teacher-panel{gap:6px!important}.teacher-card{padding:9px 7px!important}}
 @media(max-width:1400px){.shell{grid-template-columns:220px minmax(0,1fr)}.dashboard-grid{grid-template-columns:1fr 1fr}.count-panel{grid-column:span 2}.count-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.count-card{min-height:96px}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr 1fr}.slider{min-height:280px}}
 @media(max-width:1050px){.shell{grid-template-columns:190px minmax(0,1fr)}main{padding:12px}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:24px 25px;background:linear-gradient(112deg,#fff 0%,#fff 78%,#fffaf0 100%)}.hero-copy h2{font-size:clamp(2.1rem,5vw,3.1rem)}.hero-visual{min-height:280px;clip-path:none;margin-left:0}.dashboard-grid{grid-template-columns:1fr 1fr}.count-panel{grid-column:span 2}.count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}.slider{min-height:300px}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{padding:9px 10px;gap:8px}.brand{padding:0 3px 9px;gap:10px}.brand img{width:43px;height:48px}.brand h2{font-size:.95rem}.brand p{font-size:.58rem}.nav-label{display:none}.nav{display:flex;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin}.nav button{min-width:max-content;width:auto;padding:8px 10px}.nav button span:last-child{font-size:.7rem}.nav button .ico{width:24px;height:24px}.side-bottom{display:none}.topbar{align-items:flex-start;flex-direction:column}.tools{justify-content:flex-start;width:100%}.search{flex:1;min-width:100px}.hero-copy{padding:24px 20px}.hero-copy h2{font-size:clamp(2rem,8vw,3.3rem)}.hero-visual{min-height:260px;clip-path:none;margin-left:0}.clockcard{width:205px;right:10px;top:10px}.clock{width:72px;height:72px}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.quick{min-height:84px;padding:10px}.quick strong{font-size:.7rem}.dashboard-grid{grid-template-columns:1fr}.count-panel{grid-column:auto}.count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}.prayer{grid-template-columns:repeat(3,minmax(0,1fr))}.prayer-intro{grid-column:span 3}.statsrow{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{min-height:105px}.slider{min-height:260px}footer{flex-direction:column}}
@@ -1489,16 +1505,19 @@ function renderPortalStatsAndEnrolment(data){
       if(!row || !row.className) return;
       const button=document.createElement('button');
       button.textContent=row.className;
+      button.dataset.form=String(row.form||'').toUpperCase();
       button.addEventListener('click',()=>{
+        picker.querySelectorAll('button').forEach(item=>item.classList.remove('selected'));
+        button.classList.add('selected');
         const boys=Number(row.boys)||0, girls=Number(row.girls)||0;
         const detail=$('#classDetail');
         detail.replaceChildren();
 
         const stats=document.createElement('div');
         stats.className='class-stats';
-        [['Lelaki',boys],['Perempuan',girls],['Jumlah',boys+girls]].forEach(([label,value])=>{
+        [['👦 Lelaki',boys,'stat-boys'],['👧 Perempuan',girls,'stat-girls'],['👥 Jumlah',boys+girls,'stat-total']].forEach(([label,value,kind])=>{
           const card=document.createElement('div');
-          card.className='class-stat';
+          card.className='class-stat '+kind;
           const caption=document.createElement('span');
           caption.textContent=label;
           const number=document.createElement('strong');
@@ -1516,15 +1535,18 @@ function renderPortalStatsAndEnrolment(data){
         const teacher=teacherRows.find(item=>normalize(item.className)===normalize(row.className));
 
         const teacherPanel=document.createElement('div');
-        teacherPanel.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;';
-        [['GURU KELAS 1 (GK1)',teacher?.gk1],['GURU KELAS 2 (GK2)',teacher?.gk2]].forEach(([label,name])=>{
+        teacherPanel.className='teacher-panel';teacherPanel.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;';
+        [['🧑‍🏫 GURU KELAS 1 (GK1)',teacher?.gk1,'gk1'],['👩‍🏫 GURU KELAS 2 (GK2)',teacher?.gk2,'gk2']].forEach(([label,name,kind])=>{
           const card=document.createElement('div');
-          card.style.cssText='background:#eef5fc;border:1px solid #d9e4f0;border-radius:12px;padding:10px 9px;min-width:0;';
+          card.className='teacher-card '+kind;
+          card.style.cssText='border-radius:12px;padding:10px 9px;min-width:0;';
           const caption=document.createElement('span');
-          caption.style.cssText='display:block;font-size:.68rem;font-weight:800;color:#62758e;margin-bottom:5px;';
+          caption.className='teacher-caption';
+          caption.style.cssText='display:block;font-size:.68rem;font-weight:800;margin-bottom:5px;';
           caption.textContent=label;
           const value=document.createElement('strong');
-          value.style.cssText='display:block;font-size:.82rem;line-height:1.35;color:#18365d;overflow-wrap:anywhere;';
+          value.className='teacher-value';
+          value.style.cssText='display:block;font-size:.82rem;line-height:1.35;overflow-wrap:anywhere;';
           value.textContent=String(name||'Belum ditetapkan').trim()||'Belum ditetapkan';
           card.append(caption,value);
           teacherPanel.appendChild(card);
