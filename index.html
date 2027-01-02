@@ -984,13 +984,13 @@ body.dark .intek-pdf-doc.active{background:#173a63;color:#fff}
 .intek-pdf-controls{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:0 0 9px}
 .intek-pdf-controls button,.intek-pdf-open{border:1px solid #b8cbe2;border-radius:9px;padding:7px 11px;background:#082d63;color:#fff;font-size:.68rem;font-weight:900;text-decoration:none}
 .intek-pdf-controls button:disabled{opacity:.35;cursor:not-allowed}
-.intek-pdf-stage{height:500px;overflow:hidden;background:#e8eef6;border:1px solid var(--line);border-radius:11px}
+.intek-pdf-stage{height:750px;overflow:hidden;background:#e8eef6;border:1px solid var(--line);border-radius:11px}
 .intek-pdf-frame{display:block;width:100%;height:100%;border:0;background:#e8eef6}
 .intek-pdf-status{margin:7px 2px 0;color:var(--muted);font-size:.68rem;text-align:center}
 .intek-pdf-empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:.75rem}
 .intek-pdf-open{display:inline-block;margin-top:7px}
-@media(max-width:760px){.intek-pdf-layout{grid-template-columns:1fr}.intek-pdf-library{max-height:220px}.intek-pdf-stage{height:430px}}
-@media(max-width:420px){.intek-pdf-panel{padding:10px}.intek-pdf-stage{height:390px}.intek-pdf-controls{gap:5px}.intek-pdf-controls button{padding:7px 8px;font-size:.62rem}}
+@media(max-width:760px){.intek-pdf-layout{grid-template-columns:1fr}.intek-pdf-library{max-height:220px}.intek-pdf-stage{height:72vh;min-height:520px;max-height:900px}.intek-pdf-frame{min-height:100%}}
+@media(max-width:420px){.intek-pdf-panel{padding:10px}.intek-pdf-stage{height:72vh;min-height:500px}.intek-pdf-controls{gap:5px}.intek-pdf-controls button{padding:7px 8px;font-size:.62rem}.intek-pdf-selected{font-size:.78rem}}
 
 </style>
 </head>
@@ -2690,17 +2690,33 @@ document.addEventListener('DOMContentLoaded',loadCalendarEvents);
   if(!list||!frame||!status)return;
 
   let documents=[],activeIndex=-1,history=[];
-  function jsonp(url){
+  function jsonpOnce(url, timeoutMs){
     return new Promise(function(resolve,reject){
-      const callback='intekPdfCallback_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+      const callback='intekPdfCallback_'+Date.now()+'_'+Math.floor(Math.random()*1000000);
       const script=document.createElement('script');
-      const timer=setTimeout(function(){cleanup();reject(new Error('Masa menunggu API tamat.'));},20000);
-      function cleanup(){clearTimeout(timer);delete window[callback];if(script.parentNode)script.parentNode.removeChild(script);}
-      window[callback]=function(data){cleanup();resolve(data);};
-      script.onerror=function(){cleanup();reject(new Error('Tidak dapat menghubungi API PDF.'));};
-      script.src=url+(url.indexOf('?')>=0?'&':'?')+'callback='+callback;
+      let settled=false;
+      const timer=setTimeout(function(){finish(new Error('API mengambil masa terlalu lama.'));},timeoutMs);
+      function finish(error,data){
+        if(settled)return;settled=true;clearTimeout(timer);
+        try{delete window[callback];}catch(e){window[callback]=undefined;}
+        if(script.parentNode)script.parentNode.removeChild(script);
+        if(error)reject(error);else resolve(data);
+      }
+      window[callback]=function(data){finish(null,data);};
+      script.onerror=function(){finish(new Error('Sambungan ke Google Apps Script gagal.'));};
+      script.src=url+(url.indexOf('?')>=0?'&':'?')+'callback='+callback+'&_='+Date.now();
+      script.async=true;
       document.head.appendChild(script);
     });
+  }
+  async function jsonp(url){
+    let lastError;
+    // Mobile networks may take longer to complete the Apps Script redirect.
+    for(let attempt=0;attempt<2;attempt++){
+      try{return await jsonpOnce(url,attempt===0?35000:50000);}
+      catch(error){lastError=error;}
+    }
+    throw lastError||new Error('Tidak dapat menghubungi API PDF.');
   }
   function getDriveId(url){
     const raw=String(url||'').trim();
@@ -2764,17 +2780,29 @@ document.addEventListener('DOMContentLoaded',loadCalendarEvents);
   back.addEventListener('click',function(){if(history.length){const index=history.pop();openDocument(index,false);}});
   next.addEventListener('click',function(){openDocument(activeIndex+1,true);});
   if(search)search.addEventListener('input',renderList);
-  jsonp(PDF_API_URL+'?pdfs=1').then(function(result){
-    if(!result||result.ok!==true||!Array.isArray(result.documents))throw new Error(result&&result.error||'Format data API tidak sah.');
-    documents=result.documents;renderList();
-    status.textContent=documents.length+' dokumen tersedia.';
-    if(documents.length)openDocument(0,false);
-    else {selectedLabel.textContent='Tiada dokumen dipilih';frame.removeAttribute('src');}
-  }).catch(function(error){
-    list.textContent='Senarai PDF tidak dapat dimuatkan. Sila cuba lagi kemudian.';
-    status.textContent='Ralat sambungan PDF Viewer: '+error.message;
-    console.error('INTEK PDF API:',error);
-  });
+  function loadPdfLibrary(){
+    list.textContent='Menghubungkan ke perpustakaan PDF…';
+    status.textContent='Sedang mendapatkan senarai dokumen…';
+    jsonp(PDF_API_URL+'?pdfs=1').then(function(result){
+      if(!result||result.ok!==true||!Array.isArray(result.documents))throw new Error(result&&result.error||'Format data API tidak sah.');
+      documents=result.documents;renderList();
+      status.textContent=documents.length+' dokumen tersedia.';
+      if(documents.length)openDocument(0,false);
+      else {selectedLabel.textContent='Tiada dokumen dipilih';frame.removeAttribute('src');}
+    }).catch(function(error){
+      list.replaceChildren();
+      const message=document.createElement('div');
+      message.className='intek-pdf-empty';
+      message.textContent='Senarai PDF tidak dapat dimuatkan. Semak sambungan internet dan cuba semula.';
+      const retry=document.createElement('button');
+      retry.type='button';retry.className='intek-pdf-open';retry.textContent='CUBA LAGI';
+      retry.addEventListener('click',loadPdfLibrary);
+      list.append(message,retry);
+      status.textContent='Ralat sambungan PDF Viewer: '+error.message;
+      console.error('INTEK PDF API:',error);
+    });
+  }
+  loadPdfLibrary();
 })();
 </script>
 
