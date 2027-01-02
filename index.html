@@ -8,7 +8,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#082d63">
 <meta name="description" content="INTEK Smart Portal 2027 — pusat maklumat dan pautan Sekolah Berasrama Penuh Integrasi Kuantan.">
 <title>INTEK Smart Portal 2027</title>
-<meta name="portal-build" content="V21.4.5 · Live API Enrolment, DLP & Update Date">
+<meta name="portal-build" content="V21.4.6 · Live Class Teachers Integration">
 <style>
 :root{--navy:#082d63;--navy2:#041b3e;--blue:#0878e8;--gold:#f7c644;--gold2:#ffe9a2;--bg:#f1f6fd;--surface:#fff;--ink:#102e5e;--muted:#637795;--line:#d8e5f5;--shadow:0 8px 24px #123e7110;--radius:18px;--scale:1}
 *{box-sizing:border-box}html{font-size:calc(16px * var(--scale));scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:650;transition:background .2s,color .2s}body.dark{--bg:#07162a;--surface:#102541;--ink:#edf5ff;--muted:#b4c6df;--line:#2a4365;--shadow:0 8px 24px #0003;--navy:#0b2b54}button,input,a{font:inherit}button{cursor:pointer;font-weight:800}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f7c644;outline-offset:2px}.shell{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}
@@ -1491,7 +1491,45 @@ function renderPortalStatsAndEnrolment(data){
       button.textContent=row.className;
       button.addEventListener('click',()=>{
         const boys=Number(row.boys)||0, girls=Number(row.girls)||0;
-        $('#classDetail').innerHTML=`<div class="class-stats"><div class="class-stat"><span>Lelaki</span><strong>${boys}</strong></div><div class="class-stat"><span>Perempuan</span><strong>${girls}</strong></div><div class="class-stat"><span>Jumlah</span><strong>${boys+girls}</strong></div></div>`;
+        const detail=$('#classDetail');
+        detail.replaceChildren();
+
+        const stats=document.createElement('div');
+        stats.className='class-stats';
+        [['Lelaki',boys],['Perempuan',girls],['Jumlah',boys+girls]].forEach(([label,value])=>{
+          const card=document.createElement('div');
+          card.className='class-stat';
+          const caption=document.createElement('span');
+          caption.textContent=label;
+          const number=document.createElement('strong');
+          number.textContent=String(value);
+          card.append(caption,number);
+          stats.appendChild(card);
+        });
+        detail.appendChild(stats);
+
+        // Nama GK1/GK2 dipadankan dengan className daripada Public API.
+        // Public API membaca tab Guru_Kelas_2027 (A: KELAS, B: GK1, C: GK2).
+        const teacherRows=Array.isArray(data.classTeachers)?data.classTeachers:[];
+        const normalize=value=>String(value||'').trim().toLocaleUpperCase('ms')
+          .replace(/\\s+/g,' ');
+        const teacher=teacherRows.find(item=>normalize(item.className)===normalize(row.className));
+
+        const teacherPanel=document.createElement('div');
+        teacherPanel.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;';
+        [['GURU KELAS 1 (GK1)',teacher?.gk1],['GURU KELAS 2 (GK2)',teacher?.gk2]].forEach(([label,name])=>{
+          const card=document.createElement('div');
+          card.style.cssText='background:#eef5fc;border:1px solid #d9e4f0;border-radius:12px;padding:10px 9px;min-width:0;';
+          const caption=document.createElement('span');
+          caption.style.cssText='display:block;font-size:.68rem;font-weight:800;color:#62758e;margin-bottom:5px;';
+          caption.textContent=label;
+          const value=document.createElement('strong');
+          value.style.cssText='display:block;font-size:.82rem;line-height:1.35;color:#18365d;overflow-wrap:anywhere;';
+          value.textContent=String(name||'Belum ditetapkan').trim()||'Belum ditetapkan';
+          card.append(caption,value);
+          teacherPanel.appendChild(card);
+        });
+        detail.appendChild(teacherPanel);
         $('#modalTitle').textContent=row.className;
       });
       picker.appendChild(button);
